@@ -6,15 +6,17 @@ internal-docs/outreach-tracker.xlsx only for emails the server actually
 accepted (the tracker previously showed "sent" for mail that never left -
 this script closes that hole).
 
-Credentials live in mail-creds.py NEXT TO THIS FILE (same local-creds
-pattern as deploy.py's FTP creds - do NOT commit it, do NOT paste the
-password into chat):
+Credentials are read from the git-ignored .env NEXT TO THIS FILE, with
+mail_creds.py as a fallback (that file still held an outdated password, which
+is why sends were failing with "535 Incorrect authentication data"):
 
-    MAIL_HOST = "mail.blueseasfishing.com"    # cPanel SMTP host (or the server hostname)
+    MAIL_HOST = "mail.blueseasfishing.com"    # cPanel SMTP host
     MAIL_PORT = 465                           # 465 = implicit SSL, 587 = STARTTLS
-    MAIL_USE_SSL = True                       # False when using port 587
+    MAIL_USE_SSL = true                       # false when using port 587
     MAIL_USER = "contact@blueseasfishing.com" # the mailbox, not the cPanel username
-    MAIL_PASSWORD = "..."                     # the MAILBOX password (separate from FTP)
+    BSF_MAIL_PASS = "..."                     # the MAILBOX password (not FTP)
+
+Never paste the password into chat and never commit .env.
 
 Usage:
     python send-outreach.py            # DRY RUN - prints exactly what would be sent
@@ -24,6 +26,7 @@ X-Head Fishing Charters has no published email - that pitch must go through
 https://www.xheadfishingcharters.com/contact manually (see WIDGET-OUTREACH.md).
 """
 
+import os
 import sys
 import time
 import smtplib
@@ -35,18 +38,46 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 
 # ---------------------------------------------------------------- credentials
-try:
-    from mail_creds import MAIL_HOST, MAIL_PORT, MAIL_USE_SSL, MAIL_USER, MAIL_PASSWORD
-except ImportError:
-    sys.exit("Missing mail_creds.py next to this script. Open mail_creds.py with\n"
-             "Notepad and fill in the mailbox password (the same password your\n"
-             "email app uses for contact@blueseasfishing.com). Never paste it in chat.")
+def _env_value(key: str, default: str = "") -> str:
+    """One KEY=value from the git-ignored .env beside this script, or the env."""
+    value = os.environ.get(key, "")
+    if value:
+        return value
+    try:
+        for line in (BASE / ".env").read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line.startswith(key + "="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return default
+
+
+def _credentials():
+    """.env first (current password), mail_creds.py only as a legacy fallback."""
+    host = _env_value("MAIL_HOST", "mail.blueseasfishing.com")
+    user = _env_value("MAIL_USER", "contact@blueseasfishing.com")
+    port = int(_env_value("MAIL_PORT", "465"))
+    use_ssl = _env_value("MAIL_USE_SSL", "true").lower() not in ("0", "false", "no")
+    pwd = _env_value("BSF_MAIL_PASS")
+    if not pwd:
+        try:
+            from mail_creds import (MAIL_HOST as h, MAIL_PORT as p,
+                                    MAIL_USE_SSL as u, MAIL_USER as m,
+                                    MAIL_PASSWORD as pw)
+            host, port, use_ssl, user, pwd = h, int(p), bool(u), m, pw
+        except ImportError:
+            sys.exit("No mailbox credentials found. Add BSF_MAIL_PASS to .env beside\n"
+                     "this script (never commit it, never paste it in chat).")
+    if not str(pwd).strip():
+        sys.exit("BSF_MAIL_PASS is empty. Put the contact@ mailbox password in .env\n"
+                 "beside this script and try again.")
+    return host, port, use_ssl, user, pwd
+
+
+MAIL_HOST, MAIL_PORT, MAIL_USE_SSL, MAIL_USER, MAIL_PASSWORD = _credentials()
 
 # ------------------------------------------------------------------- messages
-if not str(MAIL_PASSWORD).strip():
-    sys.exit("mail_creds.py still has an empty password.\n"
-             "Open mail_creds.py with Notepad, type the contact@ mailbox password\n"
-             "between the quotes on the MAIL_PASSWORD line, save the file, and try again.")
 
 # Bodies are the BATCH 2 drafts from internal-docs/WIDGET-OUTREACH.md
 # (personalized, demo-first, no "free" in the subject - per the Sep 28
@@ -211,9 +242,10 @@ def main():
             save_server_sent_copy(mime)
             sent_ok += 1
         except smtplib.SMTPAuthenticationError:
-            sys.exit("    AUTH FAILED - check MAIL_USER/MAIL_PASSWORD in mail_creds.py\n"
-                     "    (cPanel email passwords are separate from FTP/cPanel logins;\n"
-                     "    reset it in cPanel > Email Accounts if unsure). Nothing was sent.")
+            sys.exit("    AUTH FAILED - the mailbox password in .env (BSF_MAIL_PASS) is\n"
+                     "    not current. (cPanel email passwords are separate from the\n"
+                     "    FTP/cPanel login; reset it in cPanel > Email Accounts if\n"
+                     "    unsure.) Nothing was sent.")
         except Exception as e:
             print(f"    FAILED: {e} - NOT marked sent in the tracker")
 
