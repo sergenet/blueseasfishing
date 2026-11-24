@@ -283,22 +283,18 @@ function injectFooter(html, rel) {
 }
 
 function injectHead(html) {
-  let out = html;
-  if (!out.includes('pagead2.googlesyndication.com')) {
-    const head = out.match(/<head[^>]*>/i);
-    if (head) {
-      const at = head.index + head[0].length;
-      out = out.slice(0, at) + '\n' + LOADER + '\n' + GATE + out.slice(at);
-    }
-  } else if (!out.includes('ad-gate.js') && CLIENT) {
-    // loader already there (e.g. homepage) — make sure the premium gate is too
-    const head = out.match(/<head[^>]*>/i);
-    if (head) {
-      const at = head.index + head[0].length;
-      out = out.slice(0, at) + '\n' + GATE + out.slice(at);
-    }
-  }
-  return out;
+  // Each tag is decided on its own. The old version inserted LOADER + GATE
+  // together whenever the loader was missing, so a page that already carried
+  // /assets/js/ad-gate.js (every translated mirror did — the i18n build adds it)
+  // ended up with two gate tags. 2026-11-24 run: that hit ~7.7k locale pages.
+  const parts = [];
+  if (!html.includes('pagead2.googlesyndication.com')) parts.push(LOADER);
+  if (!html.includes('ad-gate.js') && CLIENT) parts.push(GATE);
+  if (!parts.length) return html;
+  const head = html.match(/<head[^>]*>/i);
+  if (!head) return html;
+  const at = head.index + head[0].length;
+  return html.slice(0, at) + '\n' + parts.join('\n') + html.slice(at);
 }
 
 let scanned = 0, changed = 0, already = 0, crowded = 0;

@@ -267,7 +267,7 @@
   { name: "Pacific Barracuda", regions: ["Florida / Bahamas","Caribbean","Seychelles","Queensland (AUS)"] },
   { name: "Pacific Bonito", regions: ["Northeast US offshore (MA/NJ)","Gulf of Mexico","California offshore","Atlantic Europe (FR/ES/PT)"] },
   { name: "Pacific Chub Mackerel", regions: ["Northeast US offshore (MA/NJ)","Gulf of Mexico","California offshore","Atlantic Europe (FR/ES/PT)"] },
-  { name: "Pacific Cod", regions: ["North Sea (NOR/UK)","Iceland","Georges Bank (US)","Norwegian coast"] },
+  { name: "Pacific Cod", regions: ["Gulf of Alaska","BC coast banks","Pacific Northwest deepwater"], replace: 1 },
   { name: "Pacific Hake", regions: ["Pacific Northwest offshore","Monterey Bay","BC coast"], replace: 1 },
   { name: "Pacific Halibut", regions: ["Homer (AK)","Sitka (AK)","Ilwaco (WA)","Rupert (BC)"] },
   { name: "Pacific Herring", regions: ["Atlantic coast runs (US)","Chesapeake (MD/VA)","Gulf coast (LA/TX)"] },
