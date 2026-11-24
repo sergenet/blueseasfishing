@@ -29,6 +29,23 @@ function bsfDbSettings(): array {
     return array_intersect_key($all, array_flip(['host', 'name', 'user', 'password']));
 }
 
+/**
+ * Hard-bounce suppression table, shared by both newsletter senders (the
+ * monthly issue and the weekly bite brief) and cleared by both subscribe
+ * forms. Keyed by email alone: a mailbox that rejects mail is dead whichever
+ * list it appears on. Created on demand so any entry point can rely on it,
+ * in whatever order the crons happen to run.
+ */
+function bsfEnsureSuppressions(PDO $db): void {
+    $db->exec("CREATE TABLE IF NOT EXISTS newsletter_suppressions (
+        email VARCHAR(190) NOT NULL,
+        reason VARCHAR(60) NOT NULL DEFAULT 'hard_bounce',
+        note VARCHAR(255) NULL,
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (email)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+}
+
 function bsfDb(): PDO {
     static $pdo = null;
     if ($pdo instanceof PDO) return $pdo;

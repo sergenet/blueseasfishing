@@ -41,7 +41,7 @@ echo SOMETHING WENT WRONG - nothing was sent.
 echo ======================================================
 echo.
 echo The message above tells you what to fix. The usual cause:
-echo the password in mail_creds.py is missing or wrong.
+echo the password in .env (BSF_MAIL_PASS) is missing or out of date.
 echo Remember: it is the EMAIL password for contact@blueseasfishing.com
 echo (set in cPanel > Email Accounts), not your Namecheap password.
 echo.

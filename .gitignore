@@ -31,6 +31,13 @@ PRIVATE_DB_CONFIG.php
 # git follows them and recurses forever, so the shared workspace stays out.
 projects/
 
+# local state (last healthy subscriber count) - generated, not source
+.health-state.json
+
+# subscriber data: harvested bounce lists must never be committed
+unified-control-room/bounce-list-*.txt
+unified-control-room/.control-room-creds.json
+
 # generated / backup / scratch
 __pycache__/
 *.pyc
@@ -52,3 +59,7 @@ _originals-webp/
 .vscode/
 Thumbs.db
 .DS_Store
+
+# Daily digest task output
+unified-control-room/digest.log
+unified-control-room/weekly-digest.log

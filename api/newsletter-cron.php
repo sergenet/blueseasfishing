@@ -79,6 +79,13 @@ $db->exec("CREATE TABLE IF NOT EXISTS newsletter_send_log (
     UNIQUE KEY uq_send (stamp, issue)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+/* Hard-bounce suppression. A mailbox that rejected one issue will reject the
+ * next one too, and mailing it repeatedly is what teaches Gmail/Yahoo that this
+ * sender ignores its own bounces. Rows here are permanent and only stop sends:
+ * the subscriber record itself is untouched, so history and a later explicit
+ * re-subscribe both survive. */
+bsfEnsureSuppressions($db); // shared with the weekly brief sender
+
 /* add state column if the table predates personalization */
 $col = $db->query("SHOW COLUMNS FROM newsletter_subscribers LIKE 'state_slug'")->fetch();
 if (!$col) {
@@ -239,9 +246,68 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         'pending_stamp' => $stamp,
         'issues_uploaded' => $hasIssues,
         'recent_sends' => $log,
+        'suppressed' => (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn(),
+        /* active minus suppressed = what the next issue will actually reach */
+        'sendable' => (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
+            WHERE s.status='active'
+              AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)")->fetchColumn(),
         'send_mode' => $sendMode,
         'from' => $fromEmail,
         'batch_size' => $batchSize,
+    ]);
+}
+
+/* ---------------------------------------------------------- suppress -- */
+/* POST ?key=CRON_KEY&action=suppress with form field `emails` (newline-,
+ * space- or comma-separated) and optional `note`. Duplicates are ignored, so
+ * re-posting a harvested list is always safe. */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_GET['action'] ?? '') === 'suppress') {
+    $raw = (string)($_POST['emails'] ?? '');
+    if (trim($raw) === '') out(false, 'No addresses supplied (form field "emails").', 422);
+    $tokens = preg_split('/[\s,;]+/', $raw, -1, PREG_SPLIT_NO_EMPTY);
+    if (count($tokens) > 5000) out(false, 'Too many addresses in one call (max 5000).', 422);
+    $note = substr(trim((string)($_POST['note'] ?? '')), 0, 255);
+    $ins = $db->prepare("INSERT IGNORE INTO newsletter_suppressions (email, reason, note) VALUES (?, 'hard_bounce', ?)");
+    $added = 0; $dupe = 0; $invalid = [];
+    foreach ($tokens as $t) {
+        $e = strtolower(trim($t));
+        if (!filter_var($e, FILTER_VALIDATE_EMAIL)) {
+            if (count($invalid) < 20) $invalid[] = $t;
+            continue;
+        }
+        $ins->execute([$e, $note !== '' ? $note : 'hard bounce']);
+        if ($ins->rowCount() === 1) $added++; else $dupe++;
+    }
+    out(true, [
+        'added' => $added,
+        'already_suppressed' => $dupe,
+        'invalid' => $invalid,
+        'invalid_count' => count($invalid),
+        'suppressed_total' => (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn(),
+    ]);
+}
+
+/* POST ?key=CRON_KEY&action=unsuppress with form field `emails` removes
+ * suppressions again. Needed for addresses that were suppressed on weak
+ * evidence (a notice that never distinguished a temporary deferral from a dead
+ * mailbox): a subscriber who should still be receiving the issue must not be
+ * quietly dropped forever. */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_GET['action'] ?? '') === 'unsuppress') {
+    $raw = (string)($_POST['emails'] ?? '');
+    if (trim($raw) === '') out(false, 'No addresses supplied (form field "emails").', 422);
+    $tokens = preg_split('/[\s,;]+/', $raw, -1, PREG_SPLIT_NO_EMPTY);
+    if (count($tokens) > 5000) out(false, 'Too many addresses in one call (max 5000).', 422);
+    $del = $db->prepare("DELETE FROM newsletter_suppressions WHERE email = ?");
+    $removed = 0;
+    foreach ($tokens as $t) {
+        $e = strtolower(trim($t));
+        if (!filter_var($e, FILTER_VALIDATE_EMAIL)) continue;
+        $del->execute([$e]);
+        if ($del->rowCount() > 0) $removed++;
+    }
+    out(true, [
+        'removed' => $removed,
+        'suppressed_total' => (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn(),
     ]);
 }
 
@@ -259,8 +325,11 @@ $cur = $db->prepare("SELECT recipients, last_id FROM newsletter_send_log WHERE s
 $cur->execute([$stamp]);
 $cursor = $cur->fetch() ?: ['recipients' => 0, 'last_id' => 0];
 
-$stmt = $db->prepare("SELECT id, email, COALESCE(NULLIF(state_slug,''),'') AS state_slug, unsubscribe_token
-                      FROM newsletter_subscribers WHERE status='active' AND id > ? ORDER BY id ASC LIMIT ?");
+$stmt = $db->prepare("SELECT s.id, s.email, COALESCE(NULLIF(s.state_slug,''),'') AS state_slug, s.unsubscribe_token
+                      FROM newsletter_subscribers s
+                      WHERE s.status='active' AND s.id > ?
+                        AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)
+                      ORDER BY s.id ASC LIMIT ?");
 $stmt->bindValue(1, (int)$cursor['last_id'], PDO::PARAM_INT);
 $stmt->bindValue(2, $batchSize, PDO::PARAM_INT);
 $stmt->execute();
@@ -306,7 +375,9 @@ $up = $db->prepare("INSERT INTO newsletter_send_log (stamp, issue, recipients, l
     ON DUPLICATE KEY UPDATE recipients = recipients + VALUES(recipients), last_id = VALUES(last_id)");
 $up->execute([$stamp, $sent, $maxId]);
 
-$left = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='active' AND id > {$maxId}")->fetchColumn();
+$left = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
+    WHERE s.status='active' AND s.id > {$maxId}
+      AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)")->fetchColumn();
 } catch (Throwable $e) {
     error_log('Blue Seas newsletter send failure: ' . $e->getMessage());
     out(false, 'Send failed: ' . $e->getMessage(), 500);

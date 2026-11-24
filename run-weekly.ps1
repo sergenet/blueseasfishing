@@ -47,6 +47,15 @@ try {
   }
   Write-Host ("Weekly brief send complete: {0} sent, {1} failed, across {2} batch(es)" -f $totalSent, $totalFailed, $batches)
   if ($totalFailed -gt 0) { Write-Host "WARNING: $totalFailed recipient(s) failed - see server cron logs." }
+
+  # Report the outcome by email (same shape as the monthly report). Non-fatal:
+  # the brief already went out, so a mail hiccup must not fail the run.
+  Push-Location $root
+  try {
+    python send-report.py --kind weekly --sent $totalSent --failed $totalFailed
+    if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: the weekly report email could not be delivered." }
+  } finally { Pop-Location }
+
   exit 0
 } catch {
   Write-Host "WEEKLY RUN FAILED: $_"

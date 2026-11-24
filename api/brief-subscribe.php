@@ -91,6 +91,15 @@ try {
                 source=VALUES(source), unsubscribed_at=NULL");
         $st->execute([$email, $region, $consentText, $source, $token]);
 
+        // A person deliberately opting in overrides an earlier hard bounce:
+        // their own request is better evidence than the old rejection. Skipped
+        // silently on a fresh install where the table does not exist yet.
+        try {
+            $db->prepare('DELETE FROM newsletter_suppressions WHERE email=?')->execute([$email]);
+        } catch (Throwable $e) {
+            // suppression table not created yet
+        }
+
         // fetch the token that is actually stored (existing row keeps its token)
         $st = $db->prepare("SELECT region, status, unsubscribe_token FROM weekly_brief_subscribers WHERE email=? LIMIT 1");
         $st->execute([$email]);

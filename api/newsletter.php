@@ -57,6 +57,14 @@ try {
               consent_at=NOW(),source=VALUES(source),state_slug=COALESCE(NULLIF(VALUES(state_slug),''),state_slug),
               unsubscribe_token=VALUES(unsubscribe_token),unsubscribed_at=NULL");
         $stmt->execute([$email, $consentText, $source, $state, $token]);
+        // A person deliberately submitting the form overrides an earlier hard
+        // bounce: their own request is better evidence than the old rejection.
+        // Skipped silently until newsletter-cron.php has created the table.
+        try {
+            $db->prepare('DELETE FROM newsletter_suppressions WHERE email=?')->execute([$email]);
+        } catch (Throwable $e) {
+            // suppression table not created yet
+        }
         newsletterOut(true, ['message' => $state !== ''
             ? 'You are subscribed — your first state brief arrives at the start of next month.'
             : 'You are subscribed.']);

@@ -211,7 +211,7 @@ function briefHtml(array $rows, string $regionLabel, string $weekLabel, string $
         '<table style="width:100%;border-collapse:collapse;font-size:15px">' .
         '<tr style="text-align:left"><th style="padding:8px 10px">Target species</th><th style="padding:8px 10px">Baits &amp; lures</th><th style="padding:8px 10px">Season</th></tr>' .
         $items . '</table>' .
-        '<p style="margin-top:16px"><a href="https://www.blueseasfishing.com/trip-planner.html">Build a full printable trip plan →</a></p>' .
+        '<p style="margin-top:18px"><a href="https://www.blueseasfishing.com/trip-planner.html" style="display:inline-block;background:#0369a1;color:#fff;border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:14px">Build a full printable trip plan →</a></p>' .
         '<p style="color:#94a3b8;font-size:12px">You receive this because you opted in on Blue Seas Fishing. ' .
         '<a href="' . e($unsubUrl) . '">Unsubscribe</a></p></div>';
 }
@@ -226,6 +226,9 @@ if ($expected === '' || $key === '' || !hash_equals($expected, $key)) wOut(false
 
 try {
     $db = bsfDb();
+    /* A dead mailbox rejects the weekly brief exactly as it rejects the monthly
+     * issue, so both senders share the suppression list. */
+    bsfEnsureSuppressions($db);
     $db->exec("CREATE TABLE IF NOT EXISTS brief_send_log (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
         week VARCHAR(16) NOT NULL,
@@ -294,7 +297,11 @@ try {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         $progress = $db->prepare("SELECT region, recipients, last_id FROM brief_send_log WHERE week=?");
         $progress->execute([$week]);
-        wOut(true, ['subscribers' => $subs, 'week' => $week, 'batch_size' => $batch,
+        /* active minus suppressed: what the next brief will actually reach */
+        $sendable = (int)$db->query("SELECT COUNT(*) FROM weekly_brief_subscribers b
+            WHERE b.status='active'
+              AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = b.email)")->fetchColumn();
+        wOut(true, ['subscribers' => $subs, 'sendable' => $sendable, 'week' => $week, 'batch_size' => $batch,
             'transport' => $transport,
             'progress' => $progress->fetchAll()]);
     }
@@ -310,8 +317,10 @@ try {
         $log = $st->fetch();
         $lastId = (int)($log['last_id'] ?? 0);
 
-        $st = $db->prepare("SELECT id, email, unsubscribe_token FROM weekly_brief_subscribers
-                            WHERE status='active' AND region=? AND id > ? ORDER BY id ASC LIMIT " . $batch);
+        $st = $db->prepare("SELECT b.id, b.email, b.unsubscribe_token FROM weekly_brief_subscribers b
+                            WHERE b.status='active' AND b.region=? AND b.id > ?
+                              AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = b.email)
+                            ORDER BY b.id ASC LIMIT " . $batch);
         $st->execute([$regionKey, $lastId]);
         $rows = $st->fetchAll();
         if (!$rows) continue;
@@ -340,8 +349,9 @@ try {
     $left = 0;
     foreach ($regionDefs as $def) {
         $regionKey = $def['key'] ?? '';
-        $st = $db->prepare("SELECT COUNT(*) FROM weekly_brief_subscribers
-                            WHERE status='active' AND region=? AND id > COALESCE((SELECT last_id FROM brief_send_log WHERE week=? AND region=?),0)");
+        $st = $db->prepare("SELECT COUNT(*) FROM weekly_brief_subscribers b
+                            WHERE b.status='active' AND b.region=? AND b.id > COALESCE((SELECT last_id FROM brief_send_log WHERE week=? AND region=?),0)
+                              AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = b.email)");
         $st->execute([$regionKey, $week, $regionKey]);
         $left += (int)$st->fetchColumn();
     }

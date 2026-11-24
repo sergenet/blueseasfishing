@@ -8,13 +8,16 @@
 # Optional args:
 #   -SkipDeploy     build + verify only, no upload
 #   -SkipNewsletter build + deploy + ping, but no newsletter send
+#   -Rehearse       exercise the bounce harvest + report steps only: no content
+#                   build, no deploy, no mail sent (safe to run any time)
 #
 # Logs to logs\monthly-YYYY-MM.log. Returns exit code 0 on success.
 # NOTE: keep this file ASCII-only (PS 5.1 misparses UTF-8 punctuation w/o BOM).
 
 param(
   [switch]$SkipDeploy,
-  [switch]$SkipNewsletter
+  [switch]$SkipNewsletter,
+  [switch]$Rehearse
 )
 
 $ErrorActionPreference = 'Stop'
@@ -28,12 +31,22 @@ Start-Transcript -Path $log -Append | Out-Null
 try {
   Write-Host "=== Blue Seas monthly pipeline - $stamp ==="
 
+  if ($Rehearse) {
+    $SkipDeploy = $true
+    $SkipNewsletter = $true
+    Write-Host "REHEARSAL: harvest + report steps only - no content build, no deploy, no newsletter send."
+  }
+
   # 1) Content pipeline (generators + sitemap + verify-seo; verify failure aborts)
-  Push-Location $site
-  try {
-    node tools/monthly-pipeline.mjs
-    if ($LASTEXITCODE -ne 0) { throw "pipeline failed (verify-seo gate)" }
-  } finally { Pop-Location }
+  if (-not $Rehearse) {
+    Push-Location $site
+    try {
+      node tools/monthly-pipeline.mjs
+      if ($LASTEXITCODE -ne 0) { throw "pipeline failed (verify-seo gate)" }
+    } finally { Pop-Location }
+  } else {
+    Write-Host "  (rehearsal: content pipeline skipped)"
+  }
 
   if (-not $SkipDeploy) {
     # 2) Deploy web root (zips locally, uploads, unzips server-side)
@@ -58,6 +71,36 @@ try {
       powershell -NoProfile -ExecutionPolicy Bypass -File .\submit-indexnow.ps1
       # non-fatal: IndexNow hiccups shouldn't fail the run
     } finally { Pop-Location }
+  }
+
+  # 4b) Bounce hygiene: read the mailbox for hard-bounce notices and suppress
+  #     those addresses before the issue goes out. Mailboxes that rejected the
+  #     last issue will reject this one too, and mailing them again is what
+  #     damages sender reputation. Only permanent failures (5.x.x) are
+  #     suppressed; deferred (4.x.x) and out-of-office replies are left alone.
+  #     Non-fatal: a harvest problem must never block the send itself.
+  $harvestNew = 0
+  $harvestJson = Join-Path $root 'logs\harvest-last.json'
+  Push-Location $root
+  try {
+    python harvest-bounces.py --json-out $harvestJson
+    if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: bounce harvest failed - sending with the existing suppression list only." }
+    if (Test-Path $harvestJson) {
+      try { $harvestNew = [int](Get-Content $harvestJson -Raw | ConvertFrom-Json).added } catch { $harvestNew = 0 }
+    }
+    Write-Host ("Bounce harvest: {0} address(es) newly suppressed" -f $harvestNew)
+  } finally { Pop-Location }
+
+  if ($Rehearse) {
+    # Exercise the report exactly as the real run builds it, but print instead
+    # of emailing. Stop here: nothing is deployed and no subscriber is mailed.
+    Push-Location $root
+    try {
+      python send-report.py --sent 0 --failed 0 --suppressed-new $harvestNew --dry-run
+      if ($LASTEXITCODE -ne 0) { throw "send-report rehearsal failed" }
+    } finally { Pop-Location }
+    Write-Host "=== Rehearsal complete - nothing was deployed or sent ==="
+    exit 0
   }
 
   # 5) Newsletter send (server-side cron; resumable batches, send-once per month)
@@ -90,6 +133,15 @@ try {
       }
       Write-Host ("Newsletter send complete: {0} sent, {1} failed, across {2} batch(es)" -f $totalSent, $totalFailed, $batches)
       if ($totalFailed -gt 0) { Write-Host "WARNING: $totalFailed recipient(s) failed to send - see cron logs." }
+
+      # 5b) Report the outcome by email: delivered, failed and newly suppressed,
+      #     plus the list as the server sees it. Non-fatal - the send already
+      #     succeeded at this point and a mail hiccup must not fail the run.
+      Push-Location $root
+      try {
+        python send-report.py --sent $totalSent --failed $totalFailed --suppressed-new $harvestNew
+        if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: the send report email could not be delivered." }
+      } finally { Pop-Location }
     }
   }
 
