@@ -96,7 +96,8 @@
     const diffMin = Math.floor(diffSec / 60);
     if (diffMin < 60) return `${diffMin}m ago`;
     const diffHours = Math.floor(diffMin / 60);
-    return `${diffHours}h ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    return `${Math.floor(diffHours / 24)}d ago`;
   }
 
   // 4. Render All Views
@@ -104,7 +105,17 @@
     if (!rawData) return;
 
     if (lastUpdatedEl) {
-      lastUpdatedEl.textContent = `Synced: ${formatTimeAgo(rawData.lastUpdated)}`;
+      // Show the snapshot's real age, and say so plainly once it stops being
+      // current: the hourly sync can fail, and a stale panel that claims to be
+      // live is how "zero visitors everywhere" went unnoticed for a week.
+      const ageSeconds = rawData.lastUpdated
+        ? (Date.now() - new Date(rawData.lastUpdated).getTime()) / 1000
+        : null;
+      const stamp = formatTimeAgo(rawData.lastUpdated);
+      lastUpdatedEl.textContent = ageSeconds !== null && ageSeconds > 7200
+        ? `Synced: ${stamp} — STALE`
+        : `Synced: ${stamp}`;
+      lastUpdatedEl.classList.toggle('stale', ageSeconds !== null && ageSeconds > 7200);
     }
 
     renderKPIs();
@@ -112,6 +123,28 @@
     renderSitesGrid();
     renderChart();
     renderBreakdown();
+    renderNotes();
+    renderAlerts();
+  }
+
+  // 4c. Spike alerts: a day that dwarfs its trailing median.
+  function renderAlerts() {
+    const alertsEl = document.getElementById('dataAlerts');
+    if (!alertsEl) return;
+    const alerts = Array.isArray(rawData && rawData.alerts) ? rawData.alerts : [];
+    alertsEl.textContent = alerts.map((a) => a.message).join('  ·  ');
+    alertsEl.hidden = alerts.length === 0;
+  }
+
+  // 4b. Excluded-traffic notes, so a filtered period is never silently missing.
+  function renderNotes() {
+    const notesEl = document.getElementById('dataNotes');
+    if (!notesEl) return;
+    const notes = Array.isArray(rawData && rawData.notes) ? rawData.notes : [];
+    const siteName = currentSite === 'all' ? null : (rawData.sites[currentSite] || {}).name;
+    const relevant = siteName ? notes.filter((n) => n.startsWith(siteName)) : notes;
+    notesEl.textContent = relevant.join('  ·  ');
+    notesEl.hidden = relevant.length === 0;
   }
 
   // 5. Render KPIs
@@ -360,20 +393,16 @@
       refreshBtn.classList.add('rotating');
       if (lastUpdatedEl) lastUpdatedEl.textContent = 'Syncing...';
       try {
-        const res = await fetch('api/refresh.php');
+        const res = await fetch('api/refresh.php?t=' + Date.now());
         const json = await res.json();
         if (json.data) {
+          // Keep the snapshot's own timestamp: stamping "now" here would claim
+          // a refresh that never happened (GA4 is only queried by sync-ga4.py).
           rawData = json.data;
-        } else {
-          rawData.lastUpdated = new Date().toISOString();
-        }
-        renderAll();
-      } catch (e) {
-        console.warn('Sync failed', e);
-        if (rawData) {
-          rawData.lastUpdated = new Date().toISOString();
           renderAll();
         }
+      } catch (e) {
+        console.warn('Refresh check failed', e);
       } finally {
         setTimeout(() => {
           refreshBtn.classList.remove('rotating');
