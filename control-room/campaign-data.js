@@ -2077,8 +2077,78 @@ window.CAMPAIGN_STATE = {
       "primary_asset": "F-boat-1080x1080.jpg",
       "webhook_status": "Not Configured",
       "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-17.md"
+    },
+    {
+      "day": 13,
+      "date": "2026-11-18",
+      "timestamp": "2026-11-18T08:30:03.857428",
+      "theme": "Species Challenge: Can AI Beat the Angler?",
+      "asset_type": "video",
+      "primary_asset": "blueseasfishing-ai-id-reel.mp4",
+      "webhook_status": "Not Configured",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-18.md"
+    },
+    {
+      "day": 14,
+      "date": "2026-11-19",
+      "timestamp": "2026-11-19T08:30:04.009402",
+      "theme": "Blue Seas Modern Fishing Platform",
+      "asset_type": "image",
+      "primary_asset": "blueseasfishing-social-creative.png",
+      "webhook_status": "Not Configured",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-19.md"
+    },
+    {
+      "day": 15,
+      "date": "2026-11-20",
+      "timestamp": "2026-11-20T08:30:03.375801",
+      "theme": "Log Your PB (Personal Best) Catches",
+      "asset_type": "video",
+      "primary_asset": "blueseasfishing-catch-log-reel.mp4",
+      "webhook_status": "Not Configured",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-20.md"
+    },
+    {
+      "day": 16,
+      "date": "2026-11-21",
+      "timestamp": "2026-11-21T08:30:04.952267",
+      "theme": "Bass Jaw Hinge vs Eye Line Technique",
+      "asset_type": "image",
+      "primary_asset": "B-largemouth-1080x1080.jpg",
+      "webhook_status": "Not Configured",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-21.md"
+    },
+    {
+      "day": 17,
+      "date": "2026-11-22",
+      "timestamp": "2026-11-22T08:30:13.087227",
+      "theme": "High Speed Action & Catch Identification",
+      "asset_type": "video",
+      "primary_asset": "fishing boat catch.mp4",
+      "webhook_status": "Not Configured",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-22.md"
+    },
+    {
+      "day": 18,
+      "date": "2026-11-23",
+      "timestamp": "2026-11-23T08:30:04.540086",
+      "theme": "548 Species Database Coverage",
+      "asset_type": "image",
+      "primary_asset": "A-fishid-1080x1080.jpg",
+      "webhook_status": "Not Configured",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-23.md"
+    },
+    {
+      "day": 19,
+      "date": "2026-11-24",
+      "timestamp": "2026-11-24T08:30:04.329802",
+      "theme": "Weekend Angler Excitement & Share Your Catch",
+      "asset_type": "video",
+      "primary_asset": "UGC video 8dcdc6ed-3322-44da-819e-7b738afa3293.mp4",
+      "webhook_status": "Not Configured",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-24.md"
     }
   ],
-  "last_run": "2026-11-17T08:30:04.028708",
-  "total_posted": 12
+  "last_run": "2026-11-24T08:30:04.329802",
+  "total_posted": 19
 };
