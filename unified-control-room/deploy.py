@@ -10,8 +10,13 @@ CREDS_FILE = LOCAL_DIR / ".control-room-creds.json"
 # Never publish these: the service-account key is a live credential, and the
 # web root is public. deploy.py used to upload ga4-service-account.json, which
 # put the private key at https://control.blueseasfishing.com/ga4-service-account.json.
-NEVER_DEPLOY = {"sync-ga4.py", "deploy.py", "ga4-service-account.json", "register-sync-task.ps1", "README.md"}
+NEVER_DEPLOY = {"sync-ga4.py", "deploy.py", "ga4-service-account.json", "register-sync-task.ps1", "README.md",
+                "run-daily-digest.bat", "run-weekly-digest.bat"}
 NEVER_DEPLOY_DIRS = {"logs", "__pycache__"}
+# Subscriber data and run logs are local by-products, and everything uploaded
+# here is world-readable. A harvested bounce list is a list of real people's
+# addresses: publishing it hands out the list the suppression was protecting.
+NEVER_DEPLOY_PATTERNS = ("bounce-list-", ".log")
 
 _creds = {}
 if CREDS_FILE.exists():
@@ -31,6 +36,8 @@ def upload_dir(ftp, local_path, remote_path=''):
             continue
         if item.is_dir() and item.name in NEVER_DEPLOY_DIRS:
             continue  # sync logs are operational detail, not content
+        if any(p in item.name for p in NEVER_DEPLOY_PATTERNS):
+            continue
         
         target_remote = f"{remote_path}/{item.name}" if remote_path else item.name
         
