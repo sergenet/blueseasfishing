@@ -7,6 +7,12 @@ from pathlib import Path
 LOCAL_DIR = Path(__file__).resolve().parent
 CREDS_FILE = LOCAL_DIR / ".control-room-creds.json"
 
+# Never publish these: the service-account key is a live credential, and the
+# web root is public. deploy.py used to upload ga4-service-account.json, which
+# put the private key at https://control.blueseasfishing.com/ga4-service-account.json.
+NEVER_DEPLOY = {"sync-ga4.py", "deploy.py", "ga4-service-account.json", "register-sync-task.ps1", "README.md"}
+NEVER_DEPLOY_DIRS = {"logs", "__pycache__"}
+
 _creds = {}
 if CREDS_FILE.exists():
     try:
@@ -21,8 +27,10 @@ FTP_PASS = _creds.get("FTP_PASS") or os.environ.get("FTP_PASS", "")
 
 def upload_dir(ftp, local_path, remote_path=''):
     for item in local_path.iterdir():
-        if item.name.startswith(('.', '__pycache__', 'sync-ga4.py', 'deploy.py')):
+        if item.name.startswith(('.', '__pycache__')) or item.name in NEVER_DEPLOY:
             continue
+        if item.is_dir() and item.name in NEVER_DEPLOY_DIRS:
+            continue  # sync logs are operational detail, not content
         
         target_remote = f"{remote_path}/{item.name}" if remote_path else item.name
         
