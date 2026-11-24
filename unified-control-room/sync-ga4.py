@@ -19,6 +19,10 @@ KEY_FILE = BASE_DIR / "ga4-service-account.json"
 DATA_FILE = BASE_DIR / "api" / "data.json"
 CREDS_FILE = BASE_DIR / ".control-room-creds.json"
 
+# --to redirects one run's mail (a test send, or the owner's personal address)
+# without touching the configured recipient the scheduled tasks use.
+TO_OVERRIDE = ''
+
 # Load credentials from local git-ignored config or environment
 _creds = {}
 if CREDS_FILE.exists():
@@ -289,7 +293,7 @@ def _smtp_settings():
         'port': int(_creds.get('ALERT_SMTP_PORT') or os.environ.get('ALERT_SMTP_PORT', 465)),
         'user': _creds.get('ALERT_SMTP_USER') or os.environ.get('ALERT_SMTP_USER', ''),
         'password': _creds.get('ALERT_SMTP_PASS') or os.environ.get('ALERT_SMTP_PASS', ''),
-        'to': _creds.get('ALERT_EMAIL_TO') or os.environ.get('ALERT_EMAIL_TO', ''),
+        'to': TO_OVERRIDE or _creds.get('ALERT_EMAIL_TO') or os.environ.get('ALERT_EMAIL_TO', ''),
     }
 
 def notify_alerts(new_alerts):
@@ -751,6 +755,10 @@ def run_sync():
         sys.exit(1)
 
 if __name__ == '__main__':
+    if '--to' in sys.argv:
+        _i = sys.argv.index('--to')
+        if _i + 1 < len(sys.argv):
+            TO_OVERRIDE = sys.argv[_i + 1].strip()
     if '--digest' in sys.argv:
         sys.exit(send_daily_digest())
     if '--weekly' in sys.argv:

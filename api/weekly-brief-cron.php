@@ -55,6 +55,10 @@ const MONTH_ALIASES = ['jan'=>1,'january'=>1,'feb'=>2,'february'=>2,'mar'=>3,'ma
     'sep'=>9,'sept'=>9,'september'=>9,'oct'=>10,'october'=>10,'nov'=>11,'november'=>11,'dec'=>12,'december'=>12];
 const SEASON_RANGE = ['spring'=>[3,5],'summer'=>[6,8],'fall'=>[9,11],'autumn'=>[9,11],'winter'=>[12,2]];
 
+/* Reported by the status endpoint so a deploy can be proven live rather than
+ * assumed: the file has been uploaded to a tree that was not the serving one. */
+const BSF_BRIEF_BUILD = '2026-11-24-dryrun';
+
 function monthsFor(?string $text): ?array {
     $s = strtolower((string)$text);
     if ($s === '') return null;
@@ -302,12 +306,17 @@ try {
             WHERE b.status='active'
               AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = b.email)")->fetchColumn();
         wOut(true, ['subscribers' => $subs, 'sendable' => $sendable, 'week' => $week, 'batch_size' => $batch,
-            'transport' => $transport,
+            'transport' => $transport, 'build' => BSF_BRIEF_BUILD,
             'progress' => $progress->fetchAll()]);
     }
 
     /* -------- send one batch across regions, resumable -------- */
-    $sent = 0; $failed = 0; $touchedRegions = [];
+    /* POST &dry=1 walks a whole batch — query, brief build, log write — with the
+     * sends skipped and the log write rolled back. It is the only way to see why
+     * a batch fails without mailing everyone, so keep it. */
+    $dry = ($_GET['dry'] ?? '') === '1';
+    if ($dry) $db->beginTransaction();
+    $sent = 0; $failed = 0; $touchedRegions = []; $errors = [];
     foreach ($regionDefs as $def) {
         $regionKey = $def['key'] ?? '';
         if ($regionKey === '') continue;
@@ -331,11 +340,23 @@ try {
         foreach ($rows as $sub) {
             $unsub = 'https://www.blueseasfishing.com/api/brief-subscribe.php?action=unsubscribe&token=' . $sub['unsubscribe_token'];
             $html = briefHtml($brief, $def['label'] ?? $regionKey, $weekLabel, $unsub);
-            if ($apiKey !== '' && !bsfSmtpReady()) [$code, $err] = sendViaSendgrid($apiKey, $sub['email'], $subject, $html, $fromEmail, $fromName);
-            else [$code, $err] = sendViaMail($sub['email'], $subject, $html, $fromEmail, $fromName);
-            if ($code >= 200 && $code < 300) { $sent++; $done++; }
-            else { $failed++; error_log("weekly-brief send failed {$sub['email']} [$code] $err"); }
             $maxId = max($maxId, (int)$sub['id']);
+            if ($dry) { $done++; continue; }
+            /* One unusable address must not abort the batch: without this the
+             * thrower stops every later subscriber too, and because no cursor is
+             * written the same failure repeats every week. */
+            try {
+                if ($apiKey !== '' && !bsfSmtpReady()) [$code, $err] = sendViaSendgrid($apiKey, $sub['email'], $subject, $html, $fromEmail, $fromName);
+                else [$code, $err] = sendViaMail($sub['email'], $subject, $html, $fromEmail, $fromName);
+            } catch (Throwable $e) {
+                $code = 0; $err = get_class($e) . ': ' . $e->getMessage();
+            }
+            if ($code >= 200 && $code < 300) { $sent++; $done++; }
+            else {
+                $failed++;
+                error_log("weekly-brief send failed {$sub['email']} [$code] $err");
+                if (count($errors) < 5) $errors[] = $sub['email'] . ': ' . ($code ?: 'throw') . ' ' . $err;
+            }
         }
 
         $up = $db->prepare("INSERT INTO brief_send_log (week, region, recipients, last_id)
@@ -356,9 +377,13 @@ try {
         $left += (int)$st->fetchColumn();
     }
 
-    wOut(true, ['sent' => $sent, 'failed' => $failed, 'week' => $week,
-        'remaining' => $left, 'complete' => $left === 0, 'regions' => $touchedRegions]);
+    if ($dry) $db->rollBack();
+    wOut(true, ['sent' => $sent, 'failed' => $failed, 'week' => $week, 'dry' => $dry,
+        'remaining' => $left, 'complete' => $left === 0, 'regions' => $touchedRegions,
+        'errors' => $errors]);
 } catch (Throwable $e) {
     error_log('Blue Seas weekly-brief failure: ' . $e->getMessage());
-    wOut(false, 'Service temporarily unavailable', 500);
+    /* The only caller is the key-holder, so the reason belongs in the response:
+     * a bare "temporarily unavailable" is what hid a three-week outage. */
+    wOut(false, 'Service temporarily unavailable: ' . get_class($e) . ': ' . $e->getMessage(), 500);
 }
