@@ -34,8 +34,8 @@ the hosting rules file bounce notices) and pushes hard bounces to the server's
 then on by **both** senders: the monthly issue and the weekly bite brief (they
 share the `newsletter_suppressions` table, keyed by email). Only permanent
 failures (5.x.x) are suppressed: deferred notices (4.x.x) and out-of-office
-replies are ignored, and submitting either subscribe form again clears a
-suppression.
+replies are ignored, and confirming from either subscribe form again clears a
+suppression (the click, not the form — see below).
 
 `run-weekly.ps1` runs the same harvest first (`--days 30`). That is not
 redundant: the mailbox does not keep notices for a month. The 148 notices from
@@ -56,18 +56,26 @@ kept, an address that failed a real send and has shown no delivery evidence
 since is suppressed rather than re-mailed; either subscribe form clears the row
 again, and `?action=unsuppress` on the cron endpoint removes one by hand.
 
-## Brief signups are double opt-in
+## Signups are double opt-in (both lists)
 
-`api/brief-subscribe.php` keeps a three-state row: `pending` → `active` →
-`unsubscribed`, and only `active` is ever mailed. A signup writes `pending` and
-mails one confirmation link (14 days, localized to the page language); the row
-becomes `active` only when that link is opened in the real mailbox. A filled-in
-form therefore cannot put an address on the sending list — a scraped or
-purchased list can only produce rows that never send — and the hard-bounce
-suppression is cleared at that click, not at signup, so a bot cannot lift it
-either. Signing up with an already-suppressed address records the row and sends
-nothing, since a confirmation would only manufacture the bounce the list is
-there to stop. Resends are rate-limited per address and per IP.
+`api/brief-subscribe.php` (weekly brief) and `api/newsletter.php` (monthly
+issue) both keep a three-state row: `pending` → `active` → `unsubscribed`, and
+only `active` is ever mailed. A signup writes `pending` and mails one
+confirmation link (14 days, localized to the page language); the row becomes
+`active` only when that link is opened in the real mailbox. A filled-in form
+therefore cannot put an address on either sending list — a scraped or purchased
+list can only produce rows that never send — and the hard-bounce suppression is
+cleared at that click, not at signup, so a bot cannot lift it either. Signing up
+with an already-suppressed address records the row and sends nothing, since a
+confirmation would only manufacture the bounce the list is there to stop.
+Resends are rate-limited per address and per IP.
+
+Both endpoints share `api/optin.php`: the confirmation wording and pages in all
+seven translated languages (plus English), the schema upgrade that adds
+`pending`/`confirm_token`/`confirmed_at` to a table that predates it, and the
+throttle. Adding a third list should reuse it rather than copy it. Existing
+active rows are never re-set to pending — an upgrade must not un-subscribe the
+people already on the list.
 
 ## Reporting, health and rehearsals
 

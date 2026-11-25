@@ -286,12 +286,14 @@
       email: email,
       state: document.getElementById('m-state').value,
       consent: 'yes',
-      source: 'subscribe-page'
+      source: 'subscribe-page',
+      lang: (document.documentElement.lang || 'en').slice(0, 2)
     });
     fetch('/api/newsletter.php', { method: 'POST', body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) throw new Error(j.error || 'Subscription failed.');
+        if (j.data && j.data.status === 'pending') { msg('m-msg', j.data.message || 'Check your inbox to confirm.'); return; }
         done('monthly', email);
       })
       .catch(function (err) { msg('m-msg', err.message || 'Service temporarily unavailable.', true); })
