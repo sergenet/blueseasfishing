@@ -39,6 +39,15 @@ def _suppress_module():
     return mod
 
 
+def _health_module():
+    """Reuse health-check.py's retirement strip, so the alert email and this
+    report cannot drift into two different charts of the same data."""
+    spec = importlib.util.spec_from_file_location("health_check", BASE / "health-check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def server_status(kind: str) -> dict:
     sb = _suppress_module()
     key = sb.local_cron_key()
@@ -110,6 +119,11 @@ def build_report(sent: int, failed: int, suppressed_new: int, status: dict, kind
             f"  Transport:       {transport}",
             "",
         ]
+        # Delivered / failed / retired shape in one email: the strip says whether
+        # the month's retirements arrived as one wave or a steady trickle.
+        if "retired_daily_30d" in status:
+            lines.append(_health_module().retirement_chart(status.get("retired_daily_30d")))
+            lines.append("")
         recent = status.get("recent_sends") or []
         if recent:
             lines.append("Recent server sends")

@@ -164,6 +164,27 @@ def retirement_chart(daily, days: int = RETIRE_CHART_DAYS) -> str:
     ])
 
 
+def snapshot_change_lines(current: dict, previous: dict) -> list:
+    """Counters that actually moved since the last healthy check.
+
+    The alert already says what is wrong; repeating five unchanged totals under
+    it is noise that makes a real change harder to spot. Only counters with both
+    an old and a new reading are compared, and a moved counter is shown as
+    old -> new so the direction is unambiguous.
+    """
+    lines = []
+    for label, cur, prev in (
+        ("Subscribers", current.get("subscribers"), previous.get("subscribers")),
+        ("Unconfirmed (monthly)", current.get("pending", None), previous.get("pending")),
+        ("Unconfirmed (brief)", current.get("brief_pending"), previous.get("pending_brief")),
+        ("Brief subscribers", current.get("brief_active"), previous.get("brief_active")),
+        ("Retired, last 7 days", current.get("retired_7d"), previous.get("retired_7d")),
+    ):
+        if isinstance(cur, int) and isinstance(prev, int) and cur != prev:
+            lines.append(f"  {label}: {prev} -> {cur}")
+    return lines
+
+
 def load_state() -> dict:
     try:
         return json.loads(STATE.read_text(encoding="utf-8"))
@@ -298,7 +319,29 @@ def main() -> int:
               f"brief {brief_active} ({brief_pending} unconfirmed)")
         return 0
 
-    body = "\n".join([
+    # Only what moved. A routine week should read in three lines, not fifteen.
+    changed = snapshot_change_lines({
+        "subscribers": subscribers,
+        "pending": pending_total,
+        "brief_pending": brief_pending,
+        "brief_active": brief_active,
+        "retired_7d": retired_total,
+    }, state)
+    if not changed:
+        changed = [
+            f"No change since the last check ({subscribers if subscribers is not None else 'unknown'} subscribers, "
+            f"{sendable if sendable is not None else 'unknown'} sendable, "
+            f"{suppressed if suppressed is not None else 'unknown'} suppressed, "
+            f"{pending if pending is not None else 'unknown'} unconfirmed)."
+        ]
+    else:
+        when = str(state.get("checked_at") or "the last check").replace("T", " ")[:16]
+        changed = [f"Changed since the last check ({when}):"] + changed
+
+    # Advice only for the problem that is actually present: an auth alert has no
+    # business explaining bot waves, and vice versa.
+    signup_related = any(p.startswith(("UNCONFIRMED", "RETIREMENTS")) for p in problems)
+    parts = [
         "Blue Seas Fishing - newsletter health check",
         stamp,
         "",
@@ -307,27 +350,25 @@ def main() -> int:
         "",
         retirement_chart(retired_daily),
         "",
-        f"Monthly:  {subscribers if subscribers is not None else 'unknown'} active, "
-        f"{sendable if sendable is not None else 'unknown'} sendable, "
-        f"{suppressed if suppressed is not None else 'unknown'} suppressed, "
-        f"{pending if pending is not None else 'unknown'} unconfirmed",
-        f"Brief:    {brief_active if brief_active is not None else 'unknown'} active, "
-        f"{brief_pending if brief_pending is not None else 'unknown'} unconfirmed",
-        f"Retired:  {retired_total if retired_total is not None else 'unknown'} unconfirmed in the last 7 days, "
-        f"{prev_retired if isinstance(prev_retired, int) else 'no baseline yet'} at the previous check",
-        f"Previous: {previous if isinstance(previous, int) else 'no baseline yet'} subscribers, "
-        f"{prev_pending if isinstance(prev_pending, int) else 'no baseline yet'} unconfirmed",
+        *changed,
         "",
-        "Unconfirmed rows are never mailed and never appear in a send, so a bot wave",
-        "costs nothing but server work. If the numbers keep climbing, look at the",
-        "signup form (honeypot field, per-IP throttle) rather than at the list.",
-        "",
-        "If the relay password changed: update BSF_MAIL_PASS in .env, then run",
-        "  python set-smtp-relay.py",
-        "so the server uses it too.",
-        "",
-        "Run by the weekly scheduled task 'BlueSeas Newsletter Health'.",
-    ])
+    ]
+    if signup_related:
+        parts += [
+            "Unconfirmed rows are never mailed and never appear in a send, so a bot wave",
+            "costs nothing but server work. If the numbers keep climbing, look at the",
+            "signup form (honeypot field, per-IP throttle) rather than at the list.",
+            "",
+        ]
+    if not auth_ok:
+        parts += [
+            "If the relay password changed: update BSF_MAIL_PASS in .env, then run",
+            "  python set-smtp-relay.py",
+            "so the server uses it too.",
+            "",
+        ]
+    parts.append("Run by the weekly scheduled task 'BlueSeas Newsletter Health'.")
+    body = "\n".join(parts)
 
     subject = "Newsletter health: " + (
         "relay auth failing" if not auth_ok
