@@ -241,7 +241,7 @@
     statusEl.className = '';
     if (!email) { statusEl.textContent = 'Einstellungen auf diesem Gerät gespeichert.'; return; }
     statusEl.textContent = 'Wird gespeichert…';
-    var body = new URLSearchParams({ action:'subscribe', email: email, region: region.value, consent:'yes', source:'members-area' });
+    var body = new URLSearchParams({ action:'subscribe', email: email, region: region.value, consent:'yes', source:'members-area', lang: (document.documentElement.lang || 'en').slice(0, 2) });
     fetch('/api/brief-subscribe.php', { method:'POST', credentials:'include',
       headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
       .then(function(r){ return r.json(); })
@@ -278,7 +278,7 @@
     if (!email || email.indexOf('@') === -1) { statusEl.className='err'; statusEl.textContent = 'Geben Sie eine gültige E-Mail-Adresse ein.'; return; }
     if (!consent) { statusEl.className='err'; statusEl.textContent = 'Bitte stimmen Sie dem wöchentlichen Brief zu.'; return; }
     statusEl.textContent = 'Anmeldung läuft…';
-    var body = new URLSearchParams({ action:'subscribe', email: email, region: gateRegion.value, consent:'yes', source:'members-area-gate' });
+    var body = new URLSearchParams({ action:'subscribe', email: email, region: gateRegion.value, consent:'yes', source:'members-area-gate', lang: (document.documentElement.lang || 'en').slice(0, 2) });
     fetch('/api/brief-subscribe.php', { method:'POST', credentials:'include',
       headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
       .then(function(r){ return r.json(); })

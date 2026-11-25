@@ -56,6 +56,19 @@ kept, an address that failed a real send and has shown no delivery evidence
 since is suppressed rather than re-mailed; either subscribe form clears the row
 again, and `?action=unsuppress` on the cron endpoint removes one by hand.
 
+## Brief signups are double opt-in
+
+`api/brief-subscribe.php` keeps a three-state row: `pending` → `active` →
+`unsubscribed`, and only `active` is ever mailed. A signup writes `pending` and
+mails one confirmation link (14 days, localized to the page language); the row
+becomes `active` only when that link is opened in the real mailbox. A filled-in
+form therefore cannot put an address on the sending list — a scraped or
+purchased list can only produce rows that never send — and the hard-bounce
+suppression is cleared at that click, not at signup, so a bot cannot lift it
+either. Signing up with an already-suppressed address records the row and sends
+nothing, since a confirmation would only manufacture the bounce the list is
+there to stop. Resends are rate-limited per address and per IP.
+
 ## Reporting, health and rehearsals
 
 Both senders report themselves. `send-report.py` emails delivered / failed (plus

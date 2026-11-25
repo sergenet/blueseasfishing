@@ -736,7 +736,8 @@ document.getElementById('newsletter-form').addEventListener('submit', async func
             email: form.querySelector('input[name="email"]').value.trim(),
             region: region,
             consent: 'yes',
-            source: form.querySelector('input[name="source"]').value || 'homepage'
+            source: form.querySelector('input[name="source"]').value || 'homepage',
+            lang: (document.documentElement.lang || 'en').slice(0, 2)
         });
         fetch('/api/brief-subscribe.php', {
             method: 'POST',
