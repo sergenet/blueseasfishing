@@ -399,16 +399,21 @@ foreach ($recipients as $r) {
 
 /* recipients accumulates what was accepted (it is the delivered count the
  * dashboard and reports read); failed accumulates the rest, so an issue's
- * history survives after the batch response is gone. */
-$up = $db->prepare("INSERT INTO newsletter_send_log (stamp, issue, recipients, failed, last_id)
-    VALUES (?,'monthly',?,?,?)
-    ON DUPLICATE KEY UPDATE recipients = recipients + VALUES(recipients),
-        failed = failed + VALUES(failed), last_id = VALUES(last_id)");
-$up->execute([$stamp, $sent, $failed, $maxId]);
-
+ * history survives after the batch response is gone. `unreached` is measured
+ * after the batch: sendable rows still past the cursor, i.e. addresses this
+ * issue has not attempted yet. It is overwritten each batch rather than summed,
+ * so the row reads 0 only once the whole list has been covered - a send that
+ * stops part-way keeps the shortfall visible in the history. */
 $left = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
     WHERE s.status='active' AND s.id > {$maxId}
       AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)")->fetchColumn();
+
+$up = $db->prepare("INSERT INTO newsletter_send_log (stamp, issue, recipients, failed, last_id, unreached)
+    VALUES (?,'monthly',?,?,?,?)
+    ON DUPLICATE KEY UPDATE recipients = recipients + VALUES(recipients),
+        failed = failed + VALUES(failed), last_id = VALUES(last_id),
+        unreached = VALUES(unreached)");
+$up->execute([$stamp, $sent, $failed, $maxId, $left]);
 } catch (Throwable $e) {
     error_log('Blue Seas newsletter send failure: ' . $e->getMessage());
     out(false, 'Send failed: ' . $e->getMessage(), 500);

@@ -103,6 +103,10 @@ try {
     exit 0
   }
 
+  # Set when the send finished but left part of the list un-mailed. Reported at
+  # the end of the run so the self-check still runs first.
+  $partialSend = $false
+
   # 5) Newsletter send (server-side cron; resumable batches, send-once per month)
   if (-not $SkipNewsletter) {
     # setx values don't reach already-running parents; read the user env directly
@@ -137,10 +141,17 @@ try {
       # 5b) Report the outcome by email: delivered, failed and newly suppressed,
       #     plus the list as the server sees it. Non-fatal - the send already
       #     succeeded at this point and a mail hiccup must not fail the run.
+      #     Exit 2 means the send did not cover the whole list: the email still
+      #     goes out, and the run is marked incomplete below.
       Push-Location $root
       try {
         python send-report.py --sent $totalSent --failed $totalFailed --suppressed-new $harvestNew
-        if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: the send report email could not be delivered." }
+        if ($LASTEXITCODE -eq 2) {
+          $partialSend = $true
+          Write-Host "PARTIAL SEND: subscribers were left un-mailed - re-run the send to finish the list."
+        } elseif ($LASTEXITCODE -ne 0) {
+          Write-Host "WARNING: the send report email could not be delivered."
+        }
       } finally { Pop-Location }
     }
   }
@@ -154,6 +165,11 @@ try {
     Write-Host ("Self-check: {0} (api: {1}, mode: {2})" -f $sc.status, $sc.data.api, $sc.data.send_mode)
   } catch {
     Write-Host "SELF-CHECK FAILED - alert email sent to contact@blueseasfishing.com"
+    exit 1
+  }
+
+  if ($partialSend) {
+    Write-Host "MONTHLY RUN INCOMPLETE: the issue did not reach every subscriber - see the report email for the count, then re-run."
     exit 1
   }
 

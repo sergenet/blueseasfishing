@@ -61,6 +61,21 @@ def server_status(kind: str) -> dict:
     return resp["data"]
 
 
+def attempted_gap(sent: int, failed: int, status: dict):
+    """Sendable addresses this run never attempted, or None if the server has no
+    sendable figure to compare against.
+
+    Delivered + failed is what the run actually attempted. Anything still
+    sendable beyond that was skipped: a stopped batch loop, or subscribers who
+    signed up mid-send and landed past the resumable cursor.
+    """
+    try:
+        expected = int(status.get("sendable"))
+    except (TypeError, ValueError):
+        return None
+    return expected - (sent + failed)
+
+
 def build_report(sent: int, failed: int, suppressed_new: int, status: dict, kind: str) -> str:
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     subs = status.get("subscribers", "?")
@@ -78,11 +93,7 @@ def build_report(sent: int, failed: int, suppressed_new: int, status: dict, kind
     # sendable right now, a shortfall means the send stopped before the list ran
     # out — the one failure mode that looks like success in a "120 sent" subject.
     attempted = sent + failed
-    try:
-        expected = int(sendable)
-    except (TypeError, ValueError):
-        expected = None
-    gap = None if expected is None else expected - attempted
+    gap = attempted_gap(sent, failed, status)
     if gap is None:
         unreached = "Unreached:         ?   (no sendable count from the server)"
     elif gap > 0:
@@ -177,14 +188,20 @@ def main() -> int:
         return 1
 
     body = build_report(args.sent, args.failed, args.suppressed_new, status, args.kind)
+    # Only the monthly issue has a whole-list figure to compare against (the
+    # weekly brief goes out per region), so the partial-send gate is monthly.
+    gap = attempted_gap(args.sent, args.failed, status) if args.kind == "monthly" else None
+    partial = gap is not None and gap > 0
     label = "Monthly issue" if args.kind == "monthly" else "Weekly brief"
     subject = f"{label}: {args.sent} sent, {args.failed} failed"
     if args.kind == "monthly" and args.suppressed_new:
         subject += f", {args.suppressed_new} suppressed"
+    if partial:
+        subject += f", {gap} NOT REACHED"
 
     if args.dry_run:
         print(f"Subject: {subject}\n\n{body}")
-        return 0
+        return 0  # a rehearsal reports; it never fails the pipeline
 
     import mailer
     ok, detail = mailer.send_mail(subject, body, args.to)
@@ -192,6 +209,11 @@ def main() -> int:
         print(f"ERROR: report email failed: {detail}")
         return 1
     print(f"Report emailed to {args.to or 'the mailbox'}: {detail}")
+    if partial:
+        # Exit code 2 is reserved for "the send did not cover the list" so the
+        # calling task can fail the run without confusing it with a mail error.
+        print(f"PARTIAL SEND: {gap} sendable subscriber(s) were never attempted.")
+        return 2
     return 0
 
 

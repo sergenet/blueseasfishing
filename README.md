@@ -92,7 +92,10 @@ alert ever read.
 Both senders report themselves. `send-report.py` emails delivered / failed (plus
 newly suppressed, unconfirmed, retired and the live list counts for the monthly
 issue) once a send finishes; `run-monthly.ps1` and `run-weekly.ps1` call it
-automatically and non-fatally. `health-check.py` runs weekly (task **BlueSeas Newsletter Health**,
+automatically. A mail failure only warns, but a monthly report that finds the
+send covered less than the sendable list exits 2, and `run-monthly` then finishes
+with exit 1 and `MONTHLY RUN INCOMPLETE` — a half-delivered issue must not look
+like a clean run in Task Scheduler. `health-check.py` runs weekly (task **BlueSeas Newsletter Health**,
 Mon 07:30) and alerts only when something is wrong: the relay rejecting the
 password, `send_mode` not `smtp`, the active subscriber count dropping 5% (and
 at least 5 subscribers), a jump of 10+ unconfirmed signups since the last
@@ -108,8 +111,9 @@ Nothing in a pending row can be mailed, so the alert is about the form being
 hammered, not about list damage.
 
 The same numbers are on `/admin` (suppressed, sendable, unconfirmed, retired,
-plus an issue-history table of delivered / failed / retired per send, each with
-a per-day retirement sparkline) and, as an aggregate block refreshed by the
+plus an issue-history table of delivered / failed / not-reached / retired per
+send, each with a per-day retirement sparkline; not-reached is the send's
+shortfall, shown in amber when non-zero, so a partial send is visible there too) and, as an aggregate block refreshed by the
 daily sync, on the control room dashboard — where a block older than a day is
 labelled STALE rather than passed off as current. The weekly alert email and
 the monthly send report both carry a 30-day retirement strip (one ASCII column

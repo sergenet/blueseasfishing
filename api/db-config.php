@@ -34,6 +34,10 @@ function bsfEnsureSendLogColumns(PDO $db): void {
     $columns = [
         'last_id' => "ALTER TABLE newsletter_send_log ADD COLUMN last_id BIGINT UNSIGNED NOT NULL DEFAULT 0 AFTER recipients",
         'failed'  => "ALTER TABLE newsletter_send_log ADD COLUMN failed INT UNSIGNED NOT NULL DEFAULT 0 AFTER recipients",
+        /* Sendable addresses left past the cursor when the last batch ended:
+         * a snapshot, not a running total, so it drops back to 0 on the batch
+         * that finishes the issue. */
+        'unreached' => "ALTER TABLE newsletter_send_log ADD COLUMN unreached INT UNSIGNED NOT NULL DEFAULT 0 AFTER failed",
     ];
     foreach ($columns as $col => $ddl) {
         try {

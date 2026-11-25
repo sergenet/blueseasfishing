@@ -650,7 +650,7 @@ bsfEnsureSendLogColumns($db);
  * around the send rather than a send outcome. */
 $history = [];
 try {
-    $history = $db->query("SELECT l.stamp, l.issue, l.recipients, l.failed, l.sent_at,
+    $history = $db->query("SELECT l.stamp, l.issue, l.recipients, l.failed, l.unreached, l.sent_at,
             COALESCE((SELECT SUM(r.retired) FROM newsletter_signup_retirements r
                       WHERE DATE_FORMAT(r.retired_at,'%Y-%m') = l.stamp), 0) AS retired
         FROM newsletter_send_log l ORDER BY l.sent_at DESC LIMIT 12")->fetchAll();
@@ -1133,13 +1133,15 @@ $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
 
   <h2>Issue history</h2>
   <table>
-    <tr><th>Issue</th><th>Delivered</th><th>Failed</th><th>Retired that month</th><th>Sent</th></tr>
-    <?php if (!$history): ?><tr><td class="sub" colspan="5">No sends logged yet.</td></tr><?php endif; ?>
+    <tr><th>Issue</th><th>Delivered</th><th>Failed</th><th>Not reached</th><th>Retired that month</th><th>Sent</th></tr>
+    <?php if (!$history): ?><tr><td class="sub" colspan="6">No sends logged yet.</td></tr><?php endif; ?>
     <?php foreach ($history as $r): ?>
     <tr>
       <td><?= h($r['stamp']) ?> · <?= h($r['issue']) ?></td>
       <td style="font-weight:700"><?= (int)$r['recipients'] ?></td>
       <td style="color:<?= (int)$r['failed'] > 0 ? '#991b1b' : 'var(--muted)' ?>"><?= (int)$r['failed'] ?></td>
+      <td style="color:<?= (int)$r['unreached'] > 0 ? '#b45309' : 'var(--muted)' ?>;font-weight:<?= (int)$r['unreached'] > 0 ? '700' : '400' ?>"
+          title="Sendable addresses this issue never attempted - re-run the send to finish them"><?= (int)$r['unreached'] > 0 ? (int)$r['unreached'] . ' (partial)' : '0' ?></td>
       <td>
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-weight:600;min-width:18px"><?= (int)$r['retired'] ?></span>
@@ -1150,7 +1152,7 @@ $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
     </tr>
     <?php endforeach; ?>
   </table>
-  <p class="sub">Delivered is what the transport accepted. Failures are logged with the address and error in api/error_log. Retired counts expired unconfirmed signups in that month, and the bars are those retirements per day (tallest day scaled to the row height) — a burst reads as one spike, a steady trickle as an even comb. Rows sent before the failure tally existed read 0.</p>
+  <p class="sub">Delivered is what the transport accepted. Failures are logged with the address and error in api/error_log. Not reached is how many sendable subscribers the issue had not attempted when its last batch finished: 0 means the whole list was covered, a number in amber means the send stopped part-way and needs another run. Retired counts expired unconfirmed signups in that month, and the bars are those retirements per day (tallest day scaled to the row height) — a burst reads as one spike, a steady trickle as an even comb. Rows sent before the failure and not-reached tallies existed read 0.</p>
 
   <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px">
     <h2 style="margin:0">All subscribers (newest first)</h2>
