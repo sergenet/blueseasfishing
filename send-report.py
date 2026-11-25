@@ -73,6 +73,23 @@ def build_report(sent: int, failed: int, suppressed_new: int, status: dict, kind
     oldest = status.get("pending_oldest_days")
     retired = status.get("retired_30d", "?")
     pending_note = f"   (oldest waiting {oldest}d)" if oldest else "   (none waiting)"
+
+    # Delivered + failed is what the run actually attempted. Compared with what is
+    # sendable right now, a shortfall means the send stopped before the list ran
+    # out — the one failure mode that looks like success in a "120 sent" subject.
+    attempted = sent + failed
+    try:
+        expected = int(sendable)
+    except (TypeError, ValueError):
+        expected = None
+    gap = None if expected is None else expected - attempted
+    if gap is None:
+        unreached = "Unreached:         ?   (no sendable count from the server)"
+    elif gap > 0:
+        unreached = (f"Unreached:         {gap}   PARTIAL SEND - these were never attempted; "
+                     "re-run the send to finish the list")
+    else:
+        unreached = "Unreached:         0   (the whole sendable list was attempted)"
     lines = [
         "Blue Seas Fishing - " + ("monthly issue report" if kind == "monthly" else "weekly bite brief report"),
         now,
@@ -108,6 +125,8 @@ def build_report(sent: int, failed: int, suppressed_new: int, status: dict, kind
         lines += [
             f"Delivered:         {sent}",
             f"Failed:            {failed}",
+            f"Attempted:         {attempted}   (delivered + failed)",
+            unreached,
             f"Newly suppressed:  {suppressed_new}   (hard bounces removed before this send)",
             "",
             "List right now",

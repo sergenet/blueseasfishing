@@ -341,6 +341,9 @@ def main() -> int:
     # Advice only for the problem that is actually present: an auth alert has no
     # business explaining bot waves, and vice versa.
     signup_related = any(p.startswith(("UNCONFIRMED", "RETIREMENTS")) for p in problems)
+    # A drop or a retirement spike is a question about history, which lives in one
+    # place. Auth and send-mode problems do not need it.
+    wants_history = any(p.startswith(("SUBSCRIBER DROP", "RETIREMENTS")) for p in problems)
     parts = [
         "Blue Seas Fishing - newsletter health check",
         stamp,
@@ -353,6 +356,8 @@ def main() -> int:
         *changed,
         "",
     ]
+    if wants_history:
+        parts += ["Issue history: https://www.blueseasfishing.com/admin", ""]
     if signup_related:
         parts += [
             "Unconfirmed rows are never mailed and never appear in a send, so a bot wave",

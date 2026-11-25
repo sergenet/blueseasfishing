@@ -114,9 +114,11 @@ daily sync, on the control room dashboard — where a block older than a day is
 labelled STALE rather than passed off as current. The weekly alert email and
 the monthly send report both carry a 30-day retirement strip (one ASCII column
 per day, so a burst is a spike in the line rather than a number); the alert
-lists only counters that moved since the last healthy check, and the daily
-traffic digest mentions the list only when its block is stale or unconfirmed
-signups are waiting. The
+lists only counters that moved since the last healthy check and links to
+`/admin` for drops and retirement spikes, and the daily traffic digest mentions
+the list only when its block is stale or unconfirmed signups are waiting. Both
+reports show attempted (delivered + failed) against sendable, so a send that
+stopped early shows a `PARTIAL SEND` shortfall instead of looking complete. The
 control room's web root is world-readable, so that block carries counts only —
 never an address.
 
