@@ -5,95 +5,170 @@ Namecheap counts one inode per file and one per directory, mail and cPanel
 internals included, so hitting the backup limit is usually thousands of small
 generated files rather than a few big ones.
 
-Pure-FTPd here supports `LIST -R`, which returns the whole visible tree in one
-round trip, so this is fast; per-directory MLSD was minutes of latency per
-thousand folders. The walk is cached to logs/inode-listing.txt.
+Pure-FTPd here supports `LIST -R`, but it stops after 10,000 entries and says
+nothing about it — a single whole-account listing silently looks like a complete
+walk that happens to total exactly 10,000. So the root is listed once for its
+own entries and then every top-level folder is listed separately, which keeps
+each listing under the cap. The walk is cached to logs/inode-entries.json.
 
 Usage:
-  python scan-inodes.py            # use today's cached listing
+  python scan-inodes.py            # use the cached walk
   python scan-inodes.py --fresh    # re-list from the server
   python scan-inodes.py --json     # machine-readable summary
 """
 import ftplib
 import json
 import os
+import posixpath
 import sys
 from collections import Counter
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-LISTING = BASE / 'logs' / 'inode-listing.txt'
+CACHE = BASE / 'logs' / 'inode-entries.json'
 SUMMARY = BASE / 'logs' / 'inode-summary.json'
+
+# Pure-FTPd returns at most this many entries for one LIST -R before truncating.
+ENTRY_CAP = 10000
 
 # Trees that should never be on a web host, or are pure build output.
 DISPOSABLE = (
     'android-project/app/build/',
     'android-project/.gradle/',
     'android-project/build/',
-    '.gradle/',
-    'node_modules/',
 )
 
 
-def fetch_listing():
+def connect():
     import deploy
 
-    ftp = ftplib.FTP(deploy.FTP_HOST, deploy.FTP_USER, deploy.FTP_PASS, timeout=120)
-    lines = []
     try:
-        ftp.retrlines('LIST -R', lines.append)
-    finally:
+        ftp = ftplib.FTP_TLS(deploy.FTP_HOST, deploy.FTP_USER, deploy.FTP_PASS, timeout=120)
         try:
-            ftp.quit()
-        except Exception:
+            ftp.prot_p()
+        except ftplib.error_perm:
             pass
-    LISTING.parent.mkdir(exist_ok=True)
-    LISTING.write_text('\n'.join(lines), encoding='utf-8')
-    return lines
+    except (ftplib.error_perm, ConnectionRefusedError, EOFError):
+        ftp = ftplib.FTP(deploy.FTP_HOST, deploy.FTP_USER, deploy.FTP_PASS, timeout=120)
+    return ftp
 
 
-def parse(lines):
-    """Turn `LIST -R` output into (files, dirs) with sizes and paths."""
-    cur = '.'
-    files = []
-    dirs = []
+def parse_block(lines, base):
+    """Parse one `LIST -R` output into (files, dirs) as (path, size) / path."""
+    cur = base
+    files, dirs = [], []
     for line in lines:
         if not line or line.startswith('total '):
             continue
         if line.endswith(':') and not line.startswith(('-', 'd', 'l')):
-            cur = line[:-1].rstrip('/') or '.'
+            hdr = line[:-1].strip().rstrip('/')
+            if hdr.startswith('./'):
+                hdr = hdr[2:]
+            cur = base if hdr in ('', '.') else posixpath.join(base, hdr)
             continue
         parts = line.split(None, 8)
         if len(parts) < 9:
             continue
-        perm, _links, _owner, _group, size, _month, _day, _time, name = parts
-        path = os.path.join(cur, name).replace('\\', '/')
-        while path.startswith('./'):
-            path = path[2:]
+        perm, size, name = parts[0], parts[4], parts[8]
+        if name in ('.', '..'):
+            continue
+        path = posixpath.join(cur, name) if cur else name
         if perm.startswith('d'):
             dirs.append(path)
         elif perm.startswith('-'):
-            try:
-                size = int(size)
-            except ValueError:
-                size = 0
-            files.append((path, size))
+            files.append((path, int(size) if size.isdigit() else 0))
     return files, dirs
+
+
+def walk_chunk(session, base):
+    """List one folder's whole subtree, reconnecting if the session drops.
+
+    `session` is a one-element list holding the live FTP connection so a
+    reconnect here is visible to the next chunk.
+    """
+    for attempt in range(3):
+        try:
+            if base:
+                session[0].cwd(base)
+            lines = []
+            session[0].retrlines('LIST -R', lines.append)
+            if base:
+                session[0].cwd('/')
+            return parse_block(lines, base)
+        except (EOFError, OSError) as exc:
+            if attempt == 2:
+                raise
+            print(f'  reconnecting after {type(exc).__name__} on {base or "."}',
+                  file=sys.stderr)
+            try:
+                session[0].close()
+            except Exception:
+                pass
+            session[0] = connect()
+    return [], []
+
+
+def fetch_entries():
+    """Return (files, dirs, capped) for the whole account root, chunked."""
+    session = [connect()]
+    files, dirs = [], []
+    capped = []
+
+    # Root's own entries first (mlsd has no cap and costs one round trip).
+    for name, facts in session[0].mlsd('/'):
+        if name in ('.', '..'):
+            continue
+        if facts.get('type') == 'dir':
+            dirs.append(name)
+        else:
+            size = facts.get('size', '0')
+            files.append((name, int(size) if str(size).isdigit() else 0))
+
+    top_dirs = list(dirs)
+    print(f'walking {len(top_dirs)} top-level folders '
+          f'(one LIST -R each, cap {ENTRY_CAP:,}) ...', file=sys.stderr)
+    for i, top in enumerate(top_dirs, 1):
+        sub_files, sub_dirs = walk_chunk(session, top)
+        if len(sub_files) + len(sub_dirs) >= ENTRY_CAP - 1:
+            capped.append(top)
+        files.extend(sub_files)
+        dirs.extend(sub_dirs)
+        if i % 10 == 0:
+            print(f'  {i}/{len(top_dirs)} folders, {len(files) + len(dirs):,} inodes',
+                  file=sys.stderr)
+
+    try:
+        session[0].quit()
+    except Exception:
+        pass
+    return files, dirs, capped
+
+
+def load_cache():
+    data = json.loads(CACHE.read_text(encoding='utf-8'))
+    files = [(p, s) for p, s in data['files']]
+    dirs = data['dirs']
+    return files, dirs, data.get('capped', [])
+
+
+def save_cache(files, dirs, capped):
+    CACHE.parent.mkdir(exist_ok=True)
+    CACHE.write_text(json.dumps({
+        'capped': capped,
+        'files': files,
+        'dirs': dirs,
+    }), encoding='utf-8')
 
 
 def summarise(files, dirs):
     by_top = Counter()
-    by_top_dirs = Counter()
     by_dir = Counter()
     by_ext = Counter()
     disposable = Counter()
     for path in dirs:
-        top = path.split('/')[0]
-        by_top[top] += 1
-        by_top_dirs[top] += 1
+        by_top[path.split('/')[0]] += 1
     for path, _size in files:
-        top = path.split('/')[0]
-        by_top[top] += 1
+        by_top[path.split('/')[0]] += 1
         by_dir[path.rsplit('/', 1)[0] if '/' in path else '.'] += 1
         by_ext[os.path.splitext(path)[1].lower() or '<none>'] += 1
         for prefix in DISPOSABLE:
@@ -106,8 +181,7 @@ def summarise(files, dirs):
         'dirs': len(dirs),
         'visible_inodes': len(files) + len(dirs),
         'files_bytes': sum(s for _p, s in files),
-        'by_top': by_top.most_common(20),
-        'by_top_dirs': dict(by_top_dirs),
+        'by_top': by_top.most_common(25),
         'by_dir': by_dir.most_common(20),
         'by_ext': by_ext.most_common(15),
         'disposable': disposable.most_common(),
@@ -115,32 +189,35 @@ def summarise(files, dirs):
     }
 
 
-def report(summary, limit=200000, account_inodes=148345):
+def report(summary, capped, limit=200000, account_inodes=148345):
     vis = summary['visible_inodes']
-    print(f"Visible web root: {vis:,} inodes "
+    print(f"Visible to this FTP login: {vis:,} inodes "
           f"({summary['files']:,} files + {summary['dirs']:,} dirs, "
           f"{summary['files_bytes'] / 1e6:.0f} MB)")
-    print(f"Reported account wide: {account_inodes:,} inodes "
+    print(f"Reported account-wide:     {account_inodes:,} inodes "
           f"({account_inodes / limit * 100:.0f}% of the {limit:,} backup limit)")
-    print(f"Outside this FTP root: {account_inodes - vis:,} "
+    print(f"Outside this FTP login:    {account_inodes - vis:,} "
           f"({(account_inodes - vis) / account_inodes * 100:.0f}% of the account)")
+    if capped:
+        print(f"WARNING: hit the {ENTRY_CAP:,}-entry cap in: {', '.join(capped)} "
+              "- those counts are low.")
 
     print('\nTop-level directories')
     for name, count in summary['by_top']:
-        print(f"  {count:>7,}  {name}")
+        print(f"  {count:>9,}  {name}")
 
     print('\nBusiest directories')
     for name, count in summary['by_dir'][:12]:
-        print(f"  {count:>7,}  {name}")
+        print(f"  {count:>9,}  {name}")
 
     print('\nBy extension')
     for ext, count in summary['by_ext'][:10]:
-        print(f"  {count:>7,}  {ext}")
+        print(f"  {count:>9,}  {ext}")
 
     if summary['disposable']:
         print('\nDiscardable trees')
         for prefix, count in summary['disposable']:
-            print(f"  {count:>7,}  {prefix}")
+            print(f"  {count:>9,}  {prefix}")
 
     print('\nLargest files')
     for size, path in summary['biggest'][:10]:
@@ -148,18 +225,19 @@ def report(summary, limit=200000, account_inodes=148345):
 
 
 def main():
-    if LISTING.exists() and '--fresh' not in sys.argv:
-        lines = LISTING.read_text(encoding='utf-8').splitlines()
-        print(f'Using cached listing {LISTING} (--fresh to re-list)')
+    if CACHE.exists() and '--fresh' not in sys.argv:
+        files, dirs, capped = load_cache()
+        print(f'Using cached walk {CACHE} (--fresh to re-list)', file=sys.stderr)
     else:
-        lines = fetch_listing()
+        files, dirs, capped = fetch_entries()
+        save_cache(files, dirs, capped)
 
-    summary = summarise(*parse(lines))
+    summary = summarise(files, dirs)
     SUMMARY.write_text(json.dumps(summary, indent=2), encoding='utf-8')
     if '--json' in sys.argv:
         print(json.dumps(summary, indent=2))
         return 0
-    report(summary)
+    report(summary, capped)
     return 0
 
 

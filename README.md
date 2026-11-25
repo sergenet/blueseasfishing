@@ -132,6 +132,20 @@ never an address.
 building content, deploying, or mailing anyone, so the pre-send path can be
 tested any time.
 
+## Hosting inodes (Namecheap backup limit)
+
+Namecheap stops keeping a reserved backup of the account at 200,000 inodes (one per
+file *and* per directory). `python scan-inodes.py --fresh` walks the account over FTP
+and says where they are. Last measured 2026-11-25: **10,488 inodes (284 MB) visible**,
+of which the seven translation trees are ~8,100 — i.e. the website is ~7% of the
+account and **cannot** move that warning. The other ~138,000 sit outside this login
+(`mail/`, other docroots, cPanel internals), so the answer has to come from cPanel's
+**Files → File Usage** or a shell `du --inodes` on the account.
+
+`LIST -R` silently truncates at 10,000 entries, which is why the scanner lists each
+top-level folder separately; a single whole-account listing looks complete while
+quietly stopping at exactly 10,000.
+
 ## Where the other sites live
 
 Garden with Serge, TimerHaven, NexusCut, NewGiftsAndGadgets and LA Senior Services
