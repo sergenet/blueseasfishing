@@ -2147,8 +2147,18 @@ window.CAMPAIGN_STATE = {
       "primary_asset": "UGC video 8dcdc6ed-3322-44da-819e-7b738afa3293.mp4",
       "webhook_status": "Not Configured",
       "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-24.md"
+    },
+    {
+      "day": 20,
+      "date": "2026-11-25",
+      "timestamp": "2026-11-25T08:30:02.180024",
+      "theme": "Northern Pike Ambush Tactics & Weed Lines",
+      "asset_type": "image",
+      "primary_asset": "C-pike-1080x1080.jpg",
+      "webhook_status": "Not Configured",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-11-25.md"
     }
   ],
-  "last_run": "2026-11-24T08:30:04.329802",
-  "total_posted": 19
+  "last_run": "2026-11-25T08:30:02.180024",
+  "total_posted": 20
 };

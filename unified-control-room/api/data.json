@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-25T16:36:09.034729+00:00",
+  "lastUpdated": "2026-11-25T17:06:23.229686+00:00",
   "syncStatus": "ok",
   "sites": {
     "blueseasfishing": {
@@ -1132,7 +1132,7 @@
   },
   "alerts": [],
   "newsletter": {
-    "fetchedAt": "2026-11-25T16:38:19.991086+00:00",
+    "fetchedAt": "2026-11-25T17:08:46.209269+00:00",
     "monthly": {
       "active": 185,
       "sendable": 125,
