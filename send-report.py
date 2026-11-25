@@ -158,9 +158,17 @@ def build_report(sent: int, failed: int, suppressed_new: int, status: dict, kind
         if recent:
             lines.append("Recent server sends")
             for row in recent[:3]:
+                # A logged shortfall is history, not a live fault, but leaving it
+                # off would make a partial issue read like a complete one here.
+                short = row.get("unreached") or 0
+                try:
+                    short = int(short)
+                except (TypeError, ValueError):
+                    short = 0
                 lines.append(
                     f"  {row.get('stamp', '?')}  {row.get('issue', '?')}  "
                     f"{row.get('recipients', '?')} recipient(s)  {row.get('sent_at', '')}"
+                    + (f"  ({short} NOT REACHED)" if short > 0 else "")
                 )
             lines.append("")
 
