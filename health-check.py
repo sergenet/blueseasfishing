@@ -17,6 +17,13 @@
    trace of a form being hammered, and it is worth knowing before a send rather
    than discovering it months later.
 
+4. RETIREMENTS. Rows past the 14-day link life are deleted by api/pending-sweep.php
+   and the count is tallied by the server. A quiet week retires a handful; a jump
+   means a wave arrived two weeks earlier and is now expiring. This is the check
+   that still catches a wave the flood alert missed — one the check was failing
+   during, or a slow trickle that never crossed the per-run jump threshold but
+   added up.
+
 Quiet by design: no news is a silent exit 0. Anything wrong is emailed to the
 mailbox and exits 1, so a scheduled task shows Last Run Failed.
 
@@ -41,6 +48,8 @@ DROP_PERCENT = 5.0
 DROP_MIN = 5      # a 4 -> 0 swing is noise on a list this size, not an incident
 PENDING_SPIKE = 10  # new unconfirmed signups since the last healthy check
 PENDING_BLOAT_MIN = 25  # below this, unconfirmed rows are just people mid-flow
+RETIRE_SPIKE = 10   # unconfirmed signups retired in the last 7 days
+RETIRE_FACTOR = 2.0  # ...and at least double the last reading, so a slow drip is quiet
 
 
 def _suppress_module():
@@ -149,6 +158,20 @@ def main() -> int:
         brief_active = int(weekly.get("subscribers", 0))
         brief_pending = int(weekly.get("pending", 0))
 
+    retired_monthly = retired_brief = None
+    if monthly is not None and isinstance(monthly.get("retired_7d"), (int, str)):
+        try:
+            retired_monthly = int(monthly.get("retired_7d"))
+        except (TypeError, ValueError):
+            retired_monthly = None
+    if weekly is not None and isinstance(weekly.get("retired_7d"), (int, str)):
+        try:
+            retired_brief = int(weekly.get("retired_7d"))
+        except (TypeError, ValueError):
+            retired_brief = None
+    retired_counts = [v for v in (retired_monthly, retired_brief) if isinstance(v, int)]
+    retired_total = sum(retired_counts) if retired_counts else None
+
     state = load_state()
     previous = state.get("subscribers")
     dropped = 0
@@ -175,6 +198,19 @@ def main() -> int:
                 "size is a bot filling the form, not readers arriving."
             )
 
+    prev_retired = state.get("retired_7d")
+    if retired_total is not None and not args.reset:
+        doubled = not isinstance(prev_retired, int) or retired_total >= prev_retired * RETIRE_FACTOR
+        if retired_total >= RETIRE_SPIKE and doubled:
+            problems.append(
+                f"RETIREMENTS SPIKE: {retired_total} unconfirmed signup(s) retired in the last 7 "
+                f"days (was {prev_retired if isinstance(prev_retired, int) else 'no baseline'} at "
+                f"{state.get('checked_at', 'the last check')}). Retirements lag signups by the "
+                "14-day link life, so this is a wave that arrived about two weeks ago and has now "
+                "expired. Nobody was mailed, but the signup form was being filled by something that "
+                "cannot read a mailbox."
+            )
+
     if (isinstance(pending, int) and isinstance(subscribers, int) and subscribers >= PENDING_BLOAT_MIN
             and pending >= max(PENDING_BLOAT_MIN, subscribers * 2)):
         problems.append(
@@ -192,15 +228,20 @@ def main() -> int:
         "pending_monthly": pending,
         "pending_brief": brief_pending,
         "brief_active": brief_active,
+        "retired_7d": retired_total,
+        "retired_7d_monthly": retired_monthly,
+        "retired_7d_brief": retired_brief,
     }
 
     if not problems:
         if subscribers is not None and (args.reset or previous != subscribers
-                                        or prev_pending != pending_total):
+                                        or prev_pending != pending_total
+                                        or prev_retired != retired_total):
             save_state(snapshot)
         print(f"{stamp} OK - auth fine, {subscribers} subscribers "
               f"({sendable} sendable), {suppressed} suppressed, "
-              f"{pending} unconfirmed, brief {brief_active} ({brief_pending} unconfirmed)")
+              f"{pending} unconfirmed, {retired_total} retired this week, "
+              f"brief {brief_active} ({brief_pending} unconfirmed)")
         return 0
 
     body = "\n".join([
@@ -216,6 +257,8 @@ def main() -> int:
         f"{pending if pending is not None else 'unknown'} unconfirmed",
         f"Brief:    {brief_active if brief_active is not None else 'unknown'} active, "
         f"{brief_pending if brief_pending is not None else 'unknown'} unconfirmed",
+        f"Retired:  {retired_total if retired_total is not None else 'unknown'} unconfirmed in the last 7 days, "
+        f"{prev_retired if isinstance(prev_retired, int) else 'no baseline yet'} at the previous check",
         f"Previous: {previous if isinstance(previous, int) else 'no baseline yet'} subscribers, "
         f"{prev_pending if isinstance(prev_pending, int) else 'no baseline yet'} unconfirmed",
         "",
@@ -234,9 +277,12 @@ def main() -> int:
         "relay auth failing" if not auth_ok
         else f"{pending_total} unconfirmed signups" if pending_total is not None and any(
             p.startswith("UNCONFIRMED") for p in problems)
+        else f"{retired_total} signups retired" if retired_total is not None and any(
+            p.startswith("RETIREMENTS") for p in problems)
         else "subscriber drop"
     )
 
+    print(f"Subject: {subject}\n")
     print(body)
     if args.dry_run:
         print("\n[dry run] no alert email sent")

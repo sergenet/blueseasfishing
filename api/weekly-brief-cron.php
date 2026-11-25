@@ -319,8 +319,12 @@ try {
         $pending = (int)$db->query("SELECT COUNT(*) FROM weekly_brief_subscribers WHERE status='pending'")->fetchColumn();
         $pendingOldest = $db->query("SELECT DATEDIFF(NOW(), MIN(confirm_sent_at)) FROM weekly_brief_subscribers
             WHERE status='pending'")->fetchColumn();
+        /* Retirements in the last 7 days: the weekly watchdog compares this run
+         * to run, so an abandoned-signup wave shows up as a number that moved. */
+        $retired7 = bsfRetiredRecently($db, 'weekly_brief_subscribers', 7);
         wOut(true, ['subscribers' => $subs, 'sendable' => $sendable, 'pending' => $pending,
             'pending_oldest_days' => $pendingOldest === null ? null : (int)$pendingOldest,
+            'retired_7d' => $retired7,
             'week' => $week, 'batch_size' => $batch,
             'transport' => $transport, 'build' => BSF_BRIEF_BUILD,
             'progress' => $progress->fetchAll()]);

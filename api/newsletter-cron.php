@@ -264,8 +264,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         'pending_oldest_days' => ($p = $db->query("SELECT DATEDIFF(NOW(), MIN(confirm_sent_at))
             FROM newsletter_subscribers WHERE status='pending'")->fetchColumn()) === null ? null : (int)$p,
         /* Unconfirmed signups the sweep has retired in the last 30 days: the other
-         * half of the list-health story, reported alongside the live pending count. */
+         * half of the list-health story, reported alongside the live pending count.
+         * 7 days is what the weekly watchdog compares run to run. */
         'retired_30d' => bsfRetiredRecently($db, 'newsletter_subscribers'),
+        'retired_7d' => bsfRetiredRecently($db, 'newsletter_subscribers', 7),
         /* active minus suppressed = what the next issue will actually reach */
         'sendable' => (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
             WHERE s.status='active'
