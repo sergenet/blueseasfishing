@@ -119,6 +119,7 @@
     }
 
     renderKPIs();
+    renderNewsletter();
     renderSiteTabs();
     renderSitesGrid();
     renderChart();
@@ -134,6 +135,53 @@
     const alerts = Array.isArray(rawData && rawData.alerts) ? rawData.alerts : [];
     alertsEl.textContent = alerts.map((a) => a.message).join('  ·  ');
     alertsEl.hidden = alerts.length === 0;
+  }
+
+  // 4d. Newsletter list health. Counts only — see fetch_newsletter_health() in
+  // sync-ga4.py. Absent block means the sync skipped it (no key, or the site was
+  // unreachable), so the panel hides instead of showing invented zeros.
+  function renderNewsletter() {
+    const panel = document.getElementById('newsletterPanel');
+    const grid = document.getElementById('newsletterGrid');
+    const note = document.getElementById('newsletterNote');
+    const stampEl = document.getElementById('newsletterStamp');
+    if (!panel || !grid) return;
+
+    const nl = rawData && rawData.newsletter;
+    if (!nl || !nl.monthly) {
+      panel.hidden = true;
+      return;
+    }
+    const m = nl.monthly;
+    const b = nl.brief || {};
+    const fmt = (v) => (typeof v === 'number' ? v.toLocaleString() : '—');
+
+    const cards = [
+      { label: 'Monthly subscribers', value: m.active, sub: `${fmt(m.sendable)} sendable now` },
+      { label: 'Suppressed', value: m.suppressed, sub: 'hard bounces, never mailed' },
+      {
+        label: 'Unconfirmed',
+        value: m.unconfirmed,
+        sub: m.unconfirmed && m.pendingOldestDays ? `oldest waiting ${m.pendingOldestDays}d` : 'nobody mid-flow'
+      },
+      { label: 'Retired (30 days)', value: m.retired30d, sub: 'expired confirmation links' },
+      { label: 'Brief subscribers', value: b.active, sub: `${fmt(b.sendable)} sendable · ${fmt(b.unconfirmed)} unconfirmed` }
+    ];
+
+    grid.innerHTML = cards.map((c) => `
+      <div class="nl-card">
+        <div class="nl-value">${fmt(c.value)}</div>
+        <div class="nl-label">${c.label}</div>
+        <div class="nl-sub">${c.sub}</div>
+      </div>`).join('');
+
+    if (stampEl) stampEl.textContent = nl.fetchedAt ? `Updated ${formatTimeAgo(nl.fetchedAt)}` : '';
+    if (note) {
+      const parts = ['Counts only — no subscriber address is published here.'];
+      if (m.unconfirmed) parts.push('Unconfirmed signups never receive mail; retired are those past the 14-day confirmation window.');
+      note.textContent = parts.join(' ');
+    }
+    panel.hidden = false;
   }
 
   // 4b. Excluded-traffic notes, so a filtered period is never silently missing.

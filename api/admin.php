@@ -643,7 +643,18 @@ $bySource = $db->query("SELECT source, COUNT(*) n FROM newsletter_subscribers WH
                         GROUP BY source ORDER BY n DESC")->fetchAll();
 $rows = $db->query("SELECT email, status, state_slug, source, created_at
                     FROM newsletter_subscribers ORDER BY created_at DESC LIMIT 500")->fetchAll();
-$sends = $db->query("SELECT stamp, issue, recipients, sent_at FROM newsletter_send_log ORDER BY sent_at DESC LIMIT 6")->fetchAll();
+bsfEnsureSendLogColumns($db);
+/* Per-issue history, so delivered / failed / retired can be compared across
+ * sends instead of being read once in the report email. `retired` is the sweep
+ * log for that stamp's month: expired unconfirmed signups, i.e. list hygiene
+ * around the send rather than a send outcome. */
+$history = [];
+try {
+    $history = $db->query("SELECT l.stamp, l.issue, l.recipients, l.failed, l.sent_at,
+            COALESCE((SELECT SUM(r.retired) FROM newsletter_signup_retirements r
+                      WHERE DATE_FORMAT(r.retired_at,'%Y-%m') = l.stamp), 0) AS retired
+        FROM newsletter_send_log l ORDER BY l.sent_at DESC LIMIT 12")->fetchAll();
+} catch (Throwable $e) { /* no send log yet */ }
 
 /* ====== Members (users table) — each block defensive so one missing
    column/table never takes down the whole dashboard. ====== */
@@ -1071,17 +1082,21 @@ $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
     <?php endforeach; ?>
   </table>
 
-  <h2>Recent newsletter sends</h2>
+  <h2>Issue history</h2>
   <table>
-    <?php if (!$sends): ?><tr><td class="sub">No sends yet.</td></tr><?php endif; ?>
-    <?php foreach ($sends as $r): ?>
+    <tr><th>Issue</th><th>Delivered</th><th>Failed</th><th>Retired that month</th><th>Sent</th></tr>
+    <?php if (!$history): ?><tr><td class="sub" colspan="5">No sends logged yet.</td></tr><?php endif; ?>
+    <?php foreach ($history as $r): ?>
     <tr>
       <td><?= h($r['stamp']) ?> · <?= h($r['issue']) ?></td>
-      <td><?= (int)$r['recipients'] ?> sent</td>
+      <td style="font-weight:700"><?= (int)$r['recipients'] ?></td>
+      <td style="color:<?= (int)$r['failed'] > 0 ? '#991b1b' : 'var(--muted)' ?>"><?= (int)$r['failed'] ?></td>
+      <td><?= (int)$r['retired'] ?></td>
       <td style="text-align:right;color:var(--muted)"><?= h($r['sent_at']) ?></td>
     </tr>
     <?php endforeach; ?>
   </table>
+  <p class="sub">Delivered is what the transport accepted. Failures are logged with the address and error in api/error_log. Retired counts expired unconfirmed signups in that month; rows sent before the failure tally existed read 0.</p>
 
   <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px">
     <h2 style="margin:0">All subscribers (newest first)</h2>

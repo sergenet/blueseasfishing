@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-24T20:25:33.892631+00:00",
+  "lastUpdated": "2026-11-25T16:36:09.034729+00:00",
   "syncStatus": "ok",
   "sites": {
     "blueseasfishing": {
@@ -120,25 +120,25 @@
       },
       "breakdown": {
         "blueseasfishing": {
-          "visitors": 0,
-          "pageviews": 0,
-          "sessions": 0,
+          "visitors": 1,
+          "pageviews": 1,
+          "sessions": 1,
           "growth": "+Live",
           "topPages": [
             {
-              "path": "/",
-              "views": 0
+              "path": "/de/species/grey-mullet-thinlip.html",
+              "views": 1
             }
           ],
           "referrers": [
             {
-              "source": "Direct / Organic",
+              "source": "Organic Search",
               "share": 100
             }
           ],
           "devices": {
             "mobile": 0,
-            "desktop": 0,
+            "desktop": 100,
             "tablet": 0
           }
         },
@@ -212,24 +212,24 @@
           }
         },
         "newgiftsandgadgets": {
-          "visitors": 1,
-          "pageviews": 1,
-          "sessions": 1,
+          "visitors": 0,
+          "pageviews": 0,
+          "sessions": 0,
           "growth": "+Live",
           "topPages": [
             {
-              "path": "/cold-plunge/",
-              "views": 1
+              "path": "/",
+              "views": 0
             }
           ],
           "referrers": [
             {
-              "source": "Paid Search",
+              "source": "Direct / Organic",
               "share": 100
             }
           ],
           "devices": {
-            "mobile": 100,
+            "mobile": 0,
             "desktop": 0,
             "tablet": 0
           }
@@ -238,31 +238,31 @@
     },
     "week": {
       "totals": {
-        "visitors": 12,
-        "pageviews": 41,
-        "sessions": 15,
+        "visitors": 15,
+        "pageviews": 46,
+        "sessions": 19,
         "growth": "+Live GA4",
         "avgDuration": "2m 18s",
         "bounceRate": "42.1%"
       },
       "series": {
         "labels": [
-          "Wed",
           "Thu",
           "Fri",
           "Sat",
           "Sun",
           "Mon",
-          "Tue"
+          "Tue",
+          "Wed"
         ],
         "blueseasfishing": [
-          1,
           1,
           3,
           1,
           2,
           1,
-          0
+          1,
+          1
         ],
         "gardenwithserge": [
           0,
@@ -283,12 +283,12 @@
           0
         ],
         "nexuscut": [
-          1,
           0,
           0,
           1,
           0,
           0,
+          1,
           0
         ],
         "newgiftsandgadgets": [
@@ -297,15 +297,15 @@
           0,
           0,
           0,
-          0,
-          1
+          1,
+          0
         ]
       },
       "breakdown": {
         "blueseasfishing": {
-          "visitors": 9,
-          "pageviews": 29,
-          "sessions": 10,
+          "visitors": 11,
+          "pageviews": 31,
+          "sessions": 12,
           "growth": "+Live",
           "topPages": [
             {
@@ -332,16 +332,16 @@
           "referrers": [
             {
               "source": "Organic Search",
-              "share": 80
+              "share": 83
             },
             {
               "source": "Direct",
-              "share": 20
+              "share": 17
             }
           ],
           "devices": {
-            "mobile": 44,
-            "desktop": 56,
+            "mobile": 45,
+            "desktop": 55,
             "tablet": 0
           }
         },
@@ -392,9 +392,9 @@
           }
         },
         "nexuscut": {
-          "visitors": 2,
-          "pageviews": 10,
-          "sessions": 3,
+          "visitors": 3,
+          "pageviews": 13,
+          "sessions": 5,
           "growth": "+Live",
           "topPages": [
             {
@@ -402,35 +402,39 @@
               "views": 5
             },
             {
+              "path": "/editor",
+              "views": 3
+            },
+            {
               "path": "/account",
               "views": 2
             },
             {
+              "path": "/blog/fix-bad-audio-shorts",
+              "views": 1
+            },
+            {
               "path": "/downloads",
-              "views": 1
-            },
-            {
-              "path": "/editor",
-              "views": 1
-            },
-            {
-              "path": "/marketplace",
               "views": 1
             }
           ],
           "referrers": [
             {
-              "source": "Organic Search",
-              "share": 67
+              "source": "Direct",
+              "share": 40
             },
             {
-              "source": "Direct",
-              "share": 33
+              "source": "Organic Search",
+              "share": 40
+            },
+            {
+              "source": "Unassigned",
+              "share": 20
             }
           ],
           "devices": {
-            "mobile": 50,
-            "desktop": 50,
+            "mobile": 67,
+            "desktop": 33,
             "tablet": 0
           }
         },
@@ -461,9 +465,9 @@
     },
     "month": {
       "totals": {
-        "visitors": 178,
-        "pageviews": 340,
-        "sessions": 204,
+        "visitors": 167,
+        "pageviews": 321,
+        "sessions": 193,
         "growth": "+Live GA4",
         "avgDuration": "2m 18s",
         "bounceRate": "42.1%"
@@ -476,10 +480,10 @@
           "Week 4"
         ],
         "blueseasfishing": [
-          10,
+          9,
           12,
           12,
-          15
+          14
         ],
         "gardenwithserge": [
           0,
@@ -500,17 +504,17 @@
           10
         ],
         "newgiftsandgadgets": [
-          19,
-          23,
-          23,
-          28
+          17,
+          21,
+          21,
+          25
         ]
       },
       "breakdown": {
         "blueseasfishing": {
-          "visitors": 49,
-          "pageviews": 93,
-          "sessions": 52,
+          "visitors": 47,
+          "pageviews": 84,
+          "sessions": 50,
           "growth": "+Live",
           "topPages": [
             {
@@ -530,23 +534,23 @@
               "views": 2
             },
             {
-              "path": "/de/species/oilfish.html",
+              "path": "/es/destinations/louisiana-marshes.html",
               "views": 2
             }
           ],
           "referrers": [
             {
               "source": "Organic Search",
-              "share": 81
+              "share": 82
             },
             {
               "source": "Direct",
-              "share": 19
+              "share": 18
             }
           ],
           "devices": {
-            "mobile": 63,
-            "desktop": 35,
+            "mobile": 64,
+            "desktop": 34,
             "tablet": 2
           }
         },
@@ -598,17 +602,17 @@
         },
         "nexuscut": {
           "visitors": 35,
-          "pageviews": 107,
+          "pageviews": 106,
           "sessions": 50,
           "growth": "+Live",
           "topPages": [
             {
               "path": "/",
-              "views": 40
+              "views": 38
             },
             {
               "path": "/editor",
-              "views": 24
+              "views": 25
             },
             {
               "path": "/blog/edit-comedy-clips",
@@ -620,54 +624,54 @@
             },
             {
               "path": "/account",
-              "views": 5
+              "views": 4
             }
           ],
           "referrers": [
             {
               "source": "Direct",
-              "share": 52
+              "share": 50
             },
             {
               "source": "Organic Search",
               "share": 28
             },
             {
-              "source": "AI Assistant",
-              "share": 10
+              "source": "Unassigned",
+              "share": 12
             },
             {
-              "source": "Unassigned",
+              "source": "AI Assistant",
               "share": 10
             }
           ],
           "devices": {
-            "mobile": 25,
-            "desktop": 75,
+            "mobile": 28,
+            "desktop": 72,
             "tablet": 0
           }
         },
         "newgiftsandgadgets": {
-          "visitors": 93,
-          "pageviews": 139,
-          "sessions": 101,
+          "visitors": 84,
+          "pageviews": 130,
+          "sessions": 92,
           "growth": "+Live",
           "topPages": [
             {
               "path": "/",
-              "views": 22
+              "views": 21
             },
             {
               "path": "/audio/best-noise-canceling-headphones-for-travel-and-focus/",
-              "views": 8
-            },
-            {
-              "path": "/audio/best-wireless-earbuds-2026-noise-canceling-sound-quality-and-battery/",
               "views": 7
             },
             {
               "path": "/product/aerolatte-handheld-milk-frother/",
               "views": 7
+            },
+            {
+              "path": "/audio/best-wireless-earbuds-2026-noise-canceling-sound-quality-and-battery/",
+              "views": 6
             },
             {
               "path": "/cold-plunge/",
@@ -677,7 +681,7 @@
           "referrers": [
             {
               "source": "Direct",
-              "share": 92
+              "share": 91
             },
             {
               "source": "Paid Search",
@@ -702,9 +706,9 @@
     },
     "total": {
       "totals": {
-        "visitors": 6535,
-        "pageviews": 11747,
-        "sessions": 8377,
+        "visitors": 6538,
+        "pageviews": 11752,
+        "sessions": 8381,
         "growth": "+Live GA4",
         "avgDuration": "2m 18s",
         "bounceRate": "42.1%"
@@ -756,7 +760,7 @@
           0,
           14,
           37,
-          40
+          42
         ],
         "gardenwithserge": [
           9,
@@ -828,7 +832,7 @@
           33,
           52,
           84,
-          25
+          26
         ],
         "newgiftsandgadgets": [
           0,
@@ -857,9 +861,9 @@
       },
       "breakdown": {
         "blueseasfishing": {
-          "visitors": 83,
-          "pageviews": 585,
-          "sessions": 236,
+          "visitors": 85,
+          "pageviews": 587,
+          "sessions": 238,
           "growth": "+Live",
           "topPages": [
             {
@@ -890,7 +894,7 @@
             },
             {
               "source": "Organic Search",
-              "share": 21
+              "share": 22
             },
             {
               "source": "Unassigned",
@@ -1014,9 +1018,9 @@
           }
         },
         "nexuscut": {
-          "visitors": 252,
-          "pageviews": 589,
-          "sessions": 308,
+          "visitors": 253,
+          "pageviews": 592,
+          "sessions": 310,
           "growth": "+Live",
           "topPages": [
             {
@@ -1025,7 +1029,7 @@
             },
             {
               "path": "/editor",
-              "views": 170
+              "views": 172
             },
             {
               "path": "/downloads",
@@ -1051,7 +1055,7 @@
             },
             {
               "source": "Unassigned",
-              "share": 5
+              "share": 6
             },
             {
               "source": "AI Assistant",
@@ -1064,7 +1068,7 @@
           ],
           "devices": {
             "mobile": 19,
-            "desktop": 81,
+            "desktop": 80,
             "tablet": 0
           }
         },
@@ -1126,5 +1130,24 @@
       }
     }
   },
-  "alerts": []
+  "alerts": [],
+  "newsletter": {
+    "fetchedAt": "2026-11-25T16:38:19.991086+00:00",
+    "monthly": {
+      "active": 185,
+      "sendable": 125,
+      "suppressed": 86,
+      "unconfirmed": 0,
+      "pendingOldestDays": null,
+      "retired30d": 0
+    },
+    "brief": {
+      "active": 80,
+      "sendable": 5,
+      "suppressed": null,
+      "unconfirmed": 0,
+      "pendingOldestDays": null,
+      "retired30d": null
+    }
+  }
 }

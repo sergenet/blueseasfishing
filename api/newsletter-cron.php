@@ -93,11 +93,9 @@ if (!$col) {
     $db->exec("ALTER TABLE newsletter_subscribers ADD COLUMN state_slug VARCHAR(40) NULL AFTER source,
                ADD INDEX ix_state_slug (state_slug)");
 }
-/* send-log: add the resumable-send cursor if the table predates it */
-$col = $db->query("SHOW COLUMNS FROM newsletter_send_log LIKE 'last_id'")->fetch();
-if (!$col) {
-    $db->exec("ALTER TABLE newsletter_send_log ADD COLUMN last_id BIGINT UNSIGNED NOT NULL DEFAULT 0 AFTER recipients");
-}
+/* send-log: add the resumable cursor and the failure tally if the table
+ * predates them (shared with admin.php, in db-config.php) */
+bsfEnsureSendLogColumns($db);
 
 /* Every scheduled tick retires unconfirmed signups whose link has expired, so
  * the pending count keeps meaning "people mid-flow" and the health check's wave
@@ -396,9 +394,14 @@ foreach ($recipients as $r) {
     usleep(500000);
 }
 
-$up = $db->prepare("INSERT INTO newsletter_send_log (stamp, issue, recipients, last_id) VALUES (?,'monthly',?,?)
-    ON DUPLICATE KEY UPDATE recipients = recipients + VALUES(recipients), last_id = VALUES(last_id)");
-$up->execute([$stamp, $sent, $maxId]);
+/* recipients accumulates what was accepted (it is the delivered count the
+ * dashboard and reports read); failed accumulates the rest, so an issue's
+ * history survives after the batch response is gone. */
+$up = $db->prepare("INSERT INTO newsletter_send_log (stamp, issue, recipients, failed, last_id)
+    VALUES (?,'monthly',?,?,?)
+    ON DUPLICATE KEY UPDATE recipients = recipients + VALUES(recipients),
+        failed = failed + VALUES(failed), last_id = VALUES(last_id)");
+$up->execute([$stamp, $sent, $failed, $maxId]);
 
 $left = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
     WHERE s.status='active' AND s.id > {$maxId}

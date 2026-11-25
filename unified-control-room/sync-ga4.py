@@ -328,6 +328,50 @@ def notify_alerts(new_alerts):
     except Exception as e:
         print(f"  Alert email failed: {type(e).__name__}: {e}")
 
+NEWSLETTER_API = "https://www.blueseasfishing.com/api"
+
+
+def fetch_newsletter_health():
+    """Aggregate newsletter list health for the dashboard panel.
+
+    Everything under this web root is world-readable, so only counts are
+    published here — never an address. The panel is rendered inside the PIN-gated
+    app, but that gate is client-side: treat these numbers as aggregate, not
+    secret. The key comes from the environment (BSF_CRON_KEY, the same one the
+    weekly watchdog uses); without it the panel is simply omitted rather than
+    failing the traffic sync.
+    """
+    key = (os.environ.get("BSF_CRON_KEY") or "").strip()
+    if not key:
+        print("Newsletter panel: BSF_CRON_KEY not set — panel omitted.")
+        return None
+    import urllib.parse
+    import urllib.request
+    block = {"fetchedAt": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    try:
+        for kind, endpoint in (("monthly", "newsletter-cron.php"), ("brief", "weekly-brief-cron.php")):
+            url = f"{NEWSLETTER_API}/{endpoint}?key={urllib.parse.quote(key)}"
+            with urllib.request.urlopen(url, timeout=60) as r:
+                payload = json.loads(r.read().decode("utf-8", "replace"))
+            if not payload.get("ok"):
+                raise RuntimeError(f"{endpoint} returned an error")
+            d = payload["data"]
+            block[kind] = {
+                "active": int(d.get("subscribers", 0)),
+                "sendable": int(d.get("sendable", 0)),
+                "suppressed": int(d.get("suppressed", 0)) if kind == "monthly" else None,
+                "unconfirmed": int(d.get("pending", 0)),
+                "pendingOldestDays": d.get("pending_oldest_days"),
+                "retired30d": int(d.get("retired_30d", 0)) if kind == "monthly" else None,
+            }
+    except Exception as e:
+        print(f"Newsletter panel: {type(e).__name__}: {e} — panel omitted.")
+        return None
+    m, b = block["monthly"], block["brief"]
+    print(f"Newsletter panel: monthly {m['active']} ({m['sendable']} sendable), brief {b['active']} ({b['sendable']} sendable).")
+    return block
+
+
 def _sync_once():
     print(f"=== Starting Real GA4 Data Sync ({datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}) ===")
     creds = service_account.Credentials.from_service_account_file(
@@ -495,6 +539,12 @@ def _sync_once():
             'series': series,
             'breakdown': breakdown
         }
+
+    # Newsletter list health rides along in the same snapshot. It is fetched
+    # after the traffic work so a newsletter outage cannot cost the metrics.
+    newsletter = fetch_newsletter_health()
+    if newsletter:
+        out['newsletter'] = newsletter
 
     # Save to disk
     with open(DATA_FILE, 'w', encoding='utf-8') as f:

@@ -36,6 +36,7 @@ The dashboard is built as a **Progressive Web App (PWA)**:
 3. **Interactive Charts:** Visual trend comparison rendered with Chart.js.
 4. **Refresh Button:** Tap **"Refresh Data"** in the top header to trigger an instant data reload with spinning status.
 5. **Breakdown Cards:** Top visited pages, referrer channels (Google, Social, Direct), and mobile/desktop device percentages.
+6. **Newsletter List Health (Blue Seas):** Subscribers, sendable, suppressed, unconfirmed and recently retired signups, written into the snapshot by `sync-ga4.py` from the newsletter status endpoint. Counts only — the web root is public, so no address is ever published here.
 
 ---
 

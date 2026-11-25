@@ -107,6 +107,12 @@ slow trickle that never crossed the per-run jump. Its baseline lives in
 Nothing in a pending row can be mailed, so the alert is about the form being
 hammered, not about list damage.
 
+The same numbers are on `/admin` (suppressed, sendable, unconfirmed, retired,
+plus an issue-history table of delivered / failed / retired per send) and, as an
+aggregate block refreshed by the daily sync, on the control room dashboard. The
+control room's web root is world-readable, so that block carries counts only —
+never an address.
+
 `run-monthly.ps1 -Rehearse` exercises the bounce harvest and the report without
 building content, deploying, or mailing anyone, so the pre-send path can be
 tested any time.

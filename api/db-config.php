@@ -24,6 +24,28 @@ function bsfPrivateSettings(): array {
     return $settings;
 }
 
+/**
+ * Columns added to newsletter_send_log after it shipped. The sender and the
+ * admin dashboard both call this, so whichever touches the table first brings
+ * it up to date; on a database that has never sent, the table does not exist
+ * yet and the sender creates it.
+ */
+function bsfEnsureSendLogColumns(PDO $db): void {
+    $columns = [
+        'last_id' => "ALTER TABLE newsletter_send_log ADD COLUMN last_id BIGINT UNSIGNED NOT NULL DEFAULT 0 AFTER recipients",
+        'failed'  => "ALTER TABLE newsletter_send_log ADD COLUMN failed INT UNSIGNED NOT NULL DEFAULT 0 AFTER recipients",
+    ];
+    foreach ($columns as $col => $ddl) {
+        try {
+            if (!$db->query("SHOW COLUMNS FROM newsletter_send_log LIKE '$col'")->fetch()) {
+                $db->exec($ddl);
+            }
+        } catch (Throwable $e) {
+            /* no send log yet — nothing to migrate */
+        }
+    }
+}
+
 function bsfDbSettings(): array {
     $all = bsfPrivateSettings();
     return array_intersect_key($all, array_flip(['host', 'name', 'user', 'password']));
