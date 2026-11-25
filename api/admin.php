@@ -656,6 +656,19 @@ try {
         FROM newsletter_send_log l ORDER BY l.sent_at DESC LIMIT 12")->fetchAll();
 } catch (Throwable $e) { /* no send log yet */ }
 
+/* Per-day retirement tallies behind each row's sparkline. One grouped query:
+ * the log is a handful of aggregate rows, never addresses. */
+$retiredByMonth = [];
+try {
+    $byDay = $db->query("SELECT DATE_FORMAT(retired_at,'%Y-%m') m, DAY(retired_at) d, SUM(retired) n
+        FROM newsletter_signup_retirements
+        WHERE retired_at >= NOW() - INTERVAL 12 MONTH
+        GROUP BY m, d")->fetchAll();
+    foreach ($byDay as $r) {
+        $retiredByMonth[$r['m']][(int)$r['d']] = (int)$r['n'];
+    }
+} catch (Throwable $e) { /* no retirement log yet */ }
+
 /* ====== Members (users table) — each block defensive so one missing
    column/table never takes down the whole dashboard. ====== */
 $mem = ['total'=>0,'premium'=>0,'member'=>0,'last30'=>0,'prev30'=>0];
@@ -784,6 +797,42 @@ function stateName(?string $slug): string {
     $s = trim((string)$slug);
     if ($s === '') return '—';
     return ucfirst(str_replace('-', ' ', $s));
+}
+
+/**
+ * Inline bar sparkline for one issue's month: one bar per day, height scaled to
+ * that month's busiest day. The total alone cannot say whether retirements
+ * arrived as one burst or trickled all month; the shape can. Hand-rolled SVG on
+ * purpose — this page has no chart library and should not grow one.
+ */
+function bsfSparkline(array $byDay, string $stamp): string {
+    $parts = explode('-', $stamp);
+    $year = (int)($parts[0] ?? 0);
+    $month = (int)($parts[1] ?? 0);
+    $days = ($year > 0 && $month >= 1 && $month <= 12) ? (int)date('t', mktime(0, 0, 0, $month, 1, $year)) : 30;
+    $days = max(1, min(31, $days));
+
+    $max = 0;
+    for ($d = 1; $d <= $days; $d++) $max = max($max, (int)($byDay[$d] ?? 0));
+
+    $barW = 3.0;
+    $gap = 1.0;
+    $height = 16.0;
+    $width = round($days * ($barW + $gap) - $gap);
+    $svg = '<svg class="spark" width="' . $width . '" height="' . $height . '" viewBox="0 0 ' . $width . ' ' . $height
+         . '" role="img" aria-label="Retirements by day">'
+         . '<line x1="0" y1="' . ($height - 0.5) . '" x2="' . $width . '" y2="' . ($height - 0.5)
+         . '" stroke="#e2e8f0" stroke-width="1"/>';
+    for ($d = 1; $d <= $days; $d++) {
+        $value = (int)($byDay[$d] ?? 0);
+        if ($value <= 0) continue;
+        $barH = $max > 0 ? max(1.5, ($value / $max) * ($height - 2)) : 0;
+        $x = ($d - 1) * ($barW + $gap);
+        $svg .= '<rect x="' . round($x, 1) . '" y="' . round($height - $barH, 1) . '" width="' . $barW
+              . '" height="' . round($barH, 1) . '" rx="0.5" fill="#1d4ed8">'
+              . '<title>Day ' . $d . ': ' . $value . ' retired</title></rect>';
+    }
+    return $svg . '</svg>';
 }
 $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
 ?>
@@ -1091,12 +1140,17 @@ $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
       <td><?= h($r['stamp']) ?> · <?= h($r['issue']) ?></td>
       <td style="font-weight:700"><?= (int)$r['recipients'] ?></td>
       <td style="color:<?= (int)$r['failed'] > 0 ? '#991b1b' : 'var(--muted)' ?>"><?= (int)$r['failed'] ?></td>
-      <td><?= (int)$r['retired'] ?></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-weight:600;min-width:18px"><?= (int)$r['retired'] ?></span>
+          <?= bsfSparkline($retiredByMonth[$r['stamp']] ?? [], (string)$r['stamp']) ?>
+        </div>
+      </td>
       <td style="text-align:right;color:var(--muted)"><?= h($r['sent_at']) ?></td>
     </tr>
     <?php endforeach; ?>
   </table>
-  <p class="sub">Delivered is what the transport accepted. Failures are logged with the address and error in api/error_log. Retired counts expired unconfirmed signups in that month; rows sent before the failure tally existed read 0.</p>
+  <p class="sub">Delivered is what the transport accepted. Failures are logged with the address and error in api/error_log. Retired counts expired unconfirmed signups in that month, and the bars are those retirements per day (tallest day scaled to the row height) — a burst reads as one spike, a steady trickle as an even comb. Rows sent before the failure tally existed read 0.</p>
 
   <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px">
     <h2 style="margin:0">All subscribers (newest first)</h2>

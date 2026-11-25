@@ -175,9 +175,23 @@
         <div class="nl-sub">${c.sub}</div>
       </div>`).join('');
 
-    if (stampEl) stampEl.textContent = nl.fetchedAt ? `Updated ${formatTimeAgo(nl.fetchedAt)}` : '';
+    // Staleness is the panel's one real failure mode: the block rides along with
+    // the daily GA4 sync, so if that stops running these counts quietly freeze at
+    // whatever they were. Say so rather than showing an authoritative-looking 185.
+    const ageMs = nl.fetchedAt ? Date.now() - new Date(nl.fetchedAt).getTime() : null;
+    const stale = ageMs === null || ageMs > 24 * 60 * 60 * 1000;
+    if (stampEl) {
+      stampEl.textContent = nl.fetchedAt
+        ? `Updated ${formatTimeAgo(nl.fetchedAt)}${stale ? ' — STALE' : ''}`
+        : 'No sync timestamp — STALE';
+      stampEl.classList.toggle('stale', stale);
+    }
     if (note) {
-      const parts = ['Counts only — no subscriber address is published here.'];
+      const parts = [];
+      if (stale) {
+        parts.push('These counts are more than a day old: the daily sync has not updated them, so read them as the state at the last run.');
+      }
+      parts.push('Counts only — no subscriber address is published here.');
       if (m.unconfirmed) parts.push('Unconfirmed signups never receive mail; retired are those past the 14-day confirmation window.');
       note.textContent = parts.join(' ');
     }

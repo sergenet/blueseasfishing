@@ -108,8 +108,10 @@ Nothing in a pending row can be mailed, so the alert is about the form being
 hammered, not about list damage.
 
 The same numbers are on `/admin` (suppressed, sendable, unconfirmed, retired,
-plus an issue-history table of delivered / failed / retired per send) and, as an
-aggregate block refreshed by the daily sync, on the control room dashboard. The
+plus an issue-history table of delivered / failed / retired per send, each with
+a per-day retirement sparkline) and, as an aggregate block refreshed by the
+daily sync, on the control room dashboard — where a block older than a day is
+labelled STALE rather than passed off as current. The
 control room's web root is world-readable, so that block carries counts only —
 never an address.
 
