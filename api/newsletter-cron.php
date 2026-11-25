@@ -20,6 +20,7 @@
 
 require_once __DIR__ . '/db-config.php';
 require_once __DIR__ . '/smtp-relay.php';
+require_once __DIR__ . '/pending-sweep.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -96,6 +97,16 @@ if (!$col) {
 $col = $db->query("SHOW COLUMNS FROM newsletter_send_log LIKE 'last_id'")->fetch();
 if (!$col) {
     $db->exec("ALTER TABLE newsletter_send_log ADD COLUMN last_id BIGINT UNSIGNED NOT NULL DEFAULT 0 AFTER recipients");
+}
+
+/* Every scheduled tick retires unconfirmed signups whose link has expired, so
+ * the pending count keeps meaning "people mid-flow" and the health check's wave
+ * alert does not drown in months of abandoned rows. Cheap, idempotent, harmless
+ * on a table with no pending rows. */
+try {
+    bsfExpirePending($db, 'newsletter_subscribers');
+} catch (Throwable $e) {
+    error_log('newsletter-cron pending sweep: ' . $e->getMessage());
 }
 
 /* ------------------------------------------------------------ helpers -- */

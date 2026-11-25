@@ -24,6 +24,7 @@
 require_once __DIR__ . '/db-config.php';
 require_once __DIR__ . '/smtp-relay.php';
 require_once __DIR__ . '/optin.php';
+require_once __DIR__ . '/pending-sweep.php';
 
 header('Cache-Control: no-store');
 
@@ -63,6 +64,7 @@ try {
     $db = bsfDb();
     newsletterTable($db);
     optinMigrate($db, 'newsletter_subscribers');
+    bsfExpirePending($db, 'newsletter_subscribers');
 
     /* ---------------------------------------------------- confirm (click) -- */
     $confirmToken = (string)($_GET['confirm'] ?? (($_GET['action'] ?? '') === 'confirm' ? ($_GET['token'] ?? '') : ''));

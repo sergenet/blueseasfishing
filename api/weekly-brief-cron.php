@@ -15,6 +15,7 @@
 
 require_once __DIR__ . '/db-config.php';
 require_once __DIR__ . '/smtp-relay.php';
+require_once __DIR__ . '/pending-sweep.php';
 header('Content-Type: application/json; charset=utf-8');
 
 function wOut(bool $ok, $value = null, int $status = 200): void {
@@ -260,6 +261,14 @@ try {
         UNIQUE KEY uq_brief_token (unsubscribe_token),
         KEY ix_brief_region_status (region, status)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    /* Retire unconfirmed signups whose link has expired (see pending-sweep.php),
+     * so the pending count and the weekly health alert stay meaningful. */
+    try {
+        bsfExpirePending($db, 'weekly_brief_subscribers');
+    } catch (Throwable $e) {
+        error_log('weekly-brief-cron pending sweep: ' . $e->getMessage());
+    }
 
     $speciesPath = siteData('assets/data/species.json');
     $regionsPath = siteData('assets/data/brief-regions.json');

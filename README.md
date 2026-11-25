@@ -77,6 +77,13 @@ throttle. Adding a third list should reuse it rather than copy it. Existing
 active rows are never re-set to pending — an upgrade must not un-subscribe the
 people already on the list.
 
+Unconfirmed rows are retired after 14 days by `api/pending-sweep.php`: the
+confirmation link expires at the same age, so an older row can never be
+completed and only inflates the pending count the health check watches. The
+sweep runs at the top of every signup request and on both cron ticks
+(`run-monthly`, `run-weekly`), so it happens without anyone remembering to
+clear the table.
+
 ## Reporting, health and rehearsals
 
 Both senders report themselves. `send-report.py` emails delivered / failed (plus

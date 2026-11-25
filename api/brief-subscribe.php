@@ -31,6 +31,7 @@
 require_once __DIR__ . '/db-config.php';
 require_once __DIR__ . '/smtp-relay.php';
 require_once __DIR__ . '/optin.php';
+require_once __DIR__ . '/pending-sweep.php';
 
 function bOut(bool $ok, $value = null, int $status = 200): void {
     header('Content-Type: application/json; charset=utf-8');
@@ -86,6 +87,7 @@ try {
     $db = bsfDb();
     briefTable($db);
     optinMigrate($db, 'weekly_brief_subscribers');
+    bsfExpirePending($db, 'weekly_brief_subscribers');
 
     /* ---------------------------------------------------- confirm (click) -- */
     if ($action === 'confirm') {
