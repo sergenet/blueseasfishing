@@ -250,7 +250,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['mode'] ?? '') === 'test') {
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $byState = $db->query("SELECT COALESCE(NULLIF(state_slug,''),'(none)') s, COUNT(*) n
                            FROM newsletter_subscribers WHERE status='active' GROUP BY s ORDER BY n DESC")->fetchAll();
-    $log = $db->query("SELECT stamp, issue, recipients, sent_at FROM newsletter_send_log ORDER BY sent_at DESC LIMIT 6")->fetchAll();
+    /* failed / unreached are what tell a finished issue from an abandoned one:
+     * the watchdog reads the newest row to spot a send that stopped part-way. */
+    $log = $db->query("SELECT stamp, issue, recipients, failed, unreached, sent_at
+                       FROM newsletter_send_log ORDER BY sent_at DESC LIMIT 6")->fetchAll();
     $stamp = monthStamp();
     $hasIssues = is_dir($issuesRoot . '/' . $stamp);
     out(true, [
@@ -259,6 +262,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         'pending_stamp' => $stamp,
         'issues_uploaded' => $hasIssues,
         'recent_sends' => $log,
+        'last_send' => $log[0] ?? null,
         'suppressed' => (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn(),
         /* Signups waiting for their confirmation click. They are never mailed, but
          * a sudden jump is the only visible trace of a bot filling the form. */
@@ -364,6 +368,17 @@ if (!$recipients) {
     $msg = $cursor['recipients'] > 0
         ? "Issue for {$stamp} complete: {$cursor['recipients']} recipients total."
         : 'No active subscribers; nothing to send.';
+    /* Nothing sendable remains past the cursor, so an earlier shortfall is
+     * settled: the leftovers unsubscribed or were suppressed instead of waiting.
+     * Clearing it keeps the watchdog from reporting a gap that no longer exists. */
+    if ($cursor['recipients'] > 0) {
+        try {
+            $db->prepare("UPDATE newsletter_send_log SET unreached=0 WHERE stamp=? AND issue='monthly'")
+               ->execute([$stamp]);
+        } catch (Throwable $e) {
+            /* column not created yet — nothing to clear */
+        }
+    }
     out(true, ['message' => $msg, 'sent' => 0, 'complete' => true]);
 }
 

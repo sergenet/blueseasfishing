@@ -99,8 +99,10 @@ like a clean run in Task Scheduler. `health-check.py` runs weekly (task **BlueSe
 Mon 07:30) and alerts only when something is wrong: the relay rejecting the
 password, `send_mode` not `smtp`, the active subscriber count dropping 5% (and
 at least 5 subscribers), a jump of 10+ unconfirmed signups since the last
-healthy check, or 10+ signups retired in the last 7 days at least double the
-previous reading. The unconfirmed one matters because double opt-in hides a bot
+healthy check, 10+ signups retired in the last 7 days at least double the
+previous reading, or an issue in the last 45 days whose logged `unreached`
+count is non-zero (a send the task abandoned without writing a report or an
+exit code — the one partial-send case the report cannot catch). The unconfirmed one matters because double opt-in hides a bot
 wave otherwise: the confirmed count stays flat while pending rows pile up, so
 both cron status endpoints report `pending` and the check compares it run to
 run. The retirement one catches the same wave two weeks later, when the expired

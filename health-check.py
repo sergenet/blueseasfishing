@@ -24,6 +24,11 @@
    during, or a slow trickle that never crossed the per-run jump threshold but
    added up.
 
+5. SEND INCOMPLETE. The sender logs how many sendable subscribers it had not
+   reached when a batch ended. A run whose task was killed (sleep, reboot,
+   closed laptop) writes no report and no exit code, so this is the only check
+   that notices the issue went out to part of the list.
+
 Quiet by design: no news is a silent exit 0. Anything wrong is emailed to the
 mailbox and exits 1, so a scheduled task shows Last Run Failed.
 
@@ -51,6 +56,7 @@ PENDING_BLOAT_MIN = 25  # below this, unconfirmed rows are just people mid-flow
 RETIRE_SPIKE = 10   # unconfirmed signups retired in the last 7 days
 RETIRE_FACTOR = 2.0  # ...and at least double the last reading, so a slow drip is quiet
 RETIRE_CHART_DAYS = 30  # the strip in the alert email
+SEND_STALE_DAYS = 45    # an unfinished send older than this is a closed issue, not a live fault
 # ASCII only on purpose: this body is printed to a Windows console (cp1252) by
 # run-health.ps1 as well as emailed, and a stray block character crashes the
 # print. One character per day, scaled to the busiest day in the window.
@@ -185,6 +191,40 @@ def snapshot_change_lines(current: dict, previous: dict) -> list:
     return lines
 
 
+def incomplete_send_problem(last_send) -> str | None:
+    """An issue whose last batch left sendable subscribers un-attempted.
+
+    The sender records what it had not reached when a batch ended, so this needs
+    no baseline: 0 means the list was covered. It catches the one case the
+    report's exit code cannot, because a task killed mid-send (sleep, reboot,
+    closed laptop) writes neither a report nor an exit code — the issue would sit
+    half-delivered with nobody told until someone opened /admin.
+    """
+    if not isinstance(last_send, dict):
+        return None
+    try:
+        unreached = int(last_send.get("unreached") or 0)
+    except (TypeError, ValueError):
+        return None
+    if unreached <= 0:
+        return None
+    sent_at = str(last_send.get("sent_at") or "")
+    try:
+        last = datetime.fromisoformat(sent_at)
+    except ValueError:
+        last = None
+    if last is not None and (datetime.now() - last).days > SEND_STALE_DAYS:
+        return None  # old enough that the issue is closed; do not nag forever
+    label = f"{last_send.get('stamp', '?')} {last_send.get('issue', 'issue')}"
+    return (
+        f"SEND INCOMPLETE: the {label} issue still has {unreached} sendable subscriber(s) it "
+        f"never attempted ({last_send.get('recipients', '?')} delivered, "
+        f"{last_send.get('failed', '?')} failed, last batch {sent_at or 'unknown'}). "
+        "Re-running the monthly task continues from its saved cursor, so nobody gets a second "
+        "copy. A send that is running right now clears this on the batch that finishes it."
+    )
+
+
 def load_state() -> dict:
     try:
         return json.loads(STATE.read_text(encoding="utf-8"))
@@ -246,6 +286,11 @@ def main() -> int:
     retired_total = sum(retired_counts) if retired_counts else None
 
     retired_daily = monthly.get("retired_daily_30d") if monthly is not None else None
+
+    if monthly is not None:
+        send_problem = incomplete_send_problem(monthly.get("last_send"))
+        if send_problem:
+            problems.append(send_problem)
 
     state = load_state()
     previous = state.get("subscribers")
@@ -343,7 +388,8 @@ def main() -> int:
     signup_related = any(p.startswith(("UNCONFIRMED", "RETIREMENTS")) for p in problems)
     # A drop or a retirement spike is a question about history, which lives in one
     # place. Auth and send-mode problems do not need it.
-    wants_history = any(p.startswith(("SUBSCRIBER DROP", "RETIREMENTS")) for p in problems)
+    wants_history = any(p.startswith(("SUBSCRIBER DROP", "RETIREMENTS", "SEND INCOMPLETE"))
+                        for p in problems)
     parts = [
         "Blue Seas Fishing - newsletter health check",
         stamp,
@@ -381,6 +427,7 @@ def main() -> int:
             p.startswith("UNCONFIRMED") for p in problems)
         else f"{retired_total} signups retired" if retired_total is not None and any(
             p.startswith("RETIREMENTS") for p in problems)
+        else "issue not fully sent" if any(p.startswith("SEND INCOMPLETE") for p in problems)
         else "subscriber drop"
     )
 
