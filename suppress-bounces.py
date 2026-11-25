@@ -10,7 +10,11 @@ Duplicates are ignored server-side, so re-running with the same file is safe.
 
 Usage:
   python suppress-bounces.py <list.txt>            # lines of addresses, '#' comments ignored
-  python suppress-bounces.py <list.txt> --check    # print current counts only
+  python suppress-bounces.py <list.txt> --note "why these are dead"
+  python suppress-bounces.py --check               # print current counts only
+
+The note is stored with every row and is what a later audit sees when it asks
+why an address was dropped, so pass one whenever the evidence is not obvious.
 """
 
 import json
@@ -82,9 +86,17 @@ def main() -> int:
         return 1
     print(f"POSTing {len(emails)} addresses from {src.name} ...")
 
+    note = f"hard bounce from {src.stem}"
+    if "--note" in sys.argv:
+        i = sys.argv.index("--note")
+        if i + 1 >= len(sys.argv):
+            print("ERROR: --note needs a value")
+            return 1
+        note = sys.argv[i + 1].strip()
+
     code, resp = call(
         f"{ENDPOINT}?key={urllib.parse.quote(key)}&action=suppress",
-        {"emails": "\n".join(emails), "note": f"hard bounce from {src.stem}"},
+        {"emails": "\n".join(emails), "note": note},
     )
     print(f"HTTP {code}")
     print(json.dumps(resp, indent=2) if isinstance(resp, dict) else resp)

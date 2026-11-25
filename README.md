@@ -37,11 +37,24 @@ failures (5.x.x) are suppressed: deferred notices (4.x.x) and out-of-office
 replies are ignored, and submitting either subscribe form again clears a
 suppression.
 
+`run-weekly.ps1` runs the same harvest first (`--days 30`). That is not
+redundant: the mailbox does not keep notices for a month. The 148 notices from
+the 2026-11-01 issue were still readable on 24 November and gone the next day,
+so a monthly-only harvest can find nothing and re-mail every dead box.
+
 The mailbox password is read from `BSF_MAIL_PASS` in the git-ignored `.env`
 (`mail_creds.py` is only a fallback). To suppress a list by hand:
-`python suppress-bounces.py <list.txt>`; `python harvest-bounces.py --dry-run -v`
-shows what a harvest would do; `python harvest-bounces.py --self-test` checks the
-bounce parser offline.
+`python suppress-bounces.py <list.txt> --note "why"`; `python harvest-bounces.py
+--dry-run -v` shows what a harvest would do; `python harvest-bounces.py
+--self-test` checks the bounce parser offline.
+
+A saved bounce list is only worth acting on if you know which of its addresses
+are still on a list: `python audit-suppressions.py [list.txt]` answers that from
+the database (active monthly, active brief, suppressed) and changes nothing.
+Where the notices behind a list are already purged and no per-address status was
+kept, an address that failed a real send and has shown no delivery evidence
+since is suppressed rather than re-mailed; either subscribe form clears the row
+again, and `?action=unsuppress` on the cron endpoint removes one by hand.
 
 ## Reporting, health and rehearsals
 
