@@ -82,7 +82,10 @@ confirmation link expires at the same age, so an older row can never be
 completed and only inflates the pending count the health check watches. The
 sweep runs at the top of every signup request and on both cron ticks
 (`run-monthly`, `run-weekly`), so it happens without anyone remembering to
-clear the table.
+clear the table. Each sweep that removes something is tallied in
+`newsletter_signup_retirements` (counts only, never addresses); the crons prune
+that log to a year, which is far more than the 30-day report or the 7-day
+alert ever read.
 
 ## Reporting, health and rehearsals
 

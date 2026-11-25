@@ -689,7 +689,7 @@
       links: [
         { label: "Homepage", url: "https://www.blueseasfishing.com" },
         { label: "AI Fish ID", url: "https://www.blueseasfishing.com/fish-id.html" },
-        { label: "Subscribers Admin", url: "https://www.blueseasfishing.com/api/subscribers-admin.php" },
+        { label: "Subscribers Admin", url: "https://www.blueseasfishing.com/admin" },
         { label: "GSC Console", url: "https://search.google.com/search-console?resource_id=sc-domain%3Ablueseasfishing.com" }
       ]
     },

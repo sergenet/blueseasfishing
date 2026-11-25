@@ -108,6 +108,10 @@ try {
 } catch (Throwable $e) {
     error_log('newsletter-cron pending sweep: ' . $e->getMessage());
 }
+/* Keep the retirement log a year deep: the report reads 30 days and the
+ * watchdog 7, so older aggregate rows are only storage. Ticks are the right
+ * place for housekeeping; a signup submit is not. */
+bsfPruneSweepLog($db);
 
 /* ------------------------------------------------------------ helpers -- */
 function monthStamp(int $back = 0): string {

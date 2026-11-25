@@ -22,6 +22,7 @@
  */
 
 require_once __DIR__ . '/db-config.php';
+require_once __DIR__ . '/pending-sweep.php';
 
 /* reuse the same .env loader + key check as newsletter-cron.php */
 function bsfEnv(string $name): string {
@@ -613,6 +614,29 @@ $unsub  = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE sta
 $last30 = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='active' AND created_at >= NOW() - INTERVAL 30 DAY")->fetchColumn();
 $prev30 = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='active' AND created_at >= NOW() - INTERVAL 60 DAY AND created_at < NOW() - INTERVAL 30 DAY")->fetchColumn();
 
+/* List health, i.e. what the totals above cannot show. Unconfirmed rows are
+ * signups that never clicked the confirmation link: they are never mailed, so
+ * they are neither good news nor list damage. Retired is the same population
+ * once its 14-day link expired (api/pending-sweep.php removes and tallies it).
+ * Suppressed addresses hard-bounced, which is why active minus suppressed is the
+ * only number that predicts what the next issue actually reaches. */
+$suppressed = 0;
+$sendable = $active;
+$pending = 0;
+$pendingOldest = null;
+$retired30 = 0;
+try {
+    $suppressed = (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn();
+    $sendable = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
+        WHERE s.status='active'
+          AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)")->fetchColumn();
+    $pending = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='pending'")->fetchColumn();
+    $p = $db->query("SELECT DATEDIFF(NOW(), MIN(confirm_sent_at)) FROM newsletter_subscribers
+        WHERE status='pending'")->fetchColumn();
+    $pendingOldest = $p === null ? null : (int)$p;
+    $retired30 = bsfRetiredRecently($db, 'newsletter_subscribers');
+} catch (Throwable $e) { /* suppressions table not created yet on a fresh DB */ }
+
 $byState = $db->query("SELECT COALESCE(NULLIF(state_slug,''),'(no state)') s, COUNT(*) n
                        FROM newsletter_subscribers WHERE status='active' GROUP BY s ORDER BY n DESC")->fetchAll();
 $bySource = $db->query("SELECT source, COUNT(*) n FROM newsletter_subscribers WHERE status='active'
@@ -833,6 +857,10 @@ $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
     <div class="card"><div class="num"><?= $active ?></div><div class="lbl">Active subscribers</div></div>
     <div class="card"><div class="num"><?= $last30 ?></div><div class="lbl">Joined last 30 days</div><?= $growth !== null ? '<span class="up">'.($growth>=0?'+':'').$growth.'% vs prior 30d</span>' : '' ?></div>
     <div class="card"><div class="num"><?= $unsub ?></div><div class="lbl">Unsubscribed (all time)</div></div>
+    <div class="card"><div class="num"><?= $suppressed ?></div><div class="lbl">Suppressed (hard bounces)</div></div>
+    <div class="card"><div class="num"><?= $sendable ?></div><div class="lbl">Sendable now</div></div>
+    <div class="card"><div class="num"><?= $pending ?></div><div class="lbl">Unconfirmed<?= $pendingOldest !== null ? ' · oldest ' . $pendingOldest . 'd' : '' ?></div></div>
+    <div class="card"><div class="num"><?= $retired30 ?></div><div class="lbl">Retired (30 days)</div></div>
   </div>
 
   <h2>Add member</h2>

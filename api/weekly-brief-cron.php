@@ -269,6 +269,8 @@ try {
     } catch (Throwable $e) {
         error_log('weekly-brief-cron pending sweep: ' . $e->getMessage());
     }
+    /* Drop retirement-log rows older than a year (see pending-sweep.php). */
+    bsfPruneSweepLog($db);
 
     $speciesPath = siteData('assets/data/species.json');
     $regionsPath = siteData('assets/data/brief-regions.json');

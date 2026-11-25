@@ -73,6 +73,25 @@ function bsfExpirePending(PDO $db, string $table, int $days = BSF_CONFIRM_TTL_DA
     return $n;
 }
 
+/**
+ * Forget sweep-log rows older than $days. Only aggregates live here, and the
+ * monthly report reads 30 days while the watchdog reads 7, so a year is far more
+ * history than anything asks for. Called on the cron ticks, never from a signup
+ * request: pruning is housekeeping, not something a form submit should trigger.
+ */
+function bsfPruneSweepLog(PDO $db, int $days = 365): int {
+    $days = max(1, $days);
+    try {
+        $st = $db->prepare("DELETE FROM newsletter_signup_retirements
+                            WHERE retired_at < NOW() - INTERVAL $days DAY");
+        $st->execute();
+        return $st->rowCount();
+    } catch (Throwable $e) {
+        // Table not created yet: nothing to prune.
+        return 0;
+    }
+}
+
 /** How many unconfirmed signups were retired in the last $days days. */
 function bsfRetiredRecently(PDO $db, string $table, int $days = 30): int {
     $table = bsfSweepTable($table);
