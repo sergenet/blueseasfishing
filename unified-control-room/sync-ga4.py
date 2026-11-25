@@ -343,7 +343,7 @@ def fetch_newsletter_health():
     """
     key = (os.environ.get("BSF_CRON_KEY") or "").strip()
     if not key:
-        print("Newsletter panel: BSF_CRON_KEY not set — panel omitted.")
+        print("Newsletter panel: BSF_CRON_KEY not set, panel omitted.")
         return None
     import urllib.parse
     import urllib.request
@@ -365,7 +365,7 @@ def fetch_newsletter_health():
                 "retired30d": int(d.get("retired_30d", 0)) if kind == "monthly" else None,
             }
     except Exception as e:
-        print(f"Newsletter panel: {type(e).__name__}: {e} — panel omitted.")
+        print(f"Newsletter panel: {type(e).__name__}: {e} (panel omitted).")
         return None
     m, b = block["monthly"], block["brief"]
     print(f"Newsletter panel: monthly {m['active']} ({m['sendable']} sendable), brief {b['active']} ({b['sendable']} sendable).")
@@ -472,7 +472,7 @@ def _sync_once():
             'visitors': spike['visitors'],
             'baseline': spike['baseline'],
             'ratio': spike['ratio'],
-            'message': f"{cfg['name']}: {spike['visitors']:,} visitors on {day} — {detail}"
+            'message': f"{cfg['name']}: {spike['visitors']:,} visitors on {day}: {detail}"
         })
     out['alerts'] = alerts
     new_alerts = record_alerts(alerts, datetime.datetime.now(datetime.timezone.utc))
@@ -579,6 +579,58 @@ def _recent_alerts(hours=24):
     return recent
 
 
+def _age_label(age):
+    if age is None:
+        return "of unknown age"
+    hours = age.total_seconds() / 3600
+    return f"{hours:.0f}h old" if hours < 48 else f"{hours / 24:.0f}d old"
+
+
+def newsletter_digest_warnings(block):
+    """Lines the digest should say about the list, or [] when nothing is off.
+
+    The dashboard panel is silent by design — a frozen snapshot looks exactly like
+    a live one — so the daily email is where stale list numbers or a queue of
+    unconfirmed signups gets said out loud. Quiet weeks add nothing to the email.
+    """
+    if not block:
+        return []
+    monthly = block.get('monthly') or {}
+    brief = block.get('brief') or {}
+    warnings = []
+
+    age = None
+    fetched = block.get('fetchedAt')
+    if fetched:
+        try:
+            ts = datetime.datetime.fromisoformat(str(fetched))
+            if ts.tzinfo is None:
+                ts = ts.replace(tzinfo=datetime.timezone.utc)
+            age = datetime.datetime.now(datetime.timezone.utc) - ts
+        except (TypeError, ValueError):
+            age = None
+    if age is None or age.total_seconds() > 24 * 3600:
+        warnings.append(
+            f"Newsletter panel data is {_age_label(age)}; the daily sync has not refreshed the list numbers, so the dashboard is showing the last run's counts."
+        )
+
+    waiting = int(monthly.get('unconfirmed') or 0) + int(brief.get('unconfirmed') or 0)
+    if waiting:
+        oldest = monthly.get('pendingOldestDays')
+        suffix = f" (oldest waiting {oldest}d)" if oldest else ''
+        warnings.append(
+            f"{waiting} unconfirmed signup(s) waiting{suffix}. They never receive mail, so a queue this size is the form being filled, not readers arriving."
+        )
+
+    if not warnings:
+        return []
+    return [
+        f"Monthly {monthly.get('active', '?')} subscribers ({monthly.get('sendable', '?')} sendable, "
+        f"{monthly.get('suppressed', '?')} suppressed); brief {brief.get('active', '?')} "
+        f"({brief.get('sendable', '?')} sendable)."
+    ] + warnings
+
+
 def send_daily_digest():
     """Email yesterday's per-site totals, today so far, and the day's alerts.
 
@@ -624,6 +676,8 @@ def send_daily_digest():
     else:
         alert_lines = ["No spikes flagged in the last 24 hours."]
 
+    nl_lines = newsletter_digest_warnings(data.get('newsletter'))
+
     stamp = data.get('lastUpdated', 'unknown')
     freshness = "GA4 sync failed; these are the last saved numbers" if stale_since else f"Snapshot {stamp}"
     body = (
@@ -631,6 +685,7 @@ def send_daily_digest():
         + "\n".join(lines)
         + "\n\nSpike alerts (last 24 hours)\n"
         + "\n".join(f"- {a}" for a in alert_lines)
+        + (("\n\nNewsletter list health\n" + "\n".join(f"- {l}" for l in nl_lines)) if nl_lines else "")
         + "\n\n" + freshness
         + "\nDashboard: https://control.blueseasfishing.com/\n"
     )
@@ -646,8 +701,13 @@ def send_daily_digest():
 
     msg = EmailMessage()
     subject = f"Daily traffic: {total_t:,} today, {total_y:,} yesterday"
+    flags = []
     if alerts:
-        subject = f"[{len(alerts)} spike alert(s)] " + subject
+        flags.append(f"{len(alerts)} spike alert(s)")
+    if nl_lines:
+        flags.append("list health")
+    if flags:
+        subject = "[" + ", ".join(flags) + "] " + subject
     msg['Subject'] = subject
     msg['From'] = cfg['user']
     msg['To'] = cfg['to']

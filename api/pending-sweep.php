@@ -92,6 +92,33 @@ function bsfPruneSweepLog(PDO $db, int $days = 365): int {
     }
 }
 
+/**
+ * Daily retirement tallies for the last $days days, newest last, as a list of
+ * ['d' => 'YYYY-MM-DD', 'n' => count]. Sparse: days with nothing retired are
+ * left out, so a quiet month stays a two-element array instead of thirty zeros.
+ * The weekly check turns this into a text bar chart.
+ */
+function bsfRetiredDaily(PDO $db, string $table, int $days = 30): array {
+    $table = bsfSweepTable($table);
+    $days = max(1, min(365, $days));
+    try {
+        $st = $db->prepare("SELECT DATE(retired_at) d, SUM(retired) n
+                            FROM newsletter_signup_retirements
+                            WHERE list_name = ?
+                              AND retired_at > NOW() - INTERVAL $days DAY
+                            GROUP BY d ORDER BY d ASC");
+        $st->execute([$table]);
+        $rows = [];
+        foreach ($st->fetchAll() as $r) {
+            $rows[] = ['d' => (string)$r['d'], 'n' => (int)$r['n']];
+        }
+        return $rows;
+    } catch (Throwable $e) {
+        // Log not created yet (nothing ever retired).
+        return [];
+    }
+}
+
 /** How many unconfirmed signups were retired in the last $days days. */
 function bsfRetiredRecently(PDO $db, string $table, int $days = 30): int {
     $table = bsfSweepTable($table);

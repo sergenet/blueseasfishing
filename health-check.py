@@ -37,7 +37,7 @@ import importlib.util
 import json
 import smtplib
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import mail_creds as mc
@@ -50,6 +50,11 @@ PENDING_SPIKE = 10  # new unconfirmed signups since the last healthy check
 PENDING_BLOAT_MIN = 25  # below this, unconfirmed rows are just people mid-flow
 RETIRE_SPIKE = 10   # unconfirmed signups retired in the last 7 days
 RETIRE_FACTOR = 2.0  # ...and at least double the last reading, so a slow drip is quiet
+RETIRE_CHART_DAYS = 30  # the strip in the alert email
+# ASCII only on purpose: this body is printed to a Windows console (cp1252) by
+# run-health.ps1 as well as emailed, and a stray block character crashes the
+# print. One character per day, scaled to the busiest day in the window.
+_CHART_RAMP = ((0.34, ":"), (0.67, "-"), (0.99, "="), (1.01, "#"))
 
 
 def _suppress_module():
@@ -112,6 +117,53 @@ def check_lists() -> tuple[dict | None, dict | None, list[str]]:
         return None, None, [f"SERVER STATUS: {type(e).__name__}: {e}"]
 
 
+def retirement_chart(daily, days: int = RETIRE_CHART_DAYS) -> str:
+    """The last `days` days of retirements as one line of ASCII bars.
+
+    A month of numbers gives you a total; the strip gives you the shape, which is
+    the difference between one burst and a steady drip. ASCII rather than block
+    characters because the same string is printed to a cp1252 console by the
+    scheduled task. Zero days are '.'.
+    """
+    if daily is None:
+        return "Retirements: unavailable (the server status endpoint did not answer)."
+
+    today = datetime.now().date()
+    start = today - timedelta(days=days - 1)
+    counts: dict = {}
+    for row in daily or []:
+        try:
+            day = datetime.strptime(str(row.get("d")), "%Y-%m-%d").date()
+            counts[day] = int(row.get("n") or 0)
+        except (AttributeError, TypeError, ValueError):
+            continue
+    values = [counts.get(start + timedelta(days=i), 0) for i in range(days)]
+    total = sum(values)
+    if total <= 0:
+        return f"Retirements, last {days} days: none."
+
+    peak = max(values)
+    peak_day = start + timedelta(days=values.index(peak))
+
+    def bar(value: int) -> str:
+        if value <= 0:
+            return "."
+        ratio = value / peak
+        for limit, char in _CHART_RAMP:
+            if ratio <= limit:
+                return char
+        return "#"
+
+    strip = "".join(bar(v) for v in values)
+    return "\n".join([
+        f"Retirements, last {days} days: {total} total, peak {peak} on "
+        f"{peak_day.strftime('%d %b')}",
+        f"  [{strip}]",
+        f"  {start.strftime('%d %b')} -> {today.strftime('%d %b')}   "
+        ". none / : low / - half / = high / # peak day",
+    ])
+
+
 def load_state() -> dict:
     try:
         return json.loads(STATE.read_text(encoding="utf-8"))
@@ -171,6 +223,8 @@ def main() -> int:
             retired_brief = None
     retired_counts = [v for v in (retired_monthly, retired_brief) if isinstance(v, int)]
     retired_total = sum(retired_counts) if retired_counts else None
+
+    retired_daily = monthly.get("retired_daily_30d") if monthly is not None else None
 
     state = load_state()
     previous = state.get("subscribers")
@@ -250,6 +304,8 @@ def main() -> int:
         "",
         "Problems found:",
         *[f"  - {p}" for p in problems],
+        "",
+        retirement_chart(retired_daily),
         "",
         f"Monthly:  {subscribers if subscribers is not None else 'unknown'} active, "
         f"{sendable if sendable is not None else 'unknown'} sendable, "

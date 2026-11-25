@@ -270,6 +270,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
          * 7 days is what the weekly watchdog compares run to run. */
         'retired_30d' => bsfRetiredRecently($db, 'newsletter_subscribers'),
         'retired_7d' => bsfRetiredRecently($db, 'newsletter_subscribers', 7),
+        /* Per-day tallies (only days with retirements) so the weekly check can
+         * draw the shape in an email; aggregates, never addresses. */
+        'retired_daily_30d' => bsfRetiredDaily($db, 'newsletter_subscribers'),
         /* active minus suppressed = what the next issue will actually reach */
         'sendable' => (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
             WHERE s.status='active'
