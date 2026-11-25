@@ -87,9 +87,9 @@ clear the table.
 ## Reporting, health and rehearsals
 
 Both senders report themselves. `send-report.py` emails delivered / failed (plus
-newly suppressed and the live list counts for the monthly issue) once a send
-finishes; `run-monthly.ps1` and `run-weekly.ps1` call it automatically and
-non-fatally. `health-check.py` runs weekly (task **BlueSeas Newsletter Health**,
+newly suppressed, unconfirmed, retired and the live list counts for the monthly
+issue) once a send finishes; `run-monthly.ps1` and `run-weekly.ps1` call it
+automatically and non-fatally. `health-check.py` runs weekly (task **BlueSeas Newsletter Health**,
 Mon 07:30) and alerts only when something is wrong: the relay rejecting the
 password, `send_mode` not `smtp`, the active subscriber count dropping 5% (and
 at least 5 subscribers), or a jump of 10+ unconfirmed signups since the last

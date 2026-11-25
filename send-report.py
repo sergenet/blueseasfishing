@@ -7,6 +7,7 @@ task transcript:
 
   * delivered / failed for this issue (passed in by the pipeline)
   * how many addresses the pre-send harvest newly suppressed (monthly only)
+  * unconfirmed signups waiting right now, and how many were retired as expired
   * the list as the server sees it right now (subscribers, sendable)
   * which transport actually delivered
 
@@ -56,6 +57,13 @@ def build_report(sent: int, failed: int, suppressed_new: int, status: dict, kind
     subs = status.get("subscribers", "?")
     sendable = status.get("sendable", "?")
     transport = status.get("transport") or status.get("send_mode", "?")
+    # Signups that never clicked the confirmation link: inert, never mailed, but
+    # worth seeing next to delivered/failed because a flood of them is the only
+    # trace a bot filling the form leaves.
+    pending = status.get("pending", "?")
+    oldest = status.get("pending_oldest_days")
+    retired = status.get("retired_30d", "?")
+    pending_note = f"   (oldest waiting {oldest}d)" if oldest else "   (none waiting)"
     lines = [
         "Blue Seas Fishing - " + ("monthly issue report" if kind == "monthly" else "weekly bite brief report"),
         now,
@@ -97,6 +105,8 @@ def build_report(sent: int, failed: int, suppressed_new: int, status: dict, kind
             f"  Subscribers:     {subs}",
             f"  Suppressed:      {status.get('suppressed', '?')}",
             f"  Sendable:        {sendable}",
+            f"  Unconfirmed:     {pending}" + pending_note,
+            f"  Retired:         {retired}   (unconfirmed signups past the 14-day link life, last 30 days)",
             f"  Transport:       {transport}",
             "",
         ]

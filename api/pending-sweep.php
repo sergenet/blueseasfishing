@@ -19,16 +19,39 @@
 
 const BSF_CONFIRM_TTL_DAYS = 14;
 
+function bsfSweepTable(string $table): string {
+    $allowed = ['newsletter_subscribers', 'weekly_brief_subscribers'];
+    if (!in_array($table, $allowed, true)) {
+        throw new InvalidArgumentException('pending-sweep: unknown table ' . $table);
+    }
+    return $table;
+}
+
+/**
+ * Aggregate log of retirements. One row per sweep that removed something, not
+ * one row per address: a retired signup never confirmed, so its address is
+ * worthless and there is no reason to keep it (which is the point of retiring).
+ * This is what lets the monthly report say "N retired" instead of the delete
+ * being invisible.
+ */
+function bsfEnsureSweepLog(PDO $db): void {
+    $db->exec("CREATE TABLE IF NOT EXISTS newsletter_signup_retirements (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+        list_name VARCHAR(60) NOT NULL,
+        retired INT UNSIGNED NOT NULL,
+        retired_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        KEY ix_retired_at (retired_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+}
+
 /**
  * Delete pending rows whose confirmation link has expired.
  * $table must be one of the two subscriber tables (never interpolated from input).
  * Returns the number of rows removed.
  */
 function bsfExpirePending(PDO $db, string $table, int $days = BSF_CONFIRM_TTL_DAYS): int {
-    $allowed = ['newsletter_subscribers', 'weekly_brief_subscribers'];
-    if (!in_array($table, $allowed, true)) {
-        throw new InvalidArgumentException('bsfExpirePending: unknown table ' . $table);
-    }
+    $table = bsfSweepTable($table);
     $days = max(1, $days);
     $st = $db->prepare("DELETE FROM `$table`
                         WHERE status='pending'
@@ -38,6 +61,30 @@ function bsfExpirePending(PDO $db, string $table, int $days = BSF_CONFIRM_TTL_DA
     $n = $st->rowCount();
     if ($n > 0) {
         error_log("Blue Seas: retired $n unconfirmed signup(s) older than {$days}d from $table");
+        try {
+            bsfEnsureSweepLog($db);
+            $db->prepare("INSERT INTO newsletter_signup_retirements (list_name, retired) VALUES (?, ?)")
+               ->execute([$table, $n]);
+        } catch (Throwable $e) {
+            // The delete already happened; losing the count must not undo it.
+            error_log('pending-sweep could not log retirement: ' . $e->getMessage());
+        }
     }
     return $n;
+}
+
+/** How many unconfirmed signups were retired in the last $days days. */
+function bsfRetiredRecently(PDO $db, string $table, int $days = 30): int {
+    $table = bsfSweepTable($table);
+    $days = max(1, $days);
+    try {
+        $st = $db->prepare("SELECT COALESCE(SUM(retired), 0) FROM newsletter_signup_retirements
+                            WHERE list_name = ?
+                              AND retired_at > NOW() - INTERVAL $days DAY");
+        $st->execute([$table]);
+        return (int)$st->fetchColumn();
+    } catch (Throwable $e) {
+        // Log not created yet (nothing ever retired): report zero.
+        return 0;
+    }
 }
