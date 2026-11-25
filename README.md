@@ -84,9 +84,14 @@ newly suppressed and the live list counts for the monthly issue) once a send
 finishes; `run-monthly.ps1` and `run-weekly.ps1` call it automatically and
 non-fatally. `health-check.py` runs weekly (task **BlueSeas Newsletter Health**,
 Mon 07:30) and alerts only when something is wrong: the relay rejecting the
-password, `send_mode` not `smtp`, or the active subscriber count dropping 5% (and
-at least 5 subscribers) since the last healthy check. Its baseline lives in
-`.health-state.json`, which is git-ignored; `--reset` re-baselines deliberately.
+password, `send_mode` not `smtp`, the active subscriber count dropping 5% (and
+at least 5 subscribers), or a jump of 10+ unconfirmed signups since the last
+healthy check. That last one matters because double opt-in hides a bot wave
+otherwise: the confirmed count stays flat while pending rows pile up, so both
+cron status endpoints report `pending` and the check compares it run to run. Its
+baseline lives in `.health-state.json`, which is git-ignored; `--reset`
+re-baselines deliberately. Nothing in a pending row can be mailed, so the alert
+is about the form being hammered, not about list damage.
 
 `run-monthly.ps1 -Rehearse` exercises the bounce harvest and the report without
 building content, deploying, or mailing anyone, so the pre-send path can be

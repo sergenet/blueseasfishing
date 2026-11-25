@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""health-check.py — weekly watchdog for the newsletter's two silent failure modes.
+"""health-check.py — weekly watchdog for the newsletter's silent failure modes.
 
 1. RELAY AUTH. When the mailbox password changes, the server's stored SMTP
    password goes stale and every send quietly falls back to unauthenticated
@@ -10,12 +10,19 @@
    the list without any error anywhere. The count is compared with the last
    healthy check, and a drop of 5% (and at least 5 subscribers) alerts.
 
+3. UNCONFIRMED FLOOD. Both lists are double opt-in, so a bot that fills the form
+   only creates 'pending' rows that never send. That is the system working — but
+   it also hides the bot completely: the confirmed count stays flat while a pile
+   of unconfirmed rows grows. A jump in pending is therefore the only visible
+   trace of a form being hammered, and it is worth knowing before a send rather
+   than discovering it months later.
+
 Quiet by design: no news is a silent exit 0. Anything wrong is emailed to the
 mailbox and exits 1, so a scheduled task shows Last Run Failed.
 
   python health-check.py            # check, alert if something is wrong
   python health-check.py --dry-run  # print the verdict, send nothing
-  python health-check.py --reset    # re-baseline the subscriber count
+  python health-check.py --reset    # re-baseline every counter
 """
 
 import argparse
@@ -31,7 +38,9 @@ import mail_creds as mc
 BASE = Path(__file__).resolve().parent
 STATE = BASE / ".health-state.json"
 DROP_PERCENT = 5.0
-DROP_MIN = 5  # a 4 -> 0 swing is noise on a list this size, not an incident
+DROP_MIN = 5      # a 4 -> 0 swing is noise on a list this size, not an incident
+PENDING_SPIKE = 10  # new unconfirmed signups since the last healthy check
+PENDING_BLOAT_MIN = 25  # below this, unconfirmed rows are just people mid-flow
 
 
 def _suppress_module():
@@ -65,19 +74,33 @@ def check_auth() -> tuple[bool, str]:
             pass
 
 
-def check_list() -> tuple[dict | None, str]:
+def _status(sb, url: str) -> tuple[dict | None, str]:
+    import urllib.parse
     try:
-        sb = _suppress_module()
-        key = sb.local_cron_key()
-        if not key:
-            return None, "BSF_CRON_KEY not set in the user environment"
-        import urllib.parse
-        code, resp = sb.call(f"{sb.ENDPOINT}?key={urllib.parse.quote(key)}")
+        code, resp = sb.call(f"{url}?key={urllib.parse.quote(sb.local_cron_key())}")
         if code != 200 or not isinstance(resp, dict) or not resp.get("ok"):
             return None, f"status endpoint returned HTTP {code}"
         return resp["data"], ""
     except Exception as e:
         return None, f"{type(e).__name__}: {e}"
+
+
+def check_lists() -> tuple[dict | None, dict | None, list[str]]:
+    """Monthly status carries the list-wide numbers; weekly adds the brief list."""
+    problems: list[str] = []
+    try:
+        sb = _suppress_module()
+        if not sb.local_cron_key():
+            return None, None, ["SERVER STATUS: BSF_CRON_KEY not set in the user environment"]
+        monthly, err = _status(sb, sb.ENDPOINT)
+        if monthly is None:
+            problems.append("SERVER STATUS (monthly): " + err)
+        weekly, err = _status(sb, sb.SITE_URL + "/api/weekly-brief-cron.php")
+        if weekly is None:
+            problems.append("SERVER STATUS (brief): " + err)
+        return monthly, weekly, problems
+    except Exception as e:
+        return None, None, [f"SERVER STATUS: {type(e).__name__}: {e}"]
 
 
 def load_state() -> dict:
@@ -87,10 +110,9 @@ def load_state() -> dict:
         return {}
 
 
-def save_state(subscribers: int, suppressed: int) -> None:
+def save_state(snapshot: dict) -> None:
     STATE.write_text(json.dumps({
-        "subscribers": subscribers,
-        "suppressed": suppressed,
+        **snapshot,
         "checked_at": datetime.now().isoformat(timespec="seconds"),
     }, indent=2), encoding="utf-8")
 
@@ -107,18 +129,25 @@ def main() -> int:
     if not auth_ok:
         problems.append("RELAY AUTH: " + auth_detail)
 
-    status, err = check_list()
-    if status is None:
-        problems.append("SERVER STATUS: " + err)
-        subscribers = suppressed = None
-    else:
-        subscribers = int(status.get("subscribers", 0))
-        suppressed = int(status.get("suppressed", 0))
-        if status.get("send_mode") != "smtp":
+    monthly, weekly, status_problems = check_lists()
+    problems.extend(status_problems)
+
+    subscribers = suppressed = sendable = pending = None
+    if monthly is not None:
+        subscribers = int(monthly.get("subscribers", 0))
+        suppressed = int(monthly.get("suppressed", 0))
+        sendable = int(monthly.get("sendable", 0))
+        pending = int(monthly.get("pending", 0))
+        if monthly.get("send_mode") != "smtp":
             problems.append(
-                f"SEND MODE: server reports '{status.get('send_mode')}', so mail is not "
+                f"SEND MODE: server reports '{monthly.get('send_mode')}', so mail is not "
                 "going through the authenticated relay"
             )
+
+    brief_active = brief_pending = None
+    if weekly is not None:
+        brief_active = int(weekly.get("subscribers", 0))
+        brief_pending = int(weekly.get("pending", 0))
 
     state = load_state()
     previous = state.get("subscribers")
@@ -133,11 +162,45 @@ def main() -> int:
                 f"threshold {threshold})"
             )
 
+    counts = [v for v in (pending, brief_pending) if isinstance(v, int)]
+    pending_total = sum(counts) if counts else None
+    prev_pending = state.get("pending")
+    if pending_total is not None and isinstance(prev_pending, int) and not args.reset:
+        grown = pending_total - prev_pending
+        if grown >= PENDING_SPIKE:
+            problems.append(
+                f"UNCONFIRMED FLOOD: {pending_total} signups waiting for a confirmation click "
+                f"(was {prev_pending} at {state.get('checked_at', 'the last check')}, "
+                f"+{grown}). They never receive mail, so the list is safe, but a jump this "
+                "size is a bot filling the form, not readers arriving."
+            )
+
+    if (isinstance(pending, int) and isinstance(subscribers, int) and subscribers >= PENDING_BLOAT_MIN
+            and pending >= max(PENDING_BLOAT_MIN, subscribers * 2)):
+        problems.append(
+            f"UNCONFIRMED OUTNUMBER CONFIRMED: {pending} pending vs {subscribers} active on the "
+            "monthly list. Almost nobody is completing the confirmation step, which means the "
+            "form is being filled by something that cannot read the mailbox."
+        )
+
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+    snapshot = {
+        "subscribers": subscribers,
+        "suppressed": suppressed,
+        "sendable": sendable,
+        "pending": pending_total,
+        "pending_monthly": pending,
+        "pending_brief": brief_pending,
+        "brief_active": brief_active,
+    }
+
     if not problems:
-        if subscribers is not None and (args.reset or previous != subscribers):
-            save_state(subscribers, suppressed)
-        print(f"{stamp} OK - auth fine, {subscribers} subscribers, {suppressed} suppressed")
+        if subscribers is not None and (args.reset or previous != subscribers
+                                        or prev_pending != pending_total):
+            save_state(snapshot)
+        print(f"{stamp} OK - auth fine, {subscribers} subscribers "
+              f"({sendable} sendable), {suppressed} suppressed, "
+              f"{pending} unconfirmed, brief {brief_active} ({brief_pending} unconfirmed)")
         return 0
 
     body = "\n".join([
@@ -147,9 +210,18 @@ def main() -> int:
         "Problems found:",
         *[f"  - {p}" for p in problems],
         "",
-        f"Subscribers now: {subscribers if subscribers is not None else 'unknown'}",
-        f"Previous check:  {previous if isinstance(previous, int) else 'no baseline yet'}",
-        f"Suppressed:      {suppressed if suppressed is not None else 'unknown'}",
+        f"Monthly:  {subscribers if subscribers is not None else 'unknown'} active, "
+        f"{sendable if sendable is not None else 'unknown'} sendable, "
+        f"{suppressed if suppressed is not None else 'unknown'} suppressed, "
+        f"{pending if pending is not None else 'unknown'} unconfirmed",
+        f"Brief:    {brief_active if brief_active is not None else 'unknown'} active, "
+        f"{brief_pending if brief_pending is not None else 'unknown'} unconfirmed",
+        f"Previous: {previous if isinstance(previous, int) else 'no baseline yet'} subscribers, "
+        f"{prev_pending if isinstance(prev_pending, int) else 'no baseline yet'} unconfirmed",
+        "",
+        "Unconfirmed rows are never mailed and never appear in a send, so a bot wave",
+        "costs nothing but server work. If the numbers keep climbing, look at the",
+        "signup form (honeypot field, per-IP throttle) rather than at the list.",
         "",
         "If the relay password changed: update BSF_MAIL_PASS in .env, then run",
         "  python set-smtp-relay.py",
@@ -157,7 +229,13 @@ def main() -> int:
         "",
         "Run by the weekly scheduled task 'BlueSeas Newsletter Health'.",
     ])
-    subject = "Newsletter health: " + ("relay auth failing" if not auth_ok else "subscriber drop")
+
+    subject = "Newsletter health: " + (
+        "relay auth failing" if not auth_ok
+        else f"{pending_total} unconfirmed signups" if pending_total is not None and any(
+            p.startswith("UNCONFIRMED") for p in problems)
+        else "subscriber drop"
+    )
 
     print(body)
     if args.dry_run:

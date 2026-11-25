@@ -247,6 +247,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         'issues_uploaded' => $hasIssues,
         'recent_sends' => $log,
         'suppressed' => (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn(),
+        /* Signups waiting for their confirmation click. They are never mailed, but
+         * a sudden jump is the only visible trace of a bot filling the form. */
+        'pending' => (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='pending'")->fetchColumn(),
+        'pending_oldest_days' => ($p = $db->query("SELECT DATEDIFF(NOW(), MIN(confirm_sent_at))
+            FROM newsletter_subscribers WHERE status='pending'")->fetchColumn()) === null ? null : (int)$p,
         /* active minus suppressed = what the next issue will actually reach */
         'sendable' => (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
             WHERE s.status='active'

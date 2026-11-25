@@ -305,7 +305,14 @@ try {
         $sendable = (int)$db->query("SELECT COUNT(*) FROM weekly_brief_subscribers b
             WHERE b.status='active'
               AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = b.email)")->fetchColumn();
-        wOut(true, ['subscribers' => $subs, 'sendable' => $sendable, 'week' => $week, 'batch_size' => $batch,
+        /* Unconfirmed signups: never mailed, but a jump in this number is the
+         * only visible sign that a bot has found the signup form. */
+        $pending = (int)$db->query("SELECT COUNT(*) FROM weekly_brief_subscribers WHERE status='pending'")->fetchColumn();
+        $pendingOldest = $db->query("SELECT DATEDIFF(NOW(), MIN(confirm_sent_at)) FROM weekly_brief_subscribers
+            WHERE status='pending'")->fetchColumn();
+        wOut(true, ['subscribers' => $subs, 'sendable' => $sendable, 'pending' => $pending,
+            'pending_oldest_days' => $pendingOldest === null ? null : (int)$pendingOldest,
+            'week' => $week, 'batch_size' => $batch,
             'transport' => $transport, 'build' => BSF_BRIEF_BUILD,
             'progress' => $progress->fetchAll()]);
     }
