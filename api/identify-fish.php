@@ -15,6 +15,8 @@
  * Access-Control-Allow-Origin: * and answers CORS preflights.
  */
 
+require_once __DIR__ . '/api-i18n.php';
+
 // ---- CORS (only matters for cross-origin widget users) ----
 // Shared hosting kills PHP at ~30-60s by default; OpenAI vision can take longer.
 @set_time_limit(300);
@@ -31,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 header('Access-Control-Allow-Origin: *');
 header('Content-Type: application/json; charset=utf-8');
+$lang = apiRequestLang();
 
 function json_out($code, $payload) {
     http_response_code($code);
@@ -40,22 +43,22 @@ function json_out($code, $payload) {
 
 // ---- Method check ----
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    json_out(405, ['success' => false, 'error' => 'POST required.']);
+    json_out(405, ['success' => false, 'error' => apiT('POST required.', $lang)]);
 }
 
 // ---- File present? ----
 if (empty($_FILES['image']) || !is_array($_FILES['image'])) {
-    json_out(400, ['success' => false, 'error' => 'No image file uploaded.']);
+    json_out(400, ['success' => false, 'error' => apiT('No image file uploaded.', $lang)]);
 }
 $f = $_FILES['image'];
 if ($f['error'] !== UPLOAD_ERR_OK) {
-    json_out(400, ['success' => false, 'error' => 'Upload failed (code ' . (int)$f['error'] . '). Please try again.']);
+    json_out(400, ['success' => false, 'error' => str_replace('{n}', (string)(int)$f['error'], apiT('Upload failed (code {n}). Please try again.', $lang))]);
 }
 if ($f['size'] > 18 * 1024 * 1024) {
-    json_out(413, ['success' => false, 'error' => 'Image is too large. Maximum size is 18 MB.']);
+    json_out(413, ['success' => false, 'error' => apiT('Image is too large. Maximum size is 18 MB.', $lang)]);
 }
 if ($f['size'] < 1024) {
-    json_out(400, ['success' => false, 'error' => 'Image file looks empty or corrupted.']);
+    json_out(400, ['success' => false, 'error' => apiT('Image file looks empty or corrupted.', $lang)]);
 }
 
 // ---- Type check (extension OR sniffed mime; iPad/Firefox send webp) ----
@@ -68,7 +71,7 @@ if (class_exists('finfo')) {
     $mime = $fi->file($f['tmp_name']) ?: $mime;
 }
 if (!in_array($mime, $okMime, true) && !in_array($ext, $okExt, true)) {
-    json_out(415, ['success' => false, 'error' => 'Unsupported image format. Please use a JPG, PNG, WEBP, or non-animated GIF.']);
+    json_out(415, ['success' => false, 'error' => apiT('Unsupported image format. Please use a JPG, PNG, WEBP, or non-animated GIF.', $lang)]);
 }
 // If the browser sent a generic mime, normalize it from the extension so the
 // Node API's data-URL is correct.
@@ -122,6 +125,13 @@ $post = [
     'water_type'        => isset($_POST['water_type']) ? (string)$_POST['water_type'] : '',
     'original_filename' => (string)($f['name'] ?? ''),
 ];
+// The page's own language, so the model writes its analysis/description in that
+// language instead of English inside an otherwise translated result card.
+// Whitelisted here: this value goes straight into an upstream prompt.
+$allowedLangs = ['en', 'es', 'fr', 'de', 'pt', 'ru', 'el', 'ar'];
+$reqLang = isset($_POST['lang']) ? strtolower(substr((string)$_POST['lang'], 0, 2)) : '';
+if (!in_array($reqLang, $allowedLangs, true)) $reqLang = 'en';
+$post['lang'] = $reqLang;
 
 $headers = ['Expect:']; // avoid LiteSpeed-unfriendly 100-continue
 if (!empty($_SERVER['HTTP_X_BSF_PREMIUM'])) {
@@ -144,7 +154,7 @@ curl_close($ch);
 
 if ($resp === false || $code === 0) {
     error_log('identify-fish bridge: curl failed: ' . $err);
-    json_out(502, ['success' => false, 'error' => 'Could not reach the identification service. Please try again.']);
+    json_out(502, ['success' => false, 'error' => apiT('Could not reach the identification service. Please try again.', $lang)]);
 }
 
 http_response_code($code >= 200 && $code < 600 ? $code : 502);

@@ -25,8 +25,10 @@ require_once __DIR__ . '/db-config.php';
 require_once __DIR__ . '/smtp-relay.php';
 require_once __DIR__ . '/optin.php';
 require_once __DIR__ . '/pending-sweep.php';
+require_once __DIR__ . '/api-i18n.php';
 
 header('Cache-Control: no-store');
+$lang = apiRequestLang();
 
 function newsletterOut(bool $ok, $value = null, int $status = 200): void {
     header('Content-Type: application/json; charset=utf-8');
@@ -98,13 +100,13 @@ try {
         // Honeypot: a spambot gets the same answer as a real signup, but nothing
         // is written and nothing is mailed.
         if (!empty($_POST['website']) || !empty($_POST['hp_name'])) {
-            newsletterOut(true, ['status' => 'pending', 'message' => optinStrings('en')['pending']]);
+            newsletterOut(true, ['status' => 'pending', 'message' => optinStrings($lang)['pending']]);
         }
 
         $email = strtolower(trim((string)($_POST['email'] ?? '')));
         $consent = (string)($_POST['consent'] ?? '');
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) newsletterOut(false, 'Enter a valid email address.', 422);
-        if ($consent !== 'yes') newsletterOut(false, 'Please agree to receive the newsletter.', 422);
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) newsletterOut(false, apiT('Enter a valid email address.', $lang), 422);
+        if ($consent !== 'yes') newsletterOut(false, apiT('Please agree to receive the newsletter.', $lang), 422);
 
         $source = substr(preg_replace('/[^a-zA-Z0-9_.-]/', '', (string)($_POST['source'] ?? 'homepage')), 0, 100) ?: 'homepage';
         // Optional state for the personalized monthly issue (slug, e.g. "texas").
@@ -127,7 +129,7 @@ try {
             newsletterOut(true, [
                 'email' => $email,
                 'status' => 'active',
-                'message' => $t['active'] . ($state !== '' ? ' Your monthly issue is personalised to ' . $state . '.' : ''),
+                'message' => $t['active'] . ($state !== '' ? ' ' . str_replace('{state}', $state, apiT('Your monthly issue is personalised to {state}.', $lang)) : ''),
                 'unsubscribe_url' => $path . '?unsubscribe=' . $row['unsubscribe_token'],
             ]);
         }
@@ -142,7 +144,7 @@ try {
             newsletterOut(true, ['email' => $email, 'status' => 'pending', 'message' => $t['resent']]);
         }
         if (!optinThrottle('ip:' . optinIp(), 12, 3600)) {
-            newsletterOut(false, 'Too many signups from this connection. Try again later.', 429);
+            newsletterOut(false, apiT('Too many signups from this connection. Try again later.', $lang), 429);
         }
 
         /* Suppressed address: record the pending row but never mail it — a
@@ -176,7 +178,7 @@ try {
         $sent = $isSuppressed ? true : optinSendConfirm('monthly', $email, $confirmUrl, $unsubUrl, $context, $lang);
 
         if (!$sent) {
-            newsletterOut(false, 'We could not send the confirmation email just now. Please try again in a few minutes.', 503);
+            newsletterOut(false, apiT('We could not send the confirmation email just now. Please try again in a few minutes.', $lang), 503);
         }
 
         newsletterOut(true, [
@@ -192,7 +194,7 @@ try {
         $lang = optinLang((string)($_GET['lang'] ?? 'en'));
         $t = optinStrings($lang);
         if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
-            if (($_GET['format'] ?? '') === 'json') newsletterOut(false, 'Invalid unsubscribe link.', 400);
+            if (($_GET['format'] ?? '') === 'json') newsletterOut(false, apiT('Invalid unsubscribe link.', $lang), 400);
             optinPage($lang, $t['badTitle'], '<p>' . htmlspecialchars($t['badBody']) . '</p>');
         }
         $stmt = $db->prepare("UPDATE newsletter_subscribers
@@ -200,7 +202,7 @@ try {
                               WHERE unsubscribe_token=?");
         $stmt->execute([$token]);
         if (($_GET['format'] ?? '') === 'json') {
-            newsletterOut(true, ['message' => 'You have been unsubscribed.', 'unsubscribed' => $stmt->rowCount() > 0]);
+            newsletterOut(true, ['message' => apiT('You have been unsubscribed.', $lang), 'unsubscribed' => $stmt->rowCount() > 0]);
         }
         optinPage($lang, $t['unsubTitle'], '<p>' . htmlspecialchars($t['unsubBody']) . '</p>');
     }
@@ -209,15 +211,15 @@ try {
      * state (returns a value only for an exact address the caller knows). */
     if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['check'])) {
         $email = strtolower(trim((string)$_GET['check']));
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) newsletterOut(false, 'Invalid email.', 422);
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) newsletterOut(false, apiT('Invalid email.', $lang), 422);
         $stmt = $db->prepare("SELECT status FROM newsletter_subscribers WHERE email=? LIMIT 1");
         $stmt->execute([$email]);
         $row = $stmt->fetch();
         newsletterOut(true, ['email' => $email, 'status' => $row['status'] ?? 'none']);
     }
 
-    newsletterOut(false, 'Method not allowed.', 405);
+    newsletterOut(false, apiT('Method not allowed.', $lang), 405);
 } catch (Throwable $e) {
     error_log('Blue Seas newsletter failure: ' . $e->getMessage());
-    newsletterOut(false, 'Subscription service temporarily unavailable.', 500);
+    newsletterOut(false, apiT('Subscription service temporarily unavailable.', $lang), 500);
 }

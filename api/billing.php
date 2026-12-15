@@ -3,6 +3,8 @@ require_once __DIR__ . '/db-config.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+/* Keep a signed-in session alive for 8 idle hours (host default is 24 min). */
+ini_set('session.gc_maxlifetime', '28800');
 session_name('bsf_sess');
 session_set_cookie_params(['path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Lax']);
 session_start();

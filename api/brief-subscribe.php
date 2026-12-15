@@ -32,6 +32,7 @@ require_once __DIR__ . '/db-config.php';
 require_once __DIR__ . '/smtp-relay.php';
 require_once __DIR__ . '/optin.php';
 require_once __DIR__ . '/pending-sweep.php';
+require_once __DIR__ . '/api-i18n.php';
 
 function bOut(bool $ok, $value = null, int $status = 200): void {
     header('Content-Type: application/json; charset=utf-8');
@@ -82,6 +83,7 @@ function validRegions(): array {
 $action = $_GET['action'] ?? $_POST['action'] ?? 'status';
 $siteUrl = 'https://www.blueseasfishing.com';
 $path = '/api/brief-subscribe.php';
+$lang = apiRequestLang();
 
 try {
     $db = bsfDb();
@@ -122,7 +124,7 @@ try {
         // Honeypot: answer as if accepted so a bot cannot tell it failed, but
         // write nothing and mail nothing.
         if (!empty($_POST['website']) || !empty($_POST['hp_name'])) {
-            bOut(true, ['status' => 'pending', 'message' => optinStrings('en')['pending']]);
+            bOut(true, ['status' => 'pending', 'message' => optinStrings($lang)['pending']]);
         }
 
         $email   = strtolower(trim((string)($_POST['email'] ?? '')));
@@ -132,9 +134,9 @@ try {
         $lang = optinLang((string)($_POST['lang'] ?? ($_SERVER['HTTP_X_BSF_LANG'] ?? 'en')));
         $t = optinStrings($lang);
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) bOut(false, 'Enter a valid email address.', 422);
-        if ($consent !== 'yes') bOut(false, 'Please agree to receive the weekly brief.', 422);
-        if (!in_array($region, validRegions(), true)) bOut(false, 'Unknown region.', 422);
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) bOut(false, apiT('Enter a valid email address.', $lang), 422);
+        if ($consent !== 'yes') bOut(false, apiT('Please agree to receive the weekly brief.', $lang), 422);
+        if (!in_array($region, validRegions(), true)) bOut(false, apiT('Unknown region.', $lang), 422);
 
         $st = $db->prepare("SELECT id, status, unsubscribe_token, confirm_token, confirm_sent_at
                             FROM weekly_brief_subscribers WHERE email=? LIMIT 1");
@@ -158,7 +160,7 @@ try {
             bOut(true, ['email' => $email, 'status' => 'pending', 'message' => $t['resent']]);
         }
         if (!optinThrottle('ip:' . optinIp(), 12, 3600)) {
-            bOut(false, 'Too many signups from this connection. Try again later.', 429);
+            bOut(false, apiT('Too many signups from this connection. Try again later.', $lang), 429);
         }
 
         /* A suppressed address already rejected our mail. Mailing it a
@@ -190,7 +192,7 @@ try {
 
         if (!$sent) {
             // Say so instead of pretending: an unconfirmed address is never mailed.
-            bOut(false, 'We could not send the confirmation email just now. Please try again in a few minutes.', 503);
+            bOut(false, apiT('We could not send the confirmation email just now. Please try again in a few minutes.', $lang), 503);
         }
 
         bOut(true, [
@@ -207,7 +209,7 @@ try {
         $lang = optinLang((string)($_GET['lang'] ?? 'en'));
         $t = optinStrings($lang);
         if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
-            if (($_GET['format'] ?? '') === 'json') bOut(false, 'Bad token.', 422);
+            if (($_GET['format'] ?? '') === 'json') bOut(false, apiT('Bad token.', $lang), 422);
             optinPage($lang, $t['badTitle'], '<p>' . htmlspecialchars($t['badBody']) . '</p>');
         }
         $st = $db->prepare("UPDATE weekly_brief_subscribers
@@ -221,15 +223,15 @@ try {
 
     if ($action === 'status') {
         $email = strtolower(trim((string)($_GET['email'] ?? '')));
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) bOut(false, 'Enter a valid email address.', 422);
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) bOut(false, apiT('Enter a valid email address.', $lang), 422);
         $st = $db->prepare("SELECT email, region, status FROM weekly_brief_subscribers WHERE email=? LIMIT 1");
         $st->execute([$email]);
         $row = $st->fetch() ?: null;
         bOut(true, $row ?: ['email' => $email, 'region' => null, 'status' => 'none']);
     }
 
-    bOut(false, 'Unknown action', 400);
+    bOut(false, apiT('Unknown action', $lang), 400);
 } catch (Throwable $e) {
     error_log('Blue Seas brief-subscribe failure: ' . $e->getMessage());
-    bOut(false, 'Service temporarily unavailable', 500);
+    bOut(false, apiT('Service temporarily unavailable', $lang), 500);
 }

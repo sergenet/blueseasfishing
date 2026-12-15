@@ -11,6 +11,8 @@ require_once __DIR__ . '/db-config.php';
 // so a fresh upload never looks like it vanished. Visitors see published only.
 $uid = 0;
 if (!empty($_COOKIE['bsf_sess'])) {
+  /* Keep a signed-in session alive for 8 idle hours (host default is 24 min). */
+  ini_set('session.gc_maxlifetime', '28800');
   session_name('bsf_sess');
   $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
   session_set_cookie_params(['path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax']);
