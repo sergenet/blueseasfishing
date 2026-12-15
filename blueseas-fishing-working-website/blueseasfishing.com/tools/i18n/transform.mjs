@@ -83,7 +83,9 @@ function resolveHref(href, fromRel) {
     resolvedPath = resolvedPath.slice(0, -'index.html'.length);
   } else if (isDir && resolvedPath !== '/') {
     resolvedPath += '/';
-  } else {
+  } else if (resolvedPath !== '/') {
+    // Root is already a directory: testing it on disk and appending "/" turned
+    // href="/" into "//", which the locale prefix then rendered as "/de//".
     const diskPath = join(ROOT, resolvedPath.replace(/^\//, ''));
     if (existsSync(diskPath) && statSync(diskPath).isDirectory()) {
       resolvedPath += '/';
@@ -93,6 +95,16 @@ function resolveHref(href, fromRel) {
 }
 
 const MASK_RE = /\u0000M\d+\u0000/;
+
+/** Escape a translated value for insertion inside a double-quoted attribute.
+ *  Only quotes and bare ampersands matter; existing entities are preserved. */
+function escapeAttr(s) {
+  return String(s)
+    .replace(/&(?!(?:[a-zA-Z][a-zA-Z0-9]*|#\d+|#x[0-9a-fA-F]+);)/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
 
 // ---------- main ----------
 // Returns { html, fallbacks } — fallbacks > 0 means some text stayed English
@@ -114,14 +126,23 @@ export async function transformPage(relPath, sourceHtml, code, opts = {}) {
     html = html.replace(/<[a-zA-Z][^>]*>/g, (tag) => {
       let t = tag;
       // meta content
-      const nm = t.match(/^(<meta\b[^>]*?)$/i);
+      // NOTE: this used to be /^(<meta\b[^>]*?)$/i, whose trailing $ can never
+      // match a tag that ends in ">" - so the whole meta branch was dead and
+      // <meta name="description"> / og:title / og:description were never sent to
+      // MT. Those pages only looked right because fix-locale-descriptions.py and
+      // fix-locale-social.mjs repaired them afterwards; a fresh build regressed.
+      const nm = /^<meta\b/i.test(t);
       if (nm) {
         const nameM = t.match(/(name|property)\s*=\s*["']([^"']+)["']/i);
-        const cM = t.match(/content\s*=\s*["']([^"']*)["']/i);
-        if (nameM && cM && cM[1].trim() && META_TEXT.test(nameM[2]) && /[A-Za-zÀ-ɏ]/.test(cM[1])) {
+        // Quote-aware: "…" or '…', so a value containing the other quote type
+        // is taken whole instead of being cut at its first apostrophe.
+        const cM = t.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+        const contentVal = cM ? (cM[1] != null ? cM[1] : cM[2]) : '';
+        if (nameM && contentVal.trim() && META_TEXT.test(nameM[2])
+            && /[A-Za-zÀ-ɏ]/.test(contentVal)) {
           const ph = marker();
-          units.push({ src: cM[1].trim(), raw: cM[1], kind: 'meta' });
-          t = t.replace(/content\s*=\s*["'][^"']*["']/i, `content="${ph}"`);
+          units.push({ src: contentVal.trim(), raw: contentVal, kind: 'meta' });
+          t = t.replace(/\bcontent\s*=\s*(?:"[^"]*"|'[^']*')/i, `content="${ph}"`);
         }
         return t;
       }
@@ -168,7 +189,13 @@ export async function transformPage(relPath, sourceHtml, code, opts = {}) {
         if (!u) return mm;
         const lead = u.raw.match(/^\s*/)[0];
         const trail = u.raw.match(/\s*$/)[0];
-        return lead + u.dst + trail;
+        // A value inserted inside an HTML attribute must not carry a raw quote
+        // or a bare ampersand: nine locales' caches hold translations with " or
+        // "&" in them, and one such value would end the attribute early and
+        // corrupt the whole tag. Text (kind 'node') is left untouched so real
+        // markup inside translated prose still renders.
+        const safe = (u.kind === 'meta' || u.kind === 'attr') ? escapeAttr(u.dst) : u.dst;
+        return lead + safe + trail;
       });
     }
   }

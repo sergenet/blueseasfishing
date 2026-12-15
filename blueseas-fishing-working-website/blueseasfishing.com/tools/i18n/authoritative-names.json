@@ -1,0 +1,359 @@
+{
+  "ar": {},
+  "de": {
+    "Alosa chrysochloris": {
+      "name": "Skipjack Herring",
+      "slug": "skipjack-herring"
+    },
+    "Aetomylaeus bovinus": {
+      "name": "Gestreifter Adlerrochen",
+      "slug": "bull-ray"
+    },
+    "Amia calva": {
+      "name": "Kahlhechte",
+      "slug": "bowfin"
+    },
+    "Anoplopoma fimbria": {
+      "name": "Kohlenfisch",
+      "slug": "sablefish-black-cod"
+    },
+    "Brachyplatystoma filamentosum": {
+      "name": "Riesenantennenwels",
+      "slug": "pira-ba-lau-lau"
+    },
+    "Brosme brosme": {
+      "name": "Lumb",
+      "slug": "cusk"
+    },
+    "Caranx hippos": {
+      "name": "Cavalla",
+      "slug": "crevalle-jack"
+    },
+    "Citharichthys sordidus": {
+      "name": "Pazifischer Scheinbutt",
+      "slug": "pacific-sanddab"
+    },
+    "Colossoma macropomum": {
+      "name": "Schwarzer Pacu",
+      "slug": "tambaqui"
+    },
+    "Coregonus artedi": {
+      "name": "Amerikanische Kleine Maräne",
+      "slug": "cisco"
+    },
+    "Lepomis macrochirus": {
+      "name": "Blauer Sonnenbarsch",
+      "slug": "bluegill"
+    },
+    "Leuciscus idus": {
+      "name": "Aland",
+      "slug": "ide-orfe"
+    },
+    "Leuciscus leuciscus": {
+      "name": "Hasel",
+      "slug": "dace"
+    },
+    "Leucoraja fullonica": {
+      "name": "Chagrinrochen",
+      "slug": "shagreen-ray"
+    },
+    "Luvarus imperialis": {
+      "name": "Dianafisch",
+      "slug": "louvar"
+    },
+    "Mallotus villosus": {
+      "name": "Lodde",
+      "slug": "capelin"
+    },
+    "Megalops atlanticus": {
+      "name": "Atlantischer Tarpun",
+      "slug": "tarpon"
+    },
+    "Myoxocephalus scorpius": {
+      "name": "Seeskorpion",
+      "slug": "sculpin"
+    },
+    "Ophiodon elongatus": {
+      "name": "Lengdorsch",
+      "slug": "lingcod"
+    },
+    "Pollachius virens": {
+      "name": "Köhler",
+      "slug": "pollock"
+    },
+    "Raja clavata": {
+      "name": "Nagelrochen",
+      "slug": "thornback-ray"
+    },
+    "Salvelinus fontinalis": {
+      "name": "Bachsaibling",
+      "slug": "brook-trout"
+    },
+    "Salvelinus malma": {
+      "name": "Dolly-Varden-Forelle",
+      "slug": "dolly-varden"
+    },
+    "Sander canadensis": {
+      "name": "Kanadischer Zander",
+      "slug": "sauger"
+    },
+    "Sarpa salpa": {
+      "name": "Goldstrieme",
+      "slug": "salema-porgy"
+    },
+    "Scardinius erythrophthalmus": {
+      "name": "Rotfeder",
+      "slug": "rudd"
+    },
+    "Semicossyphus pulcher": {
+      "name": "Kalifornischer Schafkopf",
+      "slug": "california-sheephead"
+    },
+    "Vimba vimba": {
+      "name": "Zährte",
+      "slug": "vimba"
+    },
+    "Zeus faber": {
+      "name": "Petersfisch",
+      "slug": "john-dory"
+    },
+    "Micropterus salmoides": {
+      "name": "Forellenbarsch",
+      "slug": "largemouth-bass"
+    },
+    "Micropterus dolomieu": {
+      "name": "Schwarzbarsch",
+      "slug": "smallmouth-bass"
+    },
+    "Microstomus pacificus": {
+      "name": "Pazifische Rotzunge",
+      "slug": "dover-sole"
+    },
+    "Epinephelus striatus": {
+      "name": "Nassau-Zackenbarsch",
+      "slug": "nassau-grouper"
+    },
+    "Epinephelus marginatus": {
+      "name": "Brauner Zackenbarsch",
+      "slug": "dusky-grouper"
+    },
+    "Solea solea": {
+      "name": "Seezunge",
+      "slug": "common-sole"
+    },
+    "Microstomus kitt": {
+      "name": "Rotzunge",
+      "slug": "lemon-sole"
+    },
+    "Hippoglossoides platessoides": {
+      "name": "Doggerscharbe",
+      "slug": "american-plaice"
+    },
+    "Pleuronectes platessa": {
+      "name": "Scholle",
+      "slug": "european-plaice"
+    },
+    "Limanda limanda": {
+      "name": "Kliesche",
+      "slug": "dab"
+    },
+    "Glyptocephalus cynoglossus": {
+      "name": "Hundszunge",
+      "slug": "witch-flounder"
+    },
+    "Platichthys stellatus": {
+      "name": "Sternflunder",
+      "slug": "starry-flounder"
+    },
+    "Bothus podas": {
+      "name": "Weitaugenbutt",
+      "slug": "wide-eyed-flounder"
+    },
+    "Gymnachirus melas": {
+      "name": "Nacktzunge",
+      "slug": "north-american-naked-sole"
+    },
+    "Reinhardtius hippoglossoides": {
+      "name": "Schwarzer Heilbutt",
+      "slug": "greenland-halibut"
+    },
+    "Ostracion meleagris": {
+      "name": "Weißpunkt-Kofferfisch",
+      "slug": "spotted-boxfish"
+    },
+    "Lactophrys bicaudalis": {
+      "name": "Schwarzpunkt-Kofferfisch",
+      "slug": "spotted-trunkfish"
+    },
+    "Trichogaster lalius": {
+      "name": "Zwergfadenfisch",
+      "slug": "dwarf-gourami"
+    },
+    "Trichopsis pumila": {
+      "name": "Knurrender Zwerggurami",
+      "slug": "pygmy-gourami"
+    },
+    "Trachinotus falcatus": {
+      "name": "Permit",
+      "slug": "permit"
+    }
+  },
+  "el": {
+    "Alopias superciliosus": {
+      "name": "Μεγαλομάτης αλωπίας",
+      "slug": "bigeye-thresher"
+    },
+    "Arapaima gigas": {
+      "name": "Αραπάιμα",
+      "slug": "arapaima"
+    },
+    "Belone belone": {
+      "name": "Ζαργάνα",
+      "slug": "garfish"
+    },
+    "Caranx crysos": {
+      "name": "Τραχούρι",
+      "slug": "blue-runner"
+    },
+    "Carcharhinus obscurus": {
+      "name": "Σκοτεινός καρχαρίας",
+      "slug": "dusky-shark"
+    },
+    "Carcharhinus plumbeus": {
+      "name": "Σταχτοκαρχαρίας",
+      "slug": "sandbar-shark"
+    },
+    "Cololabis saira": {
+      "name": "Σάιρα",
+      "slug": "pacific-saury"
+    },
+    "Conger conger": {
+      "name": "Μουγγρί",
+      "slug": "conger-eel"
+    },
+    "Gadus morhua": {
+      "name": "Μπακαλιάρος του Ατλαντικού",
+      "slug": "atlantic-cod"
+    },
+    "Isurus paucus": {
+      "name": "Μακρυπτέρυγος ρυγχοκαρχαρίας",
+      "slug": "longfin-mako"
+    },
+    "Lamna nasus": {
+      "name": "Λάμνα",
+      "slug": "porbeagle"
+    },
+    "Mola mola": {
+      "name": "Φεγγαρόψαρο",
+      "slug": "ocean-sunfish"
+    },
+    "Pomatomus saltatrix": {
+      "name": "Γοφάρι",
+      "slug": "bluefish"
+    },
+    "Sarda sarda": {
+      "name": "Παλαμίδα",
+      "slug": "atlantic-bonito"
+    },
+    "Sardina pilchardus": {
+      "name": "Σαρδέλα",
+      "slug": "european-pilchard"
+    },
+    "Sarpa salpa": {
+      "name": "Σάλπα",
+      "slug": "salema-porgy"
+    },
+    "Seriola dumerili": {
+      "name": "Μαγιάτικο",
+      "slug": "greater-amberjack"
+    },
+    "Sparus aurata": {
+      "name": "Τσιπούρα",
+      "slug": "gilthead-seabream"
+    },
+    "Trachinus draco": {
+      "name": "Μεγαλοδράκαινα",
+      "slug": "greater-weever"
+    },
+    "Uranoscopus scaber": {
+      "name": "Λύχνος",
+      "slug": "atlantic-stargazer"
+    }
+  },
+  "es": {
+    "Carcharhinus limbatus": {
+      "name": "Tiburón de puntas negras",
+      "slug": "blacktip-shark"
+    },
+    "Carcharhinus melanopterus": {
+      "name": "Tiburón punta negra de arrecife",
+      "slug": "blacktip-reef-shark"
+    },
+    "Pollachius virens": {
+      "name": "Carbonero",
+      "slug": "pollock"
+    }
+  },
+  "fr": {
+    "Lepomis macrochirus": {
+      "name": "Crapet arlequin",
+      "slug": "bluegill"
+    },
+    "Luvarus imperialis": {
+      "name": "Louvareau",
+      "slug": "louvar"
+    },
+    "Sarpa salpa": {
+      "name": "Saupe",
+      "slug": "salema-porgy"
+    },
+    "Umbra limi": {
+      "name": "Umbre de vase",
+      "slug": "central-mudminnow"
+    },
+    "Atractoscion nobilis": {
+      "name": "Acoupa blanc",
+      "slug": "white-seabass"
+    },
+    "Oncorhynchus mykiss (anadromous)": {
+      "name": "Truite arc-en-ciel anadrome",
+      "slug": "steelhead"
+    }
+  },
+  "pt": {
+    "Arapaima gigas": {
+      "name": "Pirarucu",
+      "slug": "arapaima"
+    },
+    "Hemiramphus brasiliensis": {
+      "name": "Agulha-preto",
+      "slug": "ballyhoo"
+    },
+    "Trachinotus carolinus": {
+      "name": "Pampo-verdadeiro",
+      "slug": "pompano"
+    },
+    "Sebastes nigrocinctus": {
+      "name": "Sebastes nigrocinctus",
+      "slug": "tiger-rockfish"
+    },
+    "Paralabrax clathratus": {
+      "name": "Serrano-do-kelp",
+      "slug": "kelp-bass"
+    },
+    "Cichla temensis": {
+      "name": "Tucunaré-açu",
+      "slug": "peacock-bass"
+    }
+  },
+  "ru": {
+    "Sparus aurata": {
+      "name": "Золотистый спар",
+      "slug": "gilthead-seabream"
+    },
+    "Morone americana": {
+      "name": "Белый американский лаврак",
+      "slug": "white-perch"
+    }
+  }
+}

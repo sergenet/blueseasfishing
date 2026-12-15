@@ -3,20 +3,23 @@
 <head>
 <script src="/assets/js/ad-gate.js?v=1" defer></script>
 <meta charset="utf-8" />
-<title>Pêche avec Serge — Identifier un poisson</title>
+<title>Blue Seas Fishing — Identifier un poisson</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#1d4ed8" />
-<meta name="description" content="Pour de meilleurs résultats, prenez une photo nette de profil latéral dans une bonne lumière.">
+<meta name="description" content="Téléchargez une photo de poisson claire pour l'identification assistée par l'IA, les correspondances d'espèces probables, les caractéristiques distinctives, le contexte de l'habitat et les prochaines étapes pratiques.">
 <link rel="canonical" href="https://www.blueseasfishing.com/fr/fish-id.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Blue Seas Fishing">
-  <meta property="og:title" content="Blue Seas Fishing — Identify a Fish">
-  <meta property="og:description" content="Pour de meilleurs résultats, prenez une photo nette de profil latéral dans une bonne lumière.">
+  <meta property="og:title" content="Blue Seas Fishing — Identifier un poisson">
+  <meta property="og:description" content="Téléchargez une photo de poisson claire pour l'identification assistée par l'IA, les correspondances d'espèces probables, les caractéristiques distinctives, le contexte de l'habitat et les prochaines étapes pratiques.">
   <meta property="og:url" content="https://www.blueseasfishing.com/fr/fish-id.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Blue Seas Fishing — Identify a Fish">
-  <meta name="twitter:description" content="Pour de meilleurs résultats, prenez une photo nette de profil latéral dans une bonne lumière.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Blue Seas Fishing","url":"https://www.blueseasfishing.com/fish-id.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.blueseasfishing.com/"},{"@type":"ListItem","position":2,"name":"Identify a Fish","item":"https://www.blueseasfishing.com/fish-id.html"},{"@type":"ListItem","position":3,"name":"Blue Seas Fishing"}]}]}</script>
+  <meta property="og:image" content="https://www.blueseasfishing.com/images/deep-sea-marlin-trolling-fishing-action.jpg">
+  <meta property="og:image:alt" content="Identification des poissons">
+  <meta name="twitter:image" content="https://www.blueseasfishing.com/images/deep-sea-marlin-trolling-fishing-action.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blue Seas Fishing — Identifier un poisson">
+  <meta name="twitter:description" content="Téléchargez une photo de poisson claire pour l'identification assistée par l'IA, les correspondances d'espèces probables, les caractéristiques distinctives, le contexte de l'habitat et les prochaines étapes pratiques.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Blue Seas Fishing","url":"https://www.blueseasfishing.com/fish-id.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.blueseasfishing.com/"},{"@type":"ListItem","position":2,"name":"Identify a Fish","item":"https://www.blueseasfishing.com/fish-id.html"},{"@type":"ListItem","position":3,"name":"Blue Seas Fishing"}]}]}</script>
 <style>
   :root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#1d4ed8;--good:#16a34a;--pill:#dbeafe}
   *{box-sizing:border-box}
@@ -106,7 +109,7 @@
           <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
             <button id="btn" class="btn primary">Identifier</button>
             <a class="btn ghost" href="/fr/gallery.html">Consulter la base de données des espèces</a>
-            <a class="btn primary" href="/fr/premium.html" style="background:#1a365d">Passez à la version Premium — Identifiants illimités</a>
+            <a class="btn primary" href="/fr/premium.html" style="background:#1a365d">Passez à Premium pour des identifications illimitées</a>
           </div>
           <div class="hint" style="margin-top:6px">En téléchargeant cette image, vous confirmez en posséder les droits.</div>
         </div>
@@ -132,13 +135,13 @@
 </main>
 
   <!-- Load DBs so we can link baits/regions, etc. -->
-  <script src="/species-db.js?v=27"></script>
-  <script src="/species-db.enriched.js?v=2"></script>
-  <script src="/species-db.enriched.world.js?v=17"></script>
-  <script src="/species-db.expanded.js?v=2"></script>
-  <script src="/species-db.expanded.worldwide.js?v=1"></script>
-  <script src="/species-db.regions.js?v=1"></script>
-  <script src="/species-db.images.js?v=5"></script>
+  <script src="/fr/species-db.js?v=27"></script>
+  <script src="/fr/species-db.enriched.js?v=2"></script>
+  <script src="/fr/species-db.enriched.world.js?v=17"></script>
+  <script src="/fr/species-db.expanded.js?v=2"></script>
+  <script src="/fr/species-db.expanded.worldwide.js?v=1"></script>
+  <script src="/fr/species-db.regions.js?v=1"></script>
+  <script src="/fr/species-db.images.js?v=5"></script>
   <script src="/money-config.js?v=1"></script>
   <script src="/membership.js?v=4"></script>
 
@@ -157,6 +160,9 @@
   })();
   </script>
 
+<!-- bsf-fi18n:start -->
+<script>window.BSF_FI18N={"ui":{"envFreshwater":"eau douce","envSaltwater":"eau salée","envBrackish":"Saumâtre","selectedPrefix":"Sélectionné :","errTitle":"Nous n'avons pas pu identifier cette photo","errNetwork":"Erreur réseau, veuillez réessayer.","gateTitle":"Vous avez utilisé toutes vos {n} identifications gratuites pour aujourd’hui","gateLogin":"Connectez-vous : les membres en reçoivent 5 par jour","gateTripPlans":"plans de sortie de pêche multispécifique","unknownSpecies":"Espèce inconnue","noImagePreview":"Pas d'aperçu de l'image","submitted":"Soumis","locationLabel":"Emplacement:","notesLabel":"Remarques :","reportDate":"Date du rapport :","chooseImage":"Veuillez d’abord choisir une image.","identifying":"Identifier…","identify":"Identifier","noMatch":"Aucune correspondance. Essayez une photo de profil plus nette.","compareInDb":"Comparer dans la base de données","seeSimilar":"Voir similaire","otherPossibilities":"Autres possibilités","lookalikeHint":"— espèces similaires qui méritent d’être comparées","unknown":"Inconnu","inDatabase":"Dans la base de données","notInDb":"Pas (encore) dans notre base de données","viewInDb":"Afficher dans la base de données des espèces","seeSimilarInDb":"Voir similaire dans Base de données","suggestSpecies":"Suggérer cette espèce","noPreview":"Aucun aperçu","recommendedGear":"Équipement recommandé","affiliateNote":"— les liens d'affiliation soutiennent ce site","likeTool":"Vous aimez cet outil ?","goPremium":"Passez à la version premium","speciesLabel":"Espèce","suggestSubject":"Suggérer des espèces","identifyAnother":"Identifier un autre","baitsLures":"Appâts et leurres","hotspots":"Spots","meterUnlimited":"Identifications IA : Illimité – Membre Premium","meterFree":"Il reste {n} sur {lim} identifications d'IA gratuites aujourd'hui","gateBody":"Les membres Premium peuvent identifier un nombre illimité de poissons, planifier des voyages multi-poissons et imprimer des cartes de points chauds – à partir de {price}.","confidenceLabel":"Confiance : {n} %","download":"Télécharger le rapport","likeToolBody":"Les membres Premium peuvent identifier un nombre illimité de poissons, planifier des voyages multi-poissons et imprimer des cartes de points chauds.","analysis":"Analyse","premiumUpgrade":"Passez à Premium pour des identifications illimitées","gateCta":"Passez à Premium pour des identifications illimitées"},"regions":{"yellow-perch":["Lacs du Haut-Midwest","Lac Simcoe (ON)"],"white-crappie":["réservoirs du Mississippi","lacs de l'Oklahoma","Lac Kentucky"],"chain-pickerel":["étangs/lacs du sud-est des États-Unis","Les criques de marée du centre de l'Atlantique"],"alligator-gar":["Rivière Trinity (TX)","bayous côtiers du Texas et de la Louisiane"],"blue-catfish":["James River (Virginie)","Fleuve Mississippi","Santee Cooper (SC)"],"flathead-catfish":["Réservoirs/rivières du Kansas","Rivière Ohio","Canaux AZ (introduits)"],"lake-trout":["Grands Lacs (MI/ON)","Gorge Flamboyante (UT/WY)","Lacs du Bouclier ontarien","Lac Tahoe (CA/NV)"],"kokanee-salmon":["Gorge Flamboyante (UT/WY)","Wallowa (Oregon)","Débandade (Californie)","lacs intérieurs de la Colombie-Britannique"],"black-drum":["Laguna Madre (TX)","Marais de Louisiane","Lagune aux moustiques (FL)","Banques extérieures (NC)"],"sheepshead":["Ponts/embouchures de Floride","Marais de Louisiane","jetées du Texas"],"bluefish":["Surf NY–MA","NJ déchire","Banques extérieures (NC)"],"spanish-mackerel":["Queensland/Australie du Nord","PNG/Indonésie"],"black-sea-bass":["Récifs du New Jersey et du Massachusetts","Épaves de Chesapeake/Virginie"],"tautog-blackfish":["Épaves/récifs de RI/CT/NY","jetées du New Jersey"],"white-seabass":["Zones de pêche au calmar de Catalina (CA)","Canal de Santa Barbara (CA)","Île de San Clemente (CA)"],"kelp-bass":["Catalina/Palos Verdes (CA)","Algues de La Jolla (CA)"],"wahoo":["Bahamas/Détroit de Floride","péninsule de Basse-Californie","corniches d'Hawaï"],"yellowfin-tuna":["Au large de la Californie du Sud/Baja","Gulf Stream de Floride","Île des Canaries","bancs de l'océan Indien"],"bluefin-tuna":["Cap Cod/Golfe du Maine","Banques extérieures (NC)","Méditerranéenne"],"sailfish":["Palm Beach–Islamorada (FL)","Guatemala","Costa Rica Pacifique"],"blue-marlin":["Açores","Madère","Gulf Stream, Bahamas","Cabo San Lucas (MX)"],"swordfish":["Les Keys de Floride","canyons du sud de la Californie","canyons méditerranéens"],"cabezon":["Centre/Nord de la Californie, Oregon, Washington"],"atlantic-cod":["fjords de Norvège","Islande","Épaves de la mer du Nord britannique"],"vermilion-rockfish":["Monterey/Carmel (Californie)","Récifs de l'Oregon et de l'État de Washington"],"pink-salmon":["Puget Sound (État de Washington)","Sud-Est de l'Alaska","rivières côtières de la Colombie-Britannique"],"chum-salmon":["Sud-Est de l'Alaska","Puget Sound (État de Washington)","rivières de la Colombie-Britannique"],"sockeye-salmon":["Baie de Bristol (AK)","Système Fraser (C.-B.)"],"steelhead":["Rogue & Umpqua (OR)","Trinity et Klamath (CA)","Hoh et Bogachiel (WA)","Affluents des Grands Lacs (MI/NY/PA/ON)"],"american-eel":["Affluents de la baie de Chesapeake (MD/VA)","Rivière Hudson (NY)","Saint-Laurent (QC)"],"goldeye":["Rivière Saskatchewan (MB/SK)","Rivière Rouge (MN/MB)","Rivière Missouri (MT/ND)"],"shadow-bass":["Étangs et réservoirs agricoles aux États-Unis","Grands Lacs (États-Unis/CA)","Rivières du sud des États-Unis","Eaux européennes introduites"],"snail-bullhead":["Rivières du sud des États-Unis","Système du Mississippi","Réservoirs (TX/OK/FL)","Étangs ensemencés européens"],"alaska-blackfish":["étangs de la toundra d'Alaska","Plaines du Yukon (AK)","Tchoukotka (RU)"],"rainwater-killifish":["Marais saumâtres de l'Atlantique/du Golfe (NJ/TX)","Chesapeake (MD)","lagunes de Floride"],"iowa-darter":["Lacs de prairie (IA/SD)","Lacs glaciaires limpides","Baies végétalisées des Grands Lacs"],"ozark-minnow":["ruisseaux des Ozarks (MO/AR)","Rivières claires des Ozarks","ruisseaux affluents"],"freshwater-angelfish":["Amazone (BR)","Orénoque (VE)"],"silver-arowana":["Amazone (BR)","Guyane","Lacs ensemencés TH"],"north-african-catfish":["Nil (EG)","lacs africains","fermes piscicoles de l'UE"],"schoolmaster-snapper":["Golfe du Mexique (FL/TX)","Atlantique Sud (FL – NC)","Caraïbes","Récifs IWP"],"atlantic-moonfish":["Haute mer / lignes de dérive","Au large de la Californie","Europe atlantique","IWP offshore"],"atlantic-threadfin":["Plages de la côte du Golfe (FL/TX)","Surf en Caroline","Golfe du Mexique"],"atlantic-spadefish":["Récifs de Floride (États-Unis)","Caraïbes","Hawaï","Récifs IWP"],"atlantic-needlefish":["Côtes tropicales/subtropicales","Floride (États-Unis)","Méditerranéenne","Iwp"],"atlantic-flyingfish":["Côtes tropicales/subtropicales","Floride (États-Unis)","Méditerranéenne","Iwp"],"atlantic-herring":["la côte atlantique court (États-Unis)","Chesapeake (MD/VA)","Côte du Golfe (LA/TX)"],"ocean-sunfish":["Lignes de varech de Californie","Portugal","Afrique du Sud (Cap)"],"atlantic-pomfret":["Haute mer / lignes de dérive","Au large de la Californie","Europe atlantique","IWP offshore"],"pacific-ocean-perch":["Golfe d'Alaska","Bancs profonds de la Colombie-Britannique","eaux profondes du Pacifique Nord-Ouest"],"atlantic-lumpfish":["Haute mer / lignes de dérive","Au large de la Californie","Europe atlantique","IWP offshore"],"atlantic-saury":["Plages du Pacifique Nord-Ouest (WA/OR)","Côte atlantique (États-Unis/CA)","Mer du Nord (UE)"],"atlantic-cutlassfish":["Haute mer / lignes de dérive","Au large de la Californie","Europe atlantique","IWP offshore"],"atlantic-stargazer":["Méditerranéenne","Îles Canaries","Golfe de Gascogne"],"atlantic-lizardfish":["fonds sableux de Floride","Golfe du Mexique","Caraïbes"],"blacktip-reef-shark":["côtes de Floride","Carolines","Californie/Baja","Côtes britanniques (là où c'est légal)"]},"names":{}};</script>
+<!-- bsf-fi18n:end -->
   <script>
   // ---------- API base (prevents HTML error pages being parsed as JSON) ----------
   const API_BASE = (location.hostname === 'api.blueseasfishing.com') ? '' : 'https://api.blueseasfishing.com';
@@ -169,6 +175,100 @@
   const toSlug = str => String(str||'').toLowerCase().replace(/[\(\)\[\]]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
   const splitList = s => Array.isArray(s)?s.map(String):String(s||'').split(/,|;|\/|\u2022|·/).map(x=>x.trim()).filter(Boolean);
 
+  // ---------- locale dictionary (injected per language by localize-fish-id) ----------
+  // window.BSF_FI18N = { ui: {key: text}, names: {slug: localized name} }.
+  // Absent on the English page, so T()/TF() fall back to the English literal and
+  // locName() to the name the model returned - behaviour is unchanged in English.
+  const FI18N = window.BSF_FI18N || {};
+  const UI = FI18N.ui || {};
+  const NAMES = FI18N.names || {};
+  // Per-locale hotspot lists for fishes whose own pack row has no `regions`.
+  const REGIONS = FI18N.regions || {};
+  const T = (k, d) => (UI[k] != null ? UI[k] : d);
+  const TF = (k, d, vars) => String(UI[k] != null ? UI[k] : d)
+    .replace(/\{(\w+)\}/g, (m, x) => (vars && vars[x] != null ? String(vars[x]) : m));
+  // Localized species name. The locale pages already load their own translated
+  // packs, keyed by the same English-derived slug, so read the loaded DB first —
+  // that keeps the card and the report identical to gallery.html for the same
+  // fish. NAMES covers rows where the pack still holds the English name but the
+  // locale's own species page already publishes the localized one.
+  const locName = n => {
+    const slug = toSlug(n);
+    const list = Array.isArray(window.SPECIES_DB) ? window.SPECIES_DB : [];
+    for (const x of list) {
+      if (x && String(x.slug || '') === slug && x.name) {
+        return NAMES[slug] || x.name;
+      }
+    }
+    return NAMES[slug] || n;
+  };
+  // gallery.html filters on the PACK's stored name, not on the display name, so a
+  // deep link must search by that name or it returns nothing when the card shows
+  // an override (e.g. Greek "Μπλεβίγλια" vs pack "Bluegill").
+  const galleryQuery = (matchName, displayName) => matchName || displayName;
+  const PAGE_LANG = (document.documentElement.getAttribute('lang') || 'en').split('-')[0].toLowerCase();
+  // Fallback hotspot lists, gear labels and bait pills below are localized per language.
+  const S = {
+    hsCold: 'Ruisseaux de montagne froids',
+    hsTail: 'Eaux avals sous les barrages',
+    hsHighLake: 'Lacs d\'altitude (été)',
+    hsWeedDock: 'Lignes d\'herbiers et quais',
+    hsPoints: 'Pointes et bosses du lac principal',
+    hsCove: 'Criques peu profondes (frai printanier)',
+    hsDropWeeds: 'Tombants près des herbiers',
+    hsRiverSeams: 'Embouchures de rivières et veines de courant',
+    hsDeepPoints: 'Points profonds à l\'aube/au crépuscule',
+    hsPools: 'Bassins profonds et berges sous-cotées',
+    hsConfluence: 'Confluences & ruptures de courant',
+    hsShade: 'Lignes d\'ombre en été',
+    hsGulfMarsh: 'Marais de la côte du Golfe',
+    hsOyster: 'Bars à huîtres à marée montante',
+    hsSurf: 'Coupes de surf près des criques',
+    hsOffshore: 'Lignes d\'herbiers au large',
+    hsFads: 'DCP et débris flottants',
+    hsTempColor: 'Pauses température/couleur',
+    hsUpwell: 'Remontées d\'eau et bancs d\'appâts',
+    hsTemp: 'Pauses temporaires',
+    hsRips: 'Courants de retour et bords de courant',
+    hsFlats: 'Hauts-fonds côtiers et marais',
+    hsJetty: 'Pointes des jetées au changement de marée',
+    hsReefs: 'Récifs et épaves proches du littoral',
+    hsCreeks: 'Criques de marée et mangroves',
+    hsRunoff: 'Embouchures de rivières lors du ruissellement',
+    hsDropEdges: 'Bords de tombants à marée montante',
+    gInlineSpinners: 'Spinners en ligne',
+    gSpoons: 'Cuillères',
+    gTroutMagnet: 'Aimant à truite',
+    gSenko: 'Vers Senko (5")',
+    gSpinnerbait: 'Spinnerbait',
+    gJigCraw: 'Jig + Craw',
+    gGoldSpoon: 'Cuillère en or',
+    gPaddleTails: 'Queues de pagaie + gabarits',
+    gPoppingCork: 'Bouchon pétillant + crevettes',
+    gSoftPlasticsKit: 'Kit en plastique souple',
+    gMetalSpoons: 'Cuillères en métal',
+    gLeadersSwivels: 'Bas de ligne/émerillons',
+    bInlineSpinners: 'Spinners en ligne',
+    bTroutMagnet: 'Aimant à truite',
+    bSenkoWorms: 'Vers Senko',
+    bJigCraw: 'Jig + crabe',
+    bGoldSpoon: 'Cuillère en or',
+    bPaddleTails: 'queues de pagaie',
+    bShrimpCork: 'Crevettes (bouchon éclatant)',
+    bMetalSpoons: 'Cuillères en métal',
+    bPaddleTailJig: 'Queue de pagaie + jig',
+    bLeaders: 'Bas de ligne',
+    bSoftPlastics: 'plastiques souples',
+    bHooksSwivels: 'Crochets et émerillons'
+  };
+  function envLabel(e){
+    const k = String(e||'').toLowerCase();
+    if (k === 'freshwater') return T('envFreshwater','Freshwater');
+    if (k === 'saltwater') return T('envSaltwater','Saltwater');
+    if (k === 'brackish') return T('envBrackish','Brackish');
+    return e || '';
+  }
+
   // Infer env + hotspots
   function inferEnv(name){
     const n=String(name||'').toLowerCase();
@@ -180,17 +280,17 @@
   function genericHotspots(env,name){
     const n=String(name||'').toLowerCase();
     if(env==='Freshwater'){
-      if(n.includes('trout')) return ['Cold mountain streams','Tailwaters below dams','High-country lakes (summer)'];
-      if(n.includes('bass')) return ['Weedlines & docks','Main-lake points & humps','Shallow coves (spring spawn)'];
-      if(n.includes('pike')||n.includes('zander')||n.includes('walleye')) return ['Drop-offs near weeds','River mouths & current seams','Deep points at dawn/dusk'];
-      return ['Deep pools & undercut banks','Confluences & current breaks','Shade lines in summer'];
+      if(n.includes('trout')) return [S.hsCold,S.hsTail,S.hsHighLake];
+      if(n.includes('bass')) return [S.hsWeedDock,S.hsPoints,S.hsCove];
+      if(n.includes('pike')||n.includes('zander')||n.includes('walleye')) return [S.hsDropWeeds,S.hsRiverSeams,S.hsDeepPoints];
+      return [S.hsPools,S.hsConfluence,S.hsShade];
     } else if(env==='Saltwater'){
-      if(/red\s?drum|redfish/.test(n)) return ['Gulf Coast marshes','Oyster bars on moving tide','Surf cuts near inlets'];
-      if(/mahi|dorado/.test(n)) return ['Offshore weedlines','FADs & flotsam','Temp/color breaks'];
-      if(/tuna|marlin/.test(n)) return ['Upwellings & bait schools','Temp breaks','Rips & current edges'];
-      return ['Inshore flats & marshes','Jetty tips around tide change','Nearshore reefs & wrecks'];
+      if(/red\s?drum|redfish/.test(n)) return [S.hsGulfMarsh,S.hsOyster,S.hsSurf];
+      if(/mahi|dorado/.test(n)) return [S.hsOffshore,S.hsFads,S.hsTempColor];
+      if(/tuna|marlin/.test(n)) return [S.hsUpwell,S.hsTemp,S.hsRips];
+      return [S.hsFlats,S.hsJetty,S.hsReefs];
     } else if(env==='Brackish'){
-      return ['Tidal creeks & mangroves','River mouths during run-off','Edges of drop-offs on moving tide'];
+      return [S.hsCreeks,S.hsRunoff,S.hsDropEdges];
     }
     return [];
   }
@@ -207,7 +307,7 @@
   fileEl.addEventListener('change', ()=>{
     const f=fileEl.files && fileEl.files[0];
     if(!f){ prevImg.removeAttribute('src'); fname.textContent=''; uploadedDataURL=''; return; }
-    fname.textContent = 'Selected: '+f.name;
+    fname.textContent = T('selectedPrefix','Selected: ')+f.name;
     const r=new FileReader();
     r.onload=()=>{ uploadedDataURL = r.result; prevImg.src=r.result; };
     r.readAsDataURL(f);
@@ -227,12 +327,12 @@
     const e=(env||'').toLowerCase(), n=(name||'').toLowerCase();
     const picks=[];
     const add=(label,query)=>picks.push({label,query});
-    if(/trout|salmon|steelhead/.test(n)){ add('Inline Spinners','trout inline spinner'); add('Spoons','trout spoon'); add('Trout Magnet','trout magnet kit'); }
-    else if(/bass/.test(n) && !/seabass|striped|white/.test(n)){ add('Senko Worms (5")','senko 5 inch'); add('Spinnerbait','bass spinnerbait'); add('Jig + Craw','bass jig craw'); }
-    else if(/red\s?drum|redfish/.test(n)){ add('Gold Spoon','redfish gold spoon'); add('Paddle Tails + Jigs','redfish paddle tail jig'); add('Popping Cork + Shrimp','popping cork rig'); }
+    if(/trout|salmon|steelhead/.test(n)){ add(S.gInlineSpinners,'trout inline spinner'); add(S.gSpoons,'trout spoon'); add(S.gTroutMagnet,'trout magnet kit'); }
+    else if(/bass/.test(n) && !/seabass|striped|white/.test(n)){ add(S.gSenko,'senko 5 inch'); add(S.gSpinnerbait,'bass spinnerbait'); add(S.gJigCraw,'bass jig craw'); }
+    else if(/red\s?drum|redfish/.test(n)){ add(S.gGoldSpoon,'redfish gold spoon'); add(S.gPaddleTails,'redfish paddle tail jig'); add(S.gPoppingCork,'popping cork rig'); }
     else {
-      if(e==='freshwater'){ add('Inline Spinners','inline spinner fishing'); add('Soft Plastics Kit','soft plastic fishing kit freshwater'); add('Spinnerbait','spinnerbait bass'); }
-      else { add('Metal Spoons','saltwater spoon'); add('Paddle Tails + Jigs','saltwater paddle tail jig'); add('Leaders/Swivels','saltwater leader swivel kit'); }
+      if(e==='freshwater'){ add(S.gInlineSpinners,'inline spinner fishing'); add(S.gSoftPlasticsKit,'soft plastic fishing kit freshwater'); add(S.gSpinnerbait,'spinnerbait bass'); }
+      else { add(S.gMetalSpoons,'saltwater spoon'); add(S.gPaddleTails,'saltwater paddle tail jig'); add(S.gLeadersSwivels,'saltwater leader swivel kit'); }
     }
     return picks.map(g=>{
       const url = affiliateUrl(g.query);
@@ -253,7 +353,7 @@
   }
 
   function showError(msg){
-    out.innerHTML = `<div class="error"><strong>We couldn’t identify that photo</strong><br>${esc(msg||'Network error. Please try again.')}</div>`;
+    out.innerHTML = `<div class="error"><strong>${esc(T('errTitle','We couldn’t identify that photo'))}</strong><br>${esc(msg||T('errNetwork','Network error. Please try again.'))}</div>`;
   }
 
   // ---- Free-tier quota meter + gate (membership.js) ----
@@ -267,20 +367,23 @@
       out.parentNode.insertBefore(m, out);
     }
     const lim = BSF.limitFor();
+    // Whole sentences, not spliced fragments: translator output is only reliable
+    // when a full clause is the unit, and the numbers are substituted after.
     m.innerHTML = (lim === Infinity)
-      ? `<span> AI identifications: <strong>Unlimited</strong> — Premium member</span>`
-      : `<span>Free identifications today: <strong>${BSF.remainingFree()} of ${lim} left</strong></span> <a href="${PREMIUM_URL}" style="font-weight:600">Go Premium — unlimited IDs</a>`;
+      ? `<span>${esc(T('meterUnlimited','AI identifications: Unlimited — Premium member'))}</span>`
+      : `<span>${esc(TF('meterFree','{n} of {lim} free AI identifications left today', {n: BSF.remainingFree(), lim}))}</span> <a href="${PREMIUM_URL}" style="font-weight:600">${esc(T('premiumUpgrade','Upgrade to Premium for unlimited identifications'))}</a>`;
   }
 
   function showQuotaGate(){
     const lim = BSF.limitFor();
     out.innerHTML = `
       <div class="error" style="background:#fff7ed;border-color:#fdba74">
-        <strong>You’ve used all ${lim} free identifications for today</strong><br>
-        <span>Premium members get unlimited AI identifications, <a href="/trip-planner.html">multi-fish trip plans</a>, and printable hotspot maps — from ${esc(PREMIUM_MONTHLY)}.</span>
+        <strong>${esc(TF('gateTitle','You’ve used all {n} free identifications for today', {n: lim}))}</strong><br>
+        <span>${esc(TF('gateBody','Premium members can identify unlimited fish, plan multi-fish trips, and print hotspot maps — from {price}.', {price: PREMIUM_MONTHLY}))}</span>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn primary" href="${PREMIUM_URL}">Go Premium — Unlimited IDs</a>
-          <a class="btn ghost" href="/login.html">Log in — members get 5/day</a>
+          <a class="btn primary" href="${PREMIUM_URL}">${esc(T('gateCta','Upgrade to Premium for unlimited identifications'))}</a>
+          <a class="btn ghost" href="/login.html">${esc(T('gateLogin','Log in — members get 5/day'))}</a>
+          <a class="btn ghost" href="/trip-planner.html">${esc(T('gateTripPlans','multi-fish trip plans'))}</a>
         </div>
       </div>`;
   }
@@ -298,18 +401,18 @@
         .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px} @media (max-width:700px){.facts{grid-template-columns:1fr}}
         .box{border:1px solid #e2e8f0;border-radius:10px;padding:10px}
       </style>
-      <h2 style="font-size:2em;margin:.67em 0">${esc(name||'Unknown species')}</h2>
-      <div class="muted"><em>${esc(sci||'')}</em> ${env?`— <span class="pill">${esc(env)}</span>`:''} ${conf!=null?`— Confidence: ${conf}%`:''}</div>
-      <div class="hero">${thumb?`<img src="${thumb}" alt="${esc(name)}">`:'<div class="muted" style="padding:20px">No image preview</div>'}</div>
+      <h2 style="font-size:2em;margin:.67em 0">${esc(name||T('unknownSpecies','Unknown species'))}</h2>
+      <div class="muted"><em>${esc(sci||'')}</em> ${env?`— <span class="pill">${esc(envLabel(env))}</span>`:''} ${conf!=null?`— ${esc(TF('confidenceLabel','Confidence: {n}%', {n: conf}))}`:''}</div>
+      <div class="hero">${thumb?`<img src="${thumb}" alt="${esc(name)}">`:`<div class="muted" style="padding:20px">${esc(T('noImagePreview','No image preview'))}</div>`}</div>
       <div class="facts">
-        <div class="box"><strong>Analysis</strong><div>${esc(analysis||'—')}</div></div>
-        <div class="box"><strong>Hotspots</strong><ul>${(hotspots||[]).map(h=>`<li>${esc(h)}</li>`).join('')||'<li>—</li>'}</ul></div>
+        <div class="box"><strong>${esc(T('analysis','Analysis'))}</strong><div>${esc(analysis||'—')}</div></div>
+        <div class="box"><strong>${esc(T('hotspots','Hotspots'))}</strong><ul>${(hotspots||[]).map(h=>`<li>${esc(h)}</li>`).join('')||'<li>—</li>'}</ul></div>
       </div>
-      <div class="section box"><strong>Baits & Lures</strong><div>${(baits||[]).map(b=>`<span class="pill">${esc(b)}</span>`).join(' ')||'—'}</div></div>
-      <div class="section box"><strong>Submitted</strong>
-        <div>Location: ${esc(loc||'—')}</div>
-        <div>Notes: ${esc(notes||'—')}</div>
-        <div class="muted">Report date: ${today}</div>
+      <div class="section box"><strong>${esc(T('baitsLures','Baits & Lures'))}</strong><div>${(baits||[]).map(b=>`<span class="pill">${esc(b)}</span>`).join(' ')||'—'}</div></div>
+      <div class="section box"><strong>${esc(T('submitted','Submitted'))}</strong>
+        <div>${esc(T('locationLabel','Location:'))} ${esc(loc||'—')}</div>
+        <div>${esc(T('notesLabel','Notes:'))} ${esc(notes||'—')}</div>
+        <div class="muted">${esc(T('reportDate','Report date:'))} ${today}</div>
       </div>
       <div class="muted" style="margin-top:10px">Blue Seas Fishing</div>
     `;
@@ -334,9 +437,9 @@
   async function handleIdentify(){
     if (window.BSF && !BSF.canIdentify()) { showQuotaGate(); return; }
     const f=fileEl.files && fileEl.files[0];
-    if(!f){ showError('Please choose an image first.'); return; }
+    if(!f){ showError(T('chooseImage','Please choose an image first.')); return; }
 
-    btn.disabled=true; btn.textContent='Identifying…';
+    btn.disabled=true; btn.textContent=T('identifying','Identifying…');
     window.bsfTrack?.('fish_identification_started');
     out.innerHTML = '';
 
@@ -347,6 +450,7 @@
     fd.append('image', f);
     if (locEl.value) fd.append('location', locEl.value);
     if (notesEl.value) fd.append('notes', notesEl.value);
+    fd.append('lang', PAGE_LANG);
 
     let data = null, display = null, errText = '';
     try {
@@ -374,7 +478,7 @@
           updateMeter();
           showQuotaGate();
           window.bsfTrack?.('fish_identification_quota_gate', { tier: BSF.isPremium() ? 'premium' : 'free' });
-          btn.disabled = false; btn.textContent = 'Identify';
+          btn.disabled = false; btn.textContent = T('identify','Identify');
           return;
         }
         throw new Error(j?.error || `API error ${r.status}`);
@@ -387,8 +491,8 @@
 
     if(!data || !Array.isArray(data.identifications) || !data.identifications.length){
       window.bsfTrack?.('fish_identification_failed', {reason: errText ? 'request_error' : 'no_match'});
-      showError(errText || 'No match. Try a clearer side-profile photo.');
-      btn.disabled=false; btn.textContent='Identify';
+      showError(errText || T('noMatch','No match. Try a clearer side-profile photo.'));
+      btn.disabled=false; btn.textContent=T('identify','Identify');
       return;
     }
 
@@ -401,7 +505,8 @@
     }
 
     const top = data.identifications[0] || {};
-    const name = top.species || '';
+    const name = top.species || '';          // English: used to match the local DB
+    const nameLoc = locName(name);           // localized: what the angler should read
     const sci = top.scientific_name || '';
     const conf = top.confidence != null ? Math.round(top.confidence*100) : null;
     window.bsfTrack?.('fish_identification_completed', {
@@ -414,7 +519,12 @@
 
     // Fallback env + hotspots
     let env = match?.env || inferEnv(name);
-    const hotspots = (match?.regions && splitList(match.regions)) || genericHotspots(env,name);
+    // Prefer this locale's own published hotspot wording for the fish; then the
+    // pack's regions; only then the generic English list (which MT renders badly,
+    // so it is the last resort rather than the default).
+    const hotspots = (match?.regions && splitList(match.regions))
+      || REGIONS[toSlug(name)]
+      || genericHotspots(env, name);
 
     // Prefer the user's uploaded image in the downloadable report
     const reportImage = uploadedDataURL || '';
@@ -426,27 +536,28 @@
       ? altList.map(c => {
           const cconf = c.confidence != null ? Math.round(c.confidence*100) : null;
           const cname = c.species || '';
+          const cnameLoc = locName(cname);
           const csci = c.scientific_name || '';
           const cmatch = inDB(cname, csci);
-          const clink = `/gallery.html?search=${encodeURIComponent(cname)}`;
-          return `<li style="margin:4px 0"><strong>${esc(cname)}</strong>${cconf!=null?` <span class="badge new">${cconf}%</span>`:''} <span class="muted"><em>${esc(csci)}</em></span><br><span class="muted" style="font-size:13px">${esc(c.description||'')}</span> <a href="${clink}" class="bait-link">${cmatch?'Compare in Database':'See similar'}</a></li>`;
+          const clink = `/gallery.html?search=${encodeURIComponent(galleryQuery(cmatch?.name, cnameLoc))}`;
+          return `<li style="margin:4px 0"><strong>${esc(cnameLoc)}</strong>${cconf!=null?` <span class="badge new">${cconf}%</span>`:''} <span class="muted"><em>${esc(csci)}</em></span><br><span class="muted" style="font-size:13px">${esc(c.description||'')}</span> <a href="${clink}" class="bait-link">${cmatch?esc(T('compareInDb','Compare in Database')):esc(T('seeSimilar','See similar'))}</a></li>`;
         }).join('')
       : ''; // model saw a clear fish — no alternatives shown
     const altsBlock = altHtml
-      ? `<div style="margin-top:10px"><strong>Other possibilities</strong> <span class="muted" style="font-size:12px">— lookalike species worth comparing</span><ul style="margin:6px 0 0 18px;padding:0">${altHtml}</ul></div>`
+      ? `<div style="margin-top:10px"><strong>${esc(T('otherPossibilities','Other possibilities'))}</strong> <span class="muted" style="font-size:12px">${esc(T('lookalikeHint','— lookalike species worth comparing'))}</span><ul style="margin:6px 0 0 18px;padding:0">${altHtml}</ul></div>`
       : '';
 
     // Build baits pills (with affiliate links)
     const baitList = match?.baits ? splitList(match.baits)
-                     : /trout|salmon|steelhead/i.test(name) ? ['Inline spinners','Spoons','Trout magnet']
-                     : /bass(?!.*sea)/i.test(name) ? ['Senko worms','Spinnerbait','Jig + craw']
-                     : /red\s?drum|redfish/i.test(name) ? ['Gold spoon','Paddle tails','Shrimp (popping cork)']
-                     : env==='Saltwater' ? ['Metal spoons','Paddle tail + jig','Leaders']
-                     : ['Inline spinners','Soft plastics','Hooks & swivels'];
+                     : /trout|salmon|steelhead/i.test(name) ? [S.bInlineSpinners,S.gSpoons,S.bTroutMagnet]
+                     : /bass(?!.*sea)/i.test(name) ? [S.bSenkoWorms,S.gSpinnerbait,S.bJigCraw]
+                     : /red\s?drum|redfish/i.test(name) ? [S.bGoldSpoon,S.bPaddleTails,S.bShrimpCork]
+                     : env==='Saltwater' ? [S.bMetalSpoons,S.bPaddleTailJig,S.bLeaders]
+                     : [S.bInlineSpinners,S.bSoftPlastics,S.bHooksSwivels];
     const baitLinks = baitList.map(b=>`<span class="bait-link">${esc(b)}</span>`).join(' ');
 
     // CTA to gallery search
-    const galleryLink = `/gallery.html?search=${encodeURIComponent(name)}`;
+    const galleryLink = `/gallery.html?search=${encodeURIComponent(galleryQuery(match?.name, nameLoc))}`;
 
     // Render result card (Download button lives here; unique id)
     out.innerHTML = `
@@ -454,39 +565,39 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
           <div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <strong style="font-size:18px">${esc(name||'Unknown')}</strong>
+              <strong style="font-size:18px">${esc(nameLoc||T('unknown','Unknown'))}</strong>
               ${conf!=null?`<span class="badge ok">${conf}%</span>`:''}
-              ${match?`<span class="badge ok">In database</span>`:`<span class="badge new">Not in our DB (yet)</span>`}
+              ${match?`<span class="badge ok">${esc(T('inDatabase','In database'))}</span>`:`<span class="badge new">${esc(T('notInDb','Not in our DB (yet)'))}</span>`}
             </div>
-            <div class="muted"><em>${esc(sci||'')}</em> ${env?`— <span class="pill">${esc(env)}</span>`:''}</div>
+            <div class="muted"><em>${esc(sci||'')}</em> ${env?`— <span class="pill">${esc(envLabel(env))}</span>`:''}</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             ${match
-              ? `<a class="btn" href="${galleryLink}">View in Species Database</a>`
-              : `<a class="btn" href="${galleryLink}">See similar in Database</a>`}
-            <button id="dl-report" class="btn">Download</button>
-            <a class="btn" id="suggest" href="#">Suggest this species</a>
+              ? `<a class="btn" href="${galleryLink}">${esc(T('viewInDb','View in Species Database'))}</a>`
+              : `<a class="btn" href="${galleryLink}">${esc(T('seeSimilarInDb','See similar in Database'))}</a>`}
+            <button id="dl-report" class="btn">${esc(T('download','Download report'))}</button>
+            <a class="btn" id="suggest" href="#">${esc(T('suggestSpecies','Suggest this species'))}</a>
           </div>
         </div>
 
         <div class="cols" style="margin-top:12px">
           <div>
-            <div class="hero" data-clarity-mask="true">${reportImage?`<img src="${reportImage}" alt="${esc(name)}">`:`<div class="muted" style="text-align:center;padding:20px">No preview</div>`}</div>
+            <div class="hero" data-clarity-mask="true">${reportImage?`<img src="${reportImage}" alt="${esc(nameLoc)}">`:`<div class="muted" style="text-align:center;padding:20px">${esc(T('noPreview','No preview'))}</div>`}</div>
             <div style="margin-top:8px">
-              <strong>Baits & Lures</strong><div style="margin-top:4px">${baitLinks||'<span class="muted">—</span>'}</div>
+              <strong>${esc(T('baitsLures','Baits & Lures'))}</strong><div style="margin-top:4px">${baitLinks||'<span class="muted">—</span>'}</div>
             </div>
             <div style="margin-top:8px">
-              <strong>Hotspots</strong>
+              <strong>${esc(T('hotspots','Hotspots'))}</strong>
               <ul style="margin:6px 0 0 18px">${(hotspots||[]).map(h=>`<li>${esc(h)}</li>`).join('') || '<li class="muted">—</li>'}</ul>
             </div>
           </div>
           <aside>
             <div>
-              <strong>Recommended Gear</strong> <span class="muted" style="font-size:12px">— affiliate links support this site</span>
+              <strong>${esc(T('recommendedGear','Recommended Gear'))}</strong> <span class="muted" style="font-size:12px">${esc(T('affiliateNote','— affiliate links support this site'))}</span>
               <div class="gear" id="gear">${gearByEnv(env,name)}</div>
             </div>
             <div style="margin-top:12px">
-              <strong>Analysis</strong>
+              <strong>${esc(T('analysis','Analysis'))}</strong>
               <div class="muted" style="margin-top:4px">${esc(data.analysis || (display?.analysis) || '—')}</div>
             </div>
             ${altsBlock}
@@ -494,8 +605,8 @@
         </div>
 
         <div style="margin-top:14px;padding:14px;border:1px solid #e2e8f0;border-radius:12px;background:#f0f9ff;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-          <div><strong>Like this tool?</strong> <span class="muted">Premium members get unlimited identifications, <a href="/trip-planner.html">multi-fish trip plans</a>, and printable hotspot maps.</span></div>
-          <a class="btn" href="${PREMIUM_URL}">Go Premium</a>
+          <div><strong>${esc(T('likeTool','Like this tool?'))}</strong> <span class="muted">${esc(T('likeToolBody','Premium members can identify unlimited fish, plan multi-fish trips, and print hotspot maps.'))}</span> <a href="/trip-planner.html">${esc(T('gateTripPlans','multi-fish trip plans'))}</a></div>
+          <a class="btn" href="${PREMIUM_URL}">${esc(T('goPremium','Go Premium'))}</a>
         </div>
       </section>
     `;
@@ -503,14 +614,16 @@
     // Suggest button → mailto (swap to Google Form later if you want)
     const sug = $('#suggest', out);
     if (sug){
+      // The report/mail is user-facing, so label lines go through T() as well.
+      // The binomial carries no label — the visible card shows it bare too.
       const body = [
-        `Species: ${name}`,
-        `Scientific: ${sci}`,
-        conf!=null?`Confidence: ${conf}%`:'',
-        `Location: ${locEl.value||''}`,
-        `Notes: ${notesEl.value||''}`
+        `${T('speciesLabel','Species')}: ${nameLoc}`,
+        sci,
+        conf!=null?TF('confidenceLabel','Confidence: {n}%',{n:conf}):'',
+        `${T('locationLabel','Location:')} ${locEl.value||''}`,
+        `${T('notesLabel','Notes:')} ${notesEl.value||''}`
       ].filter(Boolean).join('%0A');
-      sug.href = `mailto:info@blueseasfishing.com?subject=Suggest species: ${encodeURIComponent(name)}&body=${body}`;
+      sug.href = `mailto:info@blueseasfishing.com?subject=${encodeURIComponent(T('suggestSubject','Suggest species')+': '+nameLoc)}&body=${body}`;
       sug.setAttribute('rel','noopener');
     }
 
@@ -520,7 +633,7 @@
       btnDL.onclick = (e)=>{
         e.preventDefault();
         const blob = buildResultReport({
-          name, sci, conf, env,
+          name: nameLoc, sci, conf, env,
           analysis: (data.analysis || (display && display.analysis) || ''),
           hotspots,
           baits: baitList,
@@ -534,7 +647,7 @@
     }
 
     // turn Identify → Identify Another, reset file input but keep location/notes
-    btn.textContent='Identify Another';
+    btn.textContent=T('identifyAnother','Identify Another');
     btn.disabled=false;
     fileEl.value=''; prevImg.removeAttribute('src'); fname.textContent='';
     uploadedDataURL='';
@@ -566,7 +679,7 @@
     var credit = d.createElement('div');
     credit.id = 'bsf-embed-credit';
     credit.style.cssText = 'text-align:center;font-size:12px;color:#64748b;padding:10px 0 4px';
-    credit.innerHTML = 'Powered by <a href="https://www.blueseasfishing.com/fish-id.html" style="color:#1d4ed8;text-decoration:none;font-weight:600">Blue Seas Fishing</a> · <a href="https://www.blueseasfishing.com/fish-id-widget.html" style="color:#64748b">Get this widget</a>';
+    credit.innerHTML = 'Powered by <a href="https://www.blueseasfishing.com/fish-id.html" style="color:#1d4ed8;text-decoration:none;font-weight:600">Blue Seas Fishing</a> · <a href="https://www.blueseasfishing.com/fish-id-widget.html" style="color:#64748b">Obtenez ce widget</a>';
     var wrap = d.querySelector('main.wrap') || d.body;
     wrap.appendChild(credit);
   }

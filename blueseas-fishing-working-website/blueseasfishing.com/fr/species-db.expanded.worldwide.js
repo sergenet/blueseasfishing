@@ -22,7 +22,7 @@
         ['Requin nourrice', 'Ginglymostoma cirratum','nurse-shark'],
         ['Requin marteau (grand)', 'Sphyrna mokarran','hammerhead-shark-great'],
         ['Requin à pointe noire', 'Carcharhinus limbatus','blacktip-shark'],
-        ['Requin à pointe noire', 'Carcharhinus melanopterus','blacktip-reef-shark'],
+        ['Requin à pointes noires', 'Carcharhinus melanopterus','blacktip-reef-shark'],
         ['Requin fileur', 'Carcharhinus brevipinna','spinner-shark'],
         ['Requin sombre', 'Carcharhinus obscurus','dusky-shark'],
         ['Requin de récif (Caraïbes)', 'Carcharhinus perezi','reef-shark-caribbean'],
@@ -40,7 +40,7 @@
         ['Rayon taureau', 'Aetomylaeus bovinus','bull-ray'],
         ['Raie pastenague commune', 'Dasyatis pastinaca','common-stingray'],
         // --- Snappers & IWP reef/tropical saltwater ---
-        ['Vivaneau rouge (du Nord)', 'Lutjanus campechanus','red-snapper-northern'],
+        ['Vivaneau rouge (du Nord)', 'Lutjanus campechanus','red-snapper'],
         ['Vivaneau à queue jaune', 'Ocyurus chrysurus','yellowtail-snapper'],
         ['Vivaneau Cubera (Pacifique)', 'Lutjanus novemfasciatus','cubera-snapper-pacific'],
         ['Empereur Rouge', 'Lutjanus sebae','red-emperor'],
@@ -55,7 +55,7 @@
         ['Carangue à pointe noire', 'Caranx heberi','blacktip-trevally'],
         ['Chanos', 'Chanos chanos','milkfish'],
         ['Poisson-coq', 'Nematistius pectoralis','roosterfish'],
-        ['Mulloway (poisson juif)', 'Argyrosomus japonicus','mulloway-jewfish'],
+        ['Mulloway (poisson juif)', 'Argyrosomus japonicus','kob-dusky-spotted'],
         ['Vivaneau drapeau espagnol', 'Lutjanus carponotatus','spanish-flag-snapper'],
         ['Poisson-lapin griffonné', 'Siganus spinus','scribbled-rabbitfish'],
         ['Daurade Goldenline', 'Gymnocranius grandoculis','goldenline-seabream'],
@@ -64,7 +64,7 @@
         ['Dorade à deux bandes', 'Diplodus vulgaris','two-banded-seabream'],
         ['Dorade Blanche', 'Diplodus sargus','white-seabream'],
         ['Dorade noire', 'Spondyliosoma cantharus','black-seabream'],
-        ['Salema Porgy', 'Sarpa salpa','salema-porgy'],
+        ['Saupe', 'Sarpa salpa','salema-porgy'],
         ['Dorade à points noirs', 'Pagellus bogaraveo','blackspot-seabream'],
         ['Dorade axillaire', 'Pagellus acarne','axillary-seabream'],
         ['Rouget rayé', 'Mullus surmuletus','striped-red-mullet'],
@@ -110,12 +110,21 @@
         ['Poisson-chat au beurre', 'Ompok bimaculatus','butter-catfish'],
         ['Poisson-chat en marbre', 'Leiarius marmoratus','marble-catfish'],
         ['Poisson-chat Jau', 'Zungaro jahu','jau-catfish'],
-        ['Surubim barré', 'Pseudoplatystoma fasciatum','barred-surubim'],
+        ['Surubim barré', 'Pseudoplatystoma fasciatum','tiger-shovelnose-catfish'],
         ['Surubim tacheté', 'Pseudoplatystoma corruscans','spotted-surubim'],
         ['Peacock Bass (Papillon)', 'Cichla ocellaris','peacock-bass-butterfly'],
         ['Poisson-loup (Trairao)', 'Hoplias aimara','wolf-fish-trairao'],
         ['Brycon à queue rouge', 'Brycon melanopterus','redtail-brycon'],
         ['Dollar en argent (Métynnis)', 'Metynnis lippincottianus','silver-dollar-metynnis']
+      ]
+    },
+    {
+      env: 'Freshwater',
+      habitat: 'Rivières, lacs et bras morts adaptés à chaque espèce',
+      baits: 'Leurres, mouches et appâts naturels adaptés aux espèces',
+      season: 'Cela varie selon la région et la réglementation.',
+      fish: [
+        ['Truite arc-en-ciel anadrome', 'Oncorhynchus mykiss (anadromous)', 'steelhead']
       ]
     }
   ];

@@ -74,7 +74,7 @@
 
       ]},
 
-    { name:"Truite arc-en-ciel", slug: "steelhead", sci:"Oncorhynchus mykiss (anadrome)", env:"Freshwater",
+    { name: "Truite arc-en-ciel anadrome", slug: "steelhead", sci:"Oncorhynchus mykiss (anadrome)", env:"Freshwater",
 
       habitat:"Les courants inférieurs, les queues de courant, les fentes ; la marée en début de saison.",
 
@@ -174,7 +174,7 @@
 
       regions:["Lac Sainte-Claire (MI/ON)","Baie verte (WI)","Saint-Laurent (NY/ON)","Lac Eagle (ON)"]},
 
-    { name:"Bluegill", slug: "bluegill", sci:"Lepomis macrochirus", env:"Freshwater",
+    { name: "Crapet arlequin", slug: "bluegill", sci:"Lepomis macrochirus", env:"Freshwater",
 
       habitat:"Bordures de mauvaises herbes, criques peu profondes, quais ; literie appartements printemps.",
 
@@ -298,7 +298,7 @@
 
       regions:["Santa Monica + PV (CA)","Algues de Dana Point à Oceanside (CA)","Jetées de Mission et de la baie de San Diego (CA)"]},
 
-    { name:"Bar blanc", slug: "white-seabass", sci:"Atractoscion nobilis", env:"Saltwater",
+    { name: "Acoupa blanc", slug: "white-seabass", sci:"Atractoscion nobilis", env:"Saltwater",
 
       habitat:"Lignes de varech, bancs de calmars, tombants côtiers ; faible luminosité.",
 

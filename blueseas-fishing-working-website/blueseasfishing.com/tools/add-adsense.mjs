@@ -11,6 +11,13 @@
  *   2. inserts one in-article responsive unit before the page's main content ends
  *   3. inserts one footer unit before </body>
  *
+ * Placement is config-driven: money-config.js → ADS.PLACEMENTS. With
+ * `inArticle: false` the tool REMOVES any in-article unit it finds, so old pages
+ * converge on the current layout instead of keeping a stale ad wall.
+ *
+ * `--remove-only` strips disabled units but never inserts one, so a cleanup pass
+ * cannot add an ad to a page that was ad-free before it.
+ *
  * Slot IDs are read from money-config.js → BSF_MONEY_CONFIG.ADS.SLOTS.
  * While a slot ID is empty its unit is skipped, but the loader is still added,
  * which is what allows AdSense Auto ads to fill those pages.
@@ -24,6 +31,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
+const REMOVE_ONLY = args.includes('--remove-only');
 const ONLY = args.indexOf('--only') >= 0 ? args[args.indexOf('--only') + 1] : null;
 const VERBOSE = args.includes('--verbose');
 // --root lets the injection logic be exercised against a fixture copy of the
@@ -43,6 +51,7 @@ try {
 const ADS = (MONEY && MONEY.ADS) || {};
 const CLIENT = ADS.CLIENT || '';
 const SLOTS = { ...(ADS.SLOTS || {}) };
+const PLACEMENTS = { inArticle: true, footer: true, ...(ADS.PLACEMENTS || {}) };
 
 // --slots inArticle=1234,footer=5678  overrides money-config for one run.
 const slotArg = args.indexOf('--slots') >= 0 ? args[args.indexOf('--slots') + 1] : null;
@@ -229,6 +238,38 @@ function insertAt(html, snippet, at) {
   return html.slice(0, at) + '\n' + snippet + '\n' + html.slice(at);
 }
 
+/**
+ * Remove a unit that the config no longer wants. The block is found by its
+ * placement marker and the end located by balancing <div> tags forward, so the
+ * slice always ends at the unit's own closing tag and never eats page markup.
+ * The unit's trailing indentation and one newline go with it.
+ */
+function stripUnit(html, label) {
+  const marker = `data-ad-placement="${label}"`;
+  let at = html.indexOf(marker);
+  let removed = 0;
+  while (at >= 0) {
+    const open = html.lastIndexOf('<div', at);
+    if (open < 0) break;
+    const re = /<div\b|<\/div>/g;
+    re.lastIndex = open;
+    let depth = 0, end = -1, m;
+    while ((m = re.exec(html))) {
+      depth += m[0] === '</div>' ? -1 : 1;
+      if (depth === 0) { end = m.index + m[0].length; break; }
+    }
+    if (end < 0) break;
+    let tail = end;
+    while (html[tail] === ' ' || html[tail] === '\t') tail++;
+    if (html[tail] === '\r' && html[tail + 1] === '\n') tail += 2;
+    else if (html[tail] === '\n') tail += 1;
+    html = html.slice(0, open) + html.slice(tail);
+    removed++;
+    at = html.indexOf(marker);
+  }
+  return { html, removed };
+}
+
 const placed = { inArticle: {}, footer: {} };
 function note(kind, anchor) {
   const k = kind + ':' + anchor;
@@ -252,6 +293,7 @@ function unitsTooClose(html) {
 function injectInArticle(html, rel) {
   const snippet = UNITS[localeOf(rel)].inArticle;
   if (!snippet) return html;
+  if (!PLACEMENTS.inArticle) return html;
   if (html.includes('data-ad-placement="in-article"')) return html;
   if (unitsTooClose(html)) {
     crowded++;
@@ -271,6 +313,7 @@ function injectInArticle(html, rel) {
 function injectFooter(html, rel) {
   const snippet = UNITS[localeOf(rel)].footer;
   if (!snippet) return html;
+  if (!PLACEMENTS.footer) return html;
   if (html.includes('data-ad-placement="footer"')) return html;
   const spot = footerOffset(html);
   if (!spot) {
@@ -297,7 +340,7 @@ function injectHead(html) {
   return html.slice(0, at) + '\n' + parts.join('\n') + html.slice(at);
 }
 
-let scanned = 0, changed = 0, already = 0, crowded = 0;
+let scanned = 0, changed = 0, already = 0, crowded = 0, removedUnits = 0;
 const examples = [];
 for (const abs of walk(ROOT)) {
   const rel = relative(ROOT, abs).replace(/\\/g, '/');
@@ -305,9 +348,21 @@ for (const abs of walk(ROOT)) {
   if (ONLY && !rel.startsWith(ONLY)) continue;
   scanned++;
   const before = readFileSync(abs, 'utf8');
-  let after = injectHead(before);
-  if (!FOOTER_ONLY.has(rel.split('/').pop())) after = injectInArticle(after, rel);
-  after = injectFooter(after, rel);
+  let after;
+  if (REMOVE_ONLY) {
+    const strip = stripUnit(before, 'in-article');
+    after = strip.html;
+    removedUnits += strip.removed;
+  } else {
+    after = injectHead(before);
+    if (!PLACEMENTS.inArticle) {
+      const strip = stripUnit(after, 'in-article');
+      after = strip.html;
+      removedUnits += strip.removed;
+    }
+    if (!FOOTER_ONLY.has(rel.split('/').pop())) after = injectInArticle(after, rel);
+    after = injectFooter(after, rel);
+  }
   if (after === before) { already++; continue; }
   changed++;
   if (examples.length < 3) examples.push(rel);
@@ -317,8 +372,10 @@ for (const abs of walk(ROOT)) {
 console.log(`${DRY ? '[dry run] ' : ''}content pages scanned: ${scanned}`);
 console.log(`  updated: ${changed}`);
 console.log(`  already correct: ${already}`);
+if (removedUnits) console.log(`  in-article units removed: ${removedUnits}`);
 if (examples.length) console.log(`  e.g. ${examples.join(', ')}`);
 console.log(`  loader: ${CLIENT}  in-article slot: ${SLOTS.inArticle || '(unset — loader only)'}  footer slot: ${SLOTS.footer || '(unset)'}`);
+console.log(`  placements: in-article ${PLACEMENTS.inArticle ? 'on' : 'off'}, footer ${PLACEMENTS.footer ? 'on' : 'off'}`);
 if (!SLOTS.inArticle && !SLOTS.footer) {
   console.log('  NOTE: no slot IDs set, so only the loader was added. That is enough for Auto ads;');
   console.log('        paste slot IDs into money-config.js ADS.SLOTS and re-run to add fixed units.');

@@ -1,8 +1,17 @@
 User-agent: *
 Allow: /
+
+# Admin sign-in pages protect themselves with a noindex meta tag and an
+# X-Robots-Tag: noindex, nofollow response header.
+#
+# Those only work if Google is allowed to fetch the page. Blocking /admin here
+# made the noindex unreadable, so the URL stayed listed as
+# "Indexed, though blocked by robots.txt" and the Search Console fix could
+# never validate. Do not add a Disallow for /admin.
 Disallow: /assets/data/
-Disallow: /admin
 Disallow: /cgi-bin/
 
-Sitemap: https://www.blueseasfishing.com/sitemap-index.xml
+# One sitemap. The old sitemap-index.xml and its five parts were stale copies of
+# this file and still advertised pages that had since been marked noindex
+# (Search Console: "Submitted URL marked noindex"). They have been removed.
 Sitemap: https://www.blueseasfishing.com/sitemap.xml

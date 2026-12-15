@@ -1,81 +1,33 @@
 {
- "generatedAt": "2026-11-24T17:35:52.951Z",
- "window": "November 2026",
+ "generatedAt": "2026-12-08T21:32:33.185Z",
+ "window": "December 2026",
  "refreshed": [
   {
-   "slug": "weakfish",
-   "window": "March–May"
-  },
-  {
-   "slug": "california-sheephead",
+   "slug": "steelhead",
    "window": "January–March"
   },
   {
-   "slug": "spotted-bass",
+   "slug": "spotted-bay-bass",
    "window": "March–May"
   },
   {
-   "slug": "california-corbina",
+   "slug": "dusky-flathead",
    "window": "March–May"
   },
   {
-   "slug": "bigeye-tuna",
+   "slug": "bluefin-tuna",
    "window": "March–May"
   },
   {
-   "slug": "bluegill",
-   "window": "March–May"
-  },
-  {
-   "slug": "smallmouth-buffalo",
-   "window": "March–May"
-  },
-  {
-   "slug": "cabezon",
+   "slug": "european-chub",
    "window": "January–March"
-  },
-  {
-   "slug": "atlantic-bonito",
-   "window": "March–May"
-  },
-  {
-   "slug": "bluefish",
-   "window": "March–May"
-  },
-  {
-   "slug": "golden-dorado",
-   "window": "March–May"
-  },
-  {
-   "slug": "murray-cod",
-   "window": "March–May"
-  },
-  {
-   "slug": "white-crappie",
-   "window": "March–May"
-  },
-  {
-   "slug": "barred-surfperch",
-   "window": "March–May"
-  },
-  {
-   "slug": "pacific-cod",
-   "window": "January–March"
-  },
-  {
-   "slug": "swordfish",
-   "window": "March–May"
-  },
-  {
-   "slug": "blue-marlin",
-   "window": "March–May"
-  },
-  {
-   "slug": "yellowtail-amberjack",
-   "window": "March–May"
   },
   {
    "slug": "southern-flounder",
+   "window": "March–May"
+  },
+  {
+   "slug": "striped-marlin",
    "window": "March–May"
   },
   {
@@ -83,43 +35,91 @@
    "window": "March–May"
   },
   {
-   "slug": "zander",
-   "window": "March–May"
-  },
-  {
-   "slug": "cutthroat-trout",
-   "window": "March–May"
-  },
-  {
-   "slug": "yellowfin-tuna",
-   "window": "March–May"
-  },
-  {
-   "slug": "pumpkinseed",
-   "window": "March–May"
-  },
-  {
    "slug": "black-sea-bass",
    "window": "March–May"
   },
   {
-   "slug": "atlantic-mackerel",
+   "slug": "golden-trout",
    "window": "March–May"
   },
   {
-   "slug": "flathead-catfish",
+   "slug": "blue-catfish",
    "window": "March–May"
   },
   {
-   "slug": "lingcod",
+   "slug": "california-sheephead",
    "window": "January–March"
   },
   {
-   "slug": "brook-trout",
+   "slug": "atlantic-cod",
+   "window": "January–March"
+  },
+  {
+   "slug": "wahoo",
    "window": "March–May"
   },
   {
-   "slug": "sailfish",
+   "slug": "warmouth",
+   "window": "March–May"
+  },
+  {
+   "slug": "white-bass",
+   "window": "March–May"
+  },
+  {
+   "slug": "turbot",
+   "window": "March–May"
+  },
+  {
+   "slug": "golden-dorado",
+   "window": "March–May"
+  },
+  {
+   "slug": "mahseer-golden",
+   "window": "January–March"
+  },
+  {
+   "slug": "bluefish",
+   "window": "March–May"
+  },
+  {
+   "slug": "galjoen",
+   "window": "January–March"
+  },
+  {
+   "slug": "cabezon",
+   "window": "January–March"
+  },
+  {
+   "slug": "northern-pike",
+   "window": "March–May"
+  },
+  {
+   "slug": "white-perch",
+   "window": "March–May"
+  },
+  {
+   "slug": "yellow-perch",
+   "window": "March–May"
+  },
+  {
+   "slug": "atlantic-croaker",
+   "window": "March–May"
+  },
+  {
+   "slug": "zander",
+   "window": "March–May"
+  },
+  {
+   "slug": "lake-sturgeon",
+   "window": "March–May"
+  },
+  {
+   "slug": "striped-bass-inland",
+   "window": "March–May"
+  },
+  {
+   "slug": "bluegill",
    "window": "March–May"
   }
  ]

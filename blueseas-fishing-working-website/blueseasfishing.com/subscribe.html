@@ -85,7 +85,7 @@
         <section class="section" style="padding-bottom: 40px;">
             <div style="text-align:center; max-width: 640px; margin: 0 auto;">
                 <h1>Stay on the Bite</h1>
-                <p class="lead" style="color:#64748b">Two email briefs, built from our 548-species database. Subscribe to either or both — unsubscribe in one click from any email.</p>
+                <p class="lead" style="color:#64748b">Two email briefs, built from our 1129-species database. Subscribe to either or both — unsubscribe in one click from any email.</p>
             </div>
 
             <!-- Shown only when BOTH subscriptions are active -->
@@ -121,7 +121,7 @@
                     <div id="card-weekly" class="sub-card">
                         <div class="cadence">Weekly</div>
                         <h2><i class="fas fa-fish" style="color:#1d4ed8"></i> Weekly Regional Bite Brief</h2>
-                        <p style="color:#64748b;margin:6px 0 0">Every week: target species, best baits and season windows for <strong>your region</strong> — straight from the 548-species database.</p>
+                        <p style="color:#64748b;margin:6px 0 0">Every week: target species, best baits and season windows for <strong>your region</strong> — straight from the 1129-species database.</p>
                         <form id="form-weekly">
                             <input type="text" id="w-website" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
                             <label for="w-email">Email address</label>
@@ -210,6 +210,15 @@
   function save() { try { localStorage.setItem('bsf_subs_v1', JSON.stringify(state)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  // Runtime messages (localized per language)
+  var STR = {
+    subscribing: 'Subscribing…',
+    failed: 'Subscription failed.',
+    inbox: 'Check your inbox to confirm.',
+    unavailable: 'Service temporarily unavailable.',
+    region: 'Please choose your region.'
+  };
+
   function render() {
     var both = state.monthly && state.weekly;
     document.getElementById('done-both').hidden = !both;
@@ -280,7 +289,7 @@
     var email = document.getElementById('m-email').value.trim();
     var btn = e.currentTarget.querySelector('button');
     btn.disabled = true;
-    msg('m-msg', 'Subscribing…');
+    msg('m-msg', STR.subscribing);
     var body = new URLSearchParams({
       website: document.getElementById('m-website').value,
       email: email,
@@ -292,11 +301,11 @@
     fetch('/api/newsletter.php', { method: 'POST', body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) throw new Error(j.error || 'Subscription failed.');
-        if (j.data && j.data.status === 'pending') { msg('m-msg', j.data.message || 'Check your inbox to confirm.'); return; }
+        if (!j.ok) throw new Error(j.error || STR.failed);
+        if (j.data && j.data.status === 'pending') { msg('m-msg', j.data.message || STR.inbox); return; }
         done('monthly', email);
       })
-      .catch(function (err) { msg('m-msg', err.message || 'Service temporarily unavailable.', true); })
+      .catch(function (err) { msg('m-msg', err.message || STR.unavailable, true); })
       .finally(function () { btn.disabled = false; });
   });
 
@@ -304,10 +313,10 @@
     e.preventDefault();
     var email = document.getElementById('w-email').value.trim();
     var region = document.getElementById('w-region').value;
-    if (!region) { msg('w-msg', 'Please choose your region.', true); return; }
+    if (!region) { msg('w-msg', STR.region, true); return; }
     var btn = e.currentTarget.querySelector('button');
     btn.disabled = true;
-    msg('w-msg', 'Subscribing…');
+    msg('w-msg', STR.subscribing);
     var body = new URLSearchParams({
       action: 'subscribe',
       website: document.getElementById('w-website').value,
@@ -320,11 +329,11 @@
     fetch('/api/brief-subscribe.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) throw new Error(j.error || 'Subscription failed.');
-        if (j.data && j.data.status === 'pending') { msg('w-msg', j.data.message || 'Check your inbox to confirm.'); return; }
+        if (!j.ok) throw new Error(j.error || STR.failed);
+        if (j.data && j.data.status === 'pending') { msg('w-msg', j.data.message || STR.inbox); return; }
         done('weekly', email);
       })
-      .catch(function (err) { msg('w-msg', err.message || 'Service temporarily unavailable.', true); })
+      .catch(function (err) { msg('w-msg', err.message || STR.unavailable, true); })
       .finally(function () { btn.disabled = false; });
   });
 })();
@@ -359,5 +368,6 @@ window.addEventListener('scroll', function() {
 });
 </script>
 
-<script src="/assets/js/nav-back.js?v=3" defer></script></body>
+<script src="/assets/js/nav-back.js?v=3" defer></script>  <script src="/assets/js/lang-switch.js?v=5" defer></script>
+</body>
 </html>

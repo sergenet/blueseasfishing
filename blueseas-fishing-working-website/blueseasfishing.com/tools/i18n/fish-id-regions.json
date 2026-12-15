@@ -1,0 +1,1131 @@
+{
+ "es": {
+  "yellow-perch": [
+   "lagos del Alto Medio Oeste",
+   "Lago Simcoe (Ontario)"
+  ],
+  "white-crappie": [
+   "embalses del Misisipi",
+   "lagos de Oklahoma",
+   "Lago Kentucky"
+  ],
+  "chain-pickerel": [
+   "Estanques/lagos del sureste de Estados Unidos",
+   "arroyos de marea del Atlántico medio"
+  ],
+  "alligator-gar": [
+   "Río Trinidad (TX)",
+   "Pantanos costeros de Texas/Luisiana"
+  ],
+  "blue-catfish": [
+   "Río James (Virginia)",
+   "Río Misisipi",
+   "Santee Cooper (SC)"
+  ],
+  "flathead-catfish": [
+   "Embalses/ríos de Kansas",
+   "Río Ohio",
+   "Canales de Arizona (introducidos)"
+  ],
+  "lake-trout": [
+   "Grandes Lagos (MI/ON)",
+   "Garganta Llameante (UT/WY)",
+   "lagos del Escudo de Ontario",
+   "Lago Tahoe (California/Nevada)"
+  ],
+  "kokanee-salmon": [
+   "Garganta Llameante (UT/WY)",
+   "Wallowa (Oregón)",
+   "Estampida (California)",
+   "lagos interiores de la Columbia Británica"
+  ],
+  "black-drum": [
+   "Laguna Madre (TX)",
+   "Marismas de Luisiana",
+   "Laguna de Mosquitos (Florida)",
+   "Bancos externos (Carolina del Norte)"
+  ],
+  "sheepshead": [
+   "puentes/entradas de Florida",
+   "Marismas de Luisiana",
+   "Muelles de Texas"
+  ],
+  "bluefish": [
+   "Surf entre Nueva York y Massachusetts",
+   "Nueva Jersey destroza",
+   "Bancos externos (Carolina del Norte)"
+  ],
+  "spanish-mackerel": [
+   "Queensland/Norte de Australia",
+   "PNG/Indonesia"
+  ],
+  "black-sea-bass": [
+   "Arrecifes de Nueva Jersey y Massachusetts",
+   "Naufragios en Chesapeake/Virginia"
+  ],
+  "tautog-blackfish": [
+   "Naufragios/arrecifes en Rhode Island, Connecticut y Nueva York",
+   "Muelles de Nueva Jersey"
+  ],
+  "kelp-bass": [
+   "Catalina/Palos Verdes (California)",
+   "Algas marinas de La Jolla (California)"
+  ],
+  "wahoo": [
+   "Bahamas/Estrecho de Florida",
+   "península de Baja California",
+   "Cornisas de Hawái"
+  ],
+  "yellowfin-tuna": [
+   "Costa del sur de California/Baja",
+   "Corriente del Golfo de Florida",
+   "El canario es.",
+   "bancos del Océano Índico"
+  ],
+  "bluefin-tuna": [
+   "Cabo Cod/Golfo de Maine",
+   "Bancos externos (Carolina del Norte)",
+   "Mediterráneo"
+  ],
+  "sailfish": [
+   "Palm Beach–Islamorada (Florida)",
+   "Guatemala",
+   "Costa Rica Pacífico"
+  ],
+  "blue-marlin": [
+   "Azores",
+   "Madeira",
+   "Corriente del Golfo de las Bahamas",
+   "Cabo San Lucas (México)"
+  ],
+  "swordfish": [
+   "Cayos de Florida",
+   "Cañones del sur de California",
+   "cañones mediterráneos"
+  ],
+  "cabezon": [
+   "Centro/Norte de California, Oregón, Washington"
+  ],
+  "atlantic-cod": [
+   "Fiordos de Noruega",
+   "Islandia",
+   "Naufragios británicos en el Mar del Norte"
+  ],
+  "vermilion-rockfish": [
+   "Monterey/Carmel (California)",
+   "Arrecifes de Oregón/Washington"
+  ],
+  "pink-salmon": [
+   "Estrecho de Puget (WA)",
+   "sureste de Alaska",
+   "ríos costeros de la Columbia Británica"
+  ],
+  "chum-salmon": [
+   "sureste de Alaska",
+   "Estrecho de Puget (WA)",
+   "ríos de la Columbia Británica"
+  ],
+  "sockeye-salmon": [
+   "Bahía de Bristol (Alaska)",
+   "Sistema Fraser (Columbia Británica)"
+  ],
+  "pollack": [
+   "Costa atlántica del Reino Unido/Irlanda",
+   "Bretaña"
+  ],
+  "blacktip-reef-shark": [
+   "costas de Florida",
+   "carolinas",
+   "California/Baja",
+   "Costas del Reino Unido (donde sea legal)"
+  ],
+  "striped-red-mullet": [
+   "estuarios mediterráneos",
+   "Europa atlántica",
+   "golfo de mexico",
+   "estuarios australianos"
+  ]
+ },
+ "fr": {
+  "yellow-perch": [
+   "Lacs du Haut-Midwest",
+   "Lac Simcoe (ON)"
+  ],
+  "white-crappie": [
+   "réservoirs du Mississippi",
+   "lacs de l'Oklahoma",
+   "Lac Kentucky"
+  ],
+  "chain-pickerel": [
+   "étangs/lacs du sud-est des États-Unis",
+   "Les criques de marée du centre de l'Atlantique"
+  ],
+  "alligator-gar": [
+   "Rivière Trinity (TX)",
+   "bayous côtiers du Texas et de la Louisiane"
+  ],
+  "blue-catfish": [
+   "James River (Virginie)",
+   "Fleuve Mississippi",
+   "Santee Cooper (SC)"
+  ],
+  "flathead-catfish": [
+   "Réservoirs/rivières du Kansas",
+   "Rivière Ohio",
+   "Canaux AZ (introduits)"
+  ],
+  "lake-trout": [
+   "Grands Lacs (MI/ON)",
+   "Gorge Flamboyante (UT/WY)",
+   "Lacs du Bouclier ontarien",
+   "Lac Tahoe (CA/NV)"
+  ],
+  "kokanee-salmon": [
+   "Gorge Flamboyante (UT/WY)",
+   "Wallowa (Oregon)",
+   "Débandade (Californie)",
+   "lacs intérieurs de la Colombie-Britannique"
+  ],
+  "black-drum": [
+   "Laguna Madre (TX)",
+   "Marais de Louisiane",
+   "Lagune aux moustiques (FL)",
+   "Banques extérieures (NC)"
+  ],
+  "sheepshead": [
+   "Ponts/embouchures de Floride",
+   "Marais de Louisiane",
+   "jetées du Texas"
+  ],
+  "bluefish": [
+   "Surf NY–MA",
+   "NJ déchire",
+   "Banques extérieures (NC)"
+  ],
+  "spanish-mackerel": [
+   "Queensland/Australie du Nord",
+   "PNG/Indonésie"
+  ],
+  "black-sea-bass": [
+   "Récifs du New Jersey et du Massachusetts",
+   "Épaves de Chesapeake/Virginie"
+  ],
+  "tautog-blackfish": [
+   "Épaves/récifs de RI/CT/NY",
+   "jetées du New Jersey"
+  ],
+  "white-seabass": [
+   "Zones de pêche au calmar de Catalina (CA)",
+   "Canal de Santa Barbara (CA)",
+   "Île de San Clemente (CA)"
+  ],
+  "kelp-bass": [
+   "Catalina/Palos Verdes (CA)",
+   "Algues de La Jolla (CA)"
+  ],
+  "wahoo": [
+   "Bahamas/Détroit de Floride",
+   "péninsule de Basse-Californie",
+   "corniches d'Hawaï"
+  ],
+  "yellowfin-tuna": [
+   "Au large de la Californie du Sud/Baja",
+   "Gulf Stream de Floride",
+   "Île des Canaries",
+   "bancs de l'océan Indien"
+  ],
+  "bluefin-tuna": [
+   "Cap Cod/Golfe du Maine",
+   "Banques extérieures (NC)",
+   "Méditerranéenne"
+  ],
+  "sailfish": [
+   "Palm Beach–Islamorada (FL)",
+   "Guatemala",
+   "Costa Rica Pacifique"
+  ],
+  "blue-marlin": [
+   "Açores",
+   "Madère",
+   "Gulf Stream, Bahamas",
+   "Cabo San Lucas (MX)"
+  ],
+  "swordfish": [
+   "Les Keys de Floride",
+   "canyons du sud de la Californie",
+   "canyons méditerranéens"
+  ],
+  "cabezon": [
+   "Centre/Nord de la Californie, Oregon, Washington"
+  ],
+  "atlantic-cod": [
+   "fjords de Norvège",
+   "Islande",
+   "Épaves de la mer du Nord britannique"
+  ],
+  "vermilion-rockfish": [
+   "Monterey/Carmel (Californie)",
+   "Récifs de l'Oregon et de l'État de Washington"
+  ],
+  "pink-salmon": [
+   "Puget Sound (État de Washington)",
+   "Sud-Est de l'Alaska",
+   "rivières côtières de la Colombie-Britannique"
+  ],
+  "chum-salmon": [
+   "Sud-Est de l'Alaska",
+   "Puget Sound (État de Washington)",
+   "rivières de la Colombie-Britannique"
+  ],
+  "sockeye-salmon": [
+   "Baie de Bristol (AK)",
+   "Système Fraser (C.-B.)"
+  ],
+  "steelhead": [
+   "Rogue & Umpqua (OR)",
+   "Trinity et Klamath (CA)",
+   "Hoh et Bogachiel (WA)",
+   "Affluents des Grands Lacs (MI/NY/PA/ON)"
+  ],
+  "american-eel": [
+   "Affluents de la baie de Chesapeake (MD/VA)",
+   "Rivière Hudson (NY)",
+   "Saint-Laurent (QC)"
+  ],
+  "goldeye": [
+   "Rivière Saskatchewan (MB/SK)",
+   "Rivière Rouge (MN/MB)",
+   "Rivière Missouri (MT/ND)"
+  ],
+  "shadow-bass": [
+   "Étangs et réservoirs agricoles aux États-Unis",
+   "Grands Lacs (États-Unis/CA)",
+   "Rivières du sud des États-Unis",
+   "Eaux européennes introduites"
+  ],
+  "snail-bullhead": [
+   "Rivières du sud des États-Unis",
+   "Système du Mississippi",
+   "Réservoirs (TX/OK/FL)",
+   "Étangs ensemencés européens"
+  ],
+  "alaska-blackfish": [
+   "étangs de la toundra d'Alaska",
+   "Plaines du Yukon (AK)",
+   "Tchoukotka (RU)"
+  ],
+  "rainwater-killifish": [
+   "Marais saumâtres de l'Atlantique/du Golfe (NJ/TX)",
+   "Chesapeake (MD)",
+   "lagunes de Floride"
+  ],
+  "iowa-darter": [
+   "Lacs de prairie (IA/SD)",
+   "Lacs glaciaires limpides",
+   "Baies végétalisées des Grands Lacs"
+  ],
+  "ozark-minnow": [
+   "ruisseaux des Ozarks (MO/AR)",
+   "Rivières claires des Ozarks",
+   "ruisseaux affluents"
+  ],
+  "freshwater-angelfish": [
+   "Amazone (BR)",
+   "Orénoque (VE)"
+  ],
+  "silver-arowana": [
+   "Amazone (BR)",
+   "Guyane",
+   "Lacs ensemencés TH"
+  ],
+  "north-african-catfish": [
+   "Nil (EG)",
+   "lacs africains",
+   "fermes piscicoles de l'UE"
+  ],
+  "schoolmaster-snapper": [
+   "Golfe du Mexique (FL/TX)",
+   "Atlantique Sud (FL – NC)",
+   "Caraïbes",
+   "Récifs IWP"
+  ],
+  "atlantic-moonfish": [
+   "Haute mer / lignes de dérive",
+   "Au large de la Californie",
+   "Europe atlantique",
+   "IWP offshore"
+  ],
+  "atlantic-threadfin": [
+   "Plages de la côte du Golfe (FL/TX)",
+   "Surf en Caroline",
+   "Golfe du Mexique"
+  ],
+  "atlantic-spadefish": [
+   "Récifs de Floride (États-Unis)",
+   "Caraïbes",
+   "Hawaï",
+   "Récifs IWP"
+  ],
+  "atlantic-needlefish": [
+   "Côtes tropicales/subtropicales",
+   "Floride (États-Unis)",
+   "Méditerranéenne",
+   "Iwp"
+  ],
+  "atlantic-flyingfish": [
+   "Côtes tropicales/subtropicales",
+   "Floride (États-Unis)",
+   "Méditerranéenne",
+   "Iwp"
+  ],
+  "atlantic-herring": [
+   "la côte atlantique court (États-Unis)",
+   "Chesapeake (MD/VA)",
+   "Côte du Golfe (LA/TX)"
+  ],
+  "ocean-sunfish": [
+   "Lignes de varech de Californie",
+   "Portugal",
+   "Afrique du Sud (Cap)"
+  ],
+  "atlantic-pomfret": [
+   "Haute mer / lignes de dérive",
+   "Au large de la Californie",
+   "Europe atlantique",
+   "IWP offshore"
+  ],
+  "pacific-ocean-perch": [
+   "Golfe d'Alaska",
+   "Bancs profonds de la Colombie-Britannique",
+   "eaux profondes du Pacifique Nord-Ouest"
+  ],
+  "atlantic-lumpfish": [
+   "Haute mer / lignes de dérive",
+   "Au large de la Californie",
+   "Europe atlantique",
+   "IWP offshore"
+  ],
+  "atlantic-saury": [
+   "Plages du Pacifique Nord-Ouest (WA/OR)",
+   "Côte atlantique (États-Unis/CA)",
+   "Mer du Nord (UE)"
+  ],
+  "atlantic-cutlassfish": [
+   "Haute mer / lignes de dérive",
+   "Au large de la Californie",
+   "Europe atlantique",
+   "IWP offshore"
+  ],
+  "atlantic-stargazer": [
+   "Méditerranéenne",
+   "Îles Canaries",
+   "Golfe de Gascogne"
+  ],
+  "atlantic-lizardfish": [
+   "fonds sableux de Floride",
+   "Golfe du Mexique",
+   "Caraïbes"
+  ],
+  "blacktip-reef-shark": [
+   "côtes de Floride",
+   "Carolines",
+   "Californie/Baja",
+   "Côtes britanniques (là où c'est légal)"
+  ]
+ },
+ "de": {
+  "yellow-perch": [
+   "Seen im oberen Mittleren Westen",
+   "Simcoe-See (ON)"
+  ],
+  "white-crappie": [
+   "Mississippi-Stauseen",
+   "Oklahoma-Seen",
+   "Kentucky-See"
+  ],
+  "chain-pickerel": [
+   "Teiche/Seen im Südosten der USA",
+   "Gezeitenbäche im mittleren Atlantik"
+  ],
+  "alligator-gar": [
+   "Trinity River (TX)",
+   "Küstennahe Bayous in Texas und Louisiana"
+  ],
+  "blue-catfish": [
+   "James River (VA)",
+   "Mississippi",
+   "Santee Cooper (SC)"
+  ],
+  "flathead-catfish": [
+   "Stauseen/Flüsse in Kansas",
+   "Ohio River",
+   "AZ-Kanäle (eingeführt)"
+  ],
+  "lake-trout": [
+   "Große Seen (MI/ON)",
+   "Flaming Gorge (UT/WY)",
+   "Seen des Ontario-Schildes",
+   "Lake Tahoe (Kalifornien/Nevada)"
+  ],
+  "brown-trout": [
+   "Driftless source creeks (WI/MN/IA)",
+   "White River (AR-Unterwasser)",
+   "Kalksteinbäche in Pennsylvania",
+   "Neuseeländische Freisteine auf der Südinsel",
+   "Patagonien (AR/CL)"
+  ],
+  "kokanee-salmon": [
+   "Flaming Gorge (UT/WY)",
+   "Wallowa (OR)",
+   "Stampede (CA)",
+   "Binnenseen von British Columbia"
+  ],
+  "black-drum": [
+   "Laguna Madre (TX)",
+   "Louisiana-Sümpfe",
+   "Mosquito Lagoon (FL)",
+   "Äußere Banken (NC)"
+  ],
+  "sheepshead": [
+   "Brücken/Einlässe in Florida",
+   "Louisiana-Sümpfe",
+   "TX-Mole"
+  ],
+  "bluefish": [
+   "NY–MA Surfen",
+   "NJ reißt",
+   "Äußere Banken (NC)"
+  ],
+  "spanish-mackerel": [
+   "Queensland/Nordaustralien",
+   "PNG/Indonesien"
+  ],
+  "black-sea-bass": [
+   "NJ–MA-Riffe",
+   "Schiffswracks in der Chesapeake Bay/Virginia"
+  ],
+  "tautog-blackfish": [
+   "Wracks/Riffe in Rhode Island/Connecticut/New York",
+   "NJ-Mole"
+  ],
+  "kelp-bass": [
+   "Catalina/Palos Verdes (CA)",
+   "La Jolla Seetang (Kalifornien)"
+  ],
+  "wahoo": [
+   "Bahamas/Floridastraße",
+   "Halbinsel Baja",
+   "Hawaii-Felsvorsprünge"
+  ],
+  "yellowfin-tuna": [
+   "Südkalifornisches/Baja California Offshore-Gebiet",
+   "Florida-Golfstrom",
+   "Kanarische Inseln.",
+   "Indischer Ozean"
+  ],
+  "bluefin-tuna": [
+   "Cape Cod/Golf von Maine",
+   "Äußere Banken (NC)",
+   "Mittelmeer"
+  ],
+  "sailfish": [
+   "Palm Beach–Islamorada (FL)",
+   "Guatemala",
+   "Costa Rica, Pazifik"
+  ],
+  "blue-marlin": [
+   "Azoren",
+   "Madeira",
+   "Golfstrom Bahamas",
+   "Cabo San Lucas (Mexiko)"
+  ],
+  "swordfish": [
+   "Florida Keys",
+   "Schluchten in Südkalifornien",
+   "Mittelmeerschluchten"
+  ],
+  "cabezon": [
+   "Zentral-/Nordkalifornien, Oregon, Washington"
+  ],
+  "atlantic-cod": [
+   "Norwegens Fjorde",
+   "Island",
+   "Wracks in der britischen Nordsee"
+  ],
+  "vermilion-rockfish": [
+   "Monterey/Carmel (Kalifornien)",
+   "Riffe in Oregon/Washington"
+  ],
+  "pink-salmon": [
+   "Puget Sound (WA)",
+   "Südost-Alaska",
+   "Küstenflüsse von British Columbia"
+  ],
+  "chum-salmon": [
+   "Südost-Alaska",
+   "Puget Sound (WA)",
+   "Flüsse in British Columbia"
+  ],
+  "sockeye-salmon": [
+   "Bristol Bay (AK)",
+   "Fraser-System (BC)"
+  ],
+  "zander": [
+   "Ostsee-/Elbe-/Donau-Becken",
+   "Britische Stauseen (gefüllt)"
+  ]
+ },
+ "pt": {
+  "yellow-perch": [
+   "Lagos do Meio-Oeste Superior",
+   "Lago Simcoe (ON)"
+  ],
+  "white-crappie": [
+   "reservatórios do Mississippi",
+   "Lagos de Oklahoma",
+   "Lago Kentucky"
+  ],
+  "chain-pickerel": [
+   "Lagoas/lagoas do sudeste dos EUA",
+   "riachos de maré do Atlântico Médio"
+  ],
+  "alligator-gar": [
+   "Rio Trindade (TX)",
+   "pântanos costeiros do Texas/Louisiana"
+  ],
+  "blue-catfish": [
+   "Rio James (VA)",
+   "Rio Mississipi",
+   "Santee Cooper (SC)"
+  ],
+  "flathead-catfish": [
+   "reservatórios/rios do Kansas",
+   "Rio Ohio",
+   "Canais AZ (introduzidos)"
+  ],
+  "lake-trout": [
+   "Grandes Lagos (MI/ON)",
+   "Desfiladeiro Flamejante (UT/WY)",
+   "Lagos do Escudo de Ontário",
+   "Lago Tahoe (CA/NV)"
+  ],
+  "kokanee-salmon": [
+   "Desfiladeiro Flamejante (UT/WY)",
+   "Wallowa (OR)",
+   "Estampida (CA)",
+   "lagos do interior da Colúmbia Britânica"
+  ],
+  "black-drum": [
+   "Laguna Madre (TX)",
+   "Pântanos da Louisiana",
+   "Lagoa dos Mosquitos (FL)",
+   "Bancos Externos (NC)"
+  ],
+  "sheepshead": [
+   "Pontes/entradas de água da Flórida",
+   "Pântanos da Louisiana",
+   "molhes do Texas"
+  ],
+  "bluefish": [
+   "Surf NY-MA",
+   "NJ rasga",
+   "Bancos Externos (NC)"
+  ],
+  "spanish-mackerel": [
+   "Queensland/Norte da Austrália",
+   "PNG/Indonésia"
+  ],
+  "black-sea-bass": [
+   "Recifes de NJ–MA",
+   "Naufrágios de Chesapeake/Virgínia"
+  ],
+  "tautog-blackfish": [
+   "Naufrágios/recifes em RI/CT/NY",
+   "quebra-mares de Nova Jersey"
+  ],
+  "wahoo": [
+   "Estreito das Bahamas/Flórida",
+   "Península da Baja",
+   "penhascos havaianos"
+  ],
+  "yellowfin-tuna": [
+   "Sul da Califórnia/Baja offshore",
+   "Corrente do Golfo da Flórida",
+   "Ilhas Canárias.",
+   "bancos do Oceano Índico"
+  ],
+  "bluefin-tuna": [
+   "Cabo Cod/Golfo do Maine",
+   "Bancos Externos (NC)",
+   "Mediterrâneo"
+  ],
+  "sailfish": [
+   "Palm Beach-Islamorada (FL)",
+   "Guatemala",
+   "Costa Rica Pacífico"
+  ],
+  "blue-marlin": [
+   "Açores",
+   "Madeira",
+   "Corrente do Golfo Bahamas",
+   "Cabo San Lucas (MX)"
+  ],
+  "swordfish": [
+   "Chaves da Flórida",
+   "Cânions do sul da Califórnia",
+   "cânions do Mediterrâneo"
+  ],
+  "cabezon": [
+   "Centro/Norte da Califórnia, OR, WA"
+  ],
+  "atlantic-cod": [
+   "Fiordes da Noruega",
+   "Islândia",
+   "Naufrágios no Mar do Norte do Reino Unido"
+  ],
+  "vermilion-rockfish": [
+   "Monterey/Carmel (CA)",
+   "Recifes de Oregon/WA"
+  ],
+  "pink-salmon": [
+   "Puget Sound (WA)",
+   "Sudeste do Alasca",
+   "rios costeiros da Colúmbia Britânica"
+  ],
+  "chum-salmon": [
+   "Sudeste do Alasca",
+   "Puget Sound (WA)",
+   "Rios da Colúmbia Britânica"
+  ],
+  "sockeye-salmon": [
+   "Baía de Bristol (AK)",
+   "Sistema Fraser (Colúmbia Britânica)"
+  ],
+  "snook": [
+   "Praias e enseadas do sul da Flórida",
+   "Dez Mil Ilhas (FL)",
+   "Lagoa dos Mosquitos (FL)",
+   "Estuários do Pacífico da Costa Rica"
+  ],
+  "peacock-bass": [
+   "Rio Negro (BR)",
+   "Orinoco (VE/CO)"
+  ],
+  "tiger-rockfish": [
+   "Bancos da Califórnia (CA)",
+   "Noroeste Pacífico (WA/OR)",
+   "Alasca (Sitka/Homer)",
+   "Colúmbia Britânica (BC)"
+  ]
+ },
+ "ru": {
+  "yellow-perch": [
+   "Озера Верхнего Среднего Запада",
+   "Озеро Симко (Онтарио)"
+  ],
+  "white-perch": [
+   "Чесапик (Мэриленд)",
+   "Река Гудзон (Нью-Йорк)",
+   "Санти Купер (Южная Каролина)"
+  ],
+  "white-crappie": [
+   "водохранилища Миссисипи",
+   "Озера Оклахомы",
+   "Озеро Кентукки"
+  ],
+  "chain-pickerel": [
+   "пруды/озера юго-востока США",
+   "Приливные ручьи Среднеатлантического региона"
+  ],
+  "alligator-gar": [
+   "Река Тринити (Техас)",
+   "Прибрежные болота Техаса и Луизианы"
+  ],
+  "blue-catfish": [
+   "Река Джеймс (Вирджиния)",
+   "Река Миссисипи",
+   "Санти Купер (Южная Каролина)"
+  ],
+  "flathead-catfish": [
+   "водохранилища/рек Канзаса",
+   "Река Огайо",
+   "Каналы Аризоны (введены в эксплуатацию)"
+  ],
+  "lake-trout": [
+   "Великие озёра (Мичиган/Онтарио)",
+   "Пылающее ущелье (Юта/Вайоминг)",
+   "Озера Онтарийского щита",
+   "Озеро Тахо (Калифорния/Невада)"
+  ],
+  "kokanee-salmon": [
+   "Пылающее ущелье (Юта/Вайоминг)",
+   "Уоллоуа (Орегон)",
+   "Стампид (Калифорния)",
+   "Внутренние озера Британской Колумбии"
+  ],
+  "black-drum": [
+   "Лагуна Мадре (Техас)",
+   "Луизианские болота",
+   "Лагуна Москито (Флорида)",
+   "Аутер Бэнкс (Северная Каролина)"
+  ],
+  "sheepshead": [
+   "Мосты/заливы Флориды",
+   "Луизианские болота",
+   "Техасские причалы"
+  ],
+  "bluefish": [
+   "серфинг в Нью-Йорке и Массачусетсе",
+   "Нью-Джерси рвёт",
+   "Аутер Бэнкс (Северная Каролина)"
+  ],
+  "spanish-mackerel": [
+   "Квинсленд/Северная Австралия",
+   "Папуа-Новая Гвинея/Индонезия"
+  ],
+  "black-sea-bass": [
+   "Рифы Нью-Джерси-Массачусетс",
+   "Обломки судов в районе Чесапикского залива и Виргинии"
+  ],
+  "tautog-blackfish": [
+   "Затонувшие корабли/рифы в Род-Айленде, Коннектикуте и Нью-Йорке",
+   "Причалы Нью-Джерси"
+  ],
+  "kelp-bass": [
+   "Каталина/Палос-Вердес (CA)",
+   "Водоросли Ла-Хойя (Калифорния)"
+  ],
+  "wahoo": [
+   "Багамские острова/Флоридский пролив",
+   "полуостров Баха",
+   "Гавайские уступы"
+  ],
+  "yellowfin-tuna": [
+   "Морские воды Южной Калифорнии/Бахи",
+   "Флоридский Гольфстрим",
+   "Канарские острова.",
+   "банки Индийского океана"
+  ],
+  "bluefin-tuna": [
+   "Кейп-Код/Залив Мэн",
+   "Аутер Бэнкс (Северная Каролина)",
+   "Средиземноморье"
+  ],
+  "sailfish": [
+   "Палм-Бич-Исламорада (Флорида)",
+   "Гватемала",
+   "Коста-Рика Тихоокеанский"
+  ],
+  "blue-marlin": [
+   "Азорские острова",
+   "Мадейра",
+   "Гольфстрим Багамы",
+   "Кабо-Сан-Лукас (Мексика)"
+  ],
+  "swordfish": [
+   "Флорида-Кис",
+   "каньоны Южной Калифорнии",
+   "Средиземноморские каньоны"
+  ],
+  "cabezon": [
+   "Центральная/Северная Калифорния, Орегон, Вашингтон"
+  ],
+  "atlantic-cod": [
+   "Норвежские фьорды",
+   "Исландия",
+   "Обломки кораблей в Северном море Великобритании"
+  ],
+  "vermilion-rockfish": [
+   "Монтерей/Кармель (Калифорния)",
+   "Рифы Орегона/Вашингтона"
+  ],
+  "pink-salmon": [
+   "Пьюджет-Саунд (Вашингтон)",
+   "Юго-Восточная Аляска",
+   "прибрежные реки Британской Колумбии"
+  ],
+  "chum-salmon": [
+   "Юго-Восточная Аляска",
+   "Пьюджет-Саунд (Вашингтон)",
+   "реки Британской Колумбии"
+  ],
+  "sockeye-salmon": [
+   "Бристольский залив (Аляска)",
+   "Система Фрейзера (Британская Колумбия)"
+  ]
+ },
+ "el": {
+  "yellow-perch": [
+   "Λίμνες Άνω Μεσοδυτικής Αμερικής",
+   "Λίμνη Σίμκοου (ΟΝ)"
+  ],
+  "white-crappie": [
+   "Δεξαμενές του Μισισιπή",
+   "Λίμνες της Οκλαχόμα",
+   "Λίμνη Κεντάκι"
+  ],
+  "chain-pickerel": [
+   "Λίμνες/λίμνες της Νοτιοανατολικής Αμερικής",
+   "Παλιρροιακά ρυάκια στον Μεσοατλαντικό"
+  ],
+  "alligator-gar": [
+   "Ποταμός Τρίνιτι (Τέξας)",
+   "Παράκτιοι κόλποι Τέξας/Λουιζιάνα"
+  ],
+  "blue-catfish": [
+   "Τζέιμς Ρίβερ (Βιρτζίνια)",
+   "Ποταμός Μισισιπής",
+   "Santee Cooper (SC)"
+  ],
+  "flathead-catfish": [
+   "Δεξαμενές/ποτάμια του Κάνσας",
+   "Ποταμός Οχάιο",
+   "Κανάλια της Αριζόνα (εισαγωγή)"
+  ],
+  "lake-trout": [
+   "Μεγάλες Λίμνες (Μίσιγκαν/Οντάριο)",
+   "Flaming Gorge (UT/WY)",
+   "Λίμνες Οντάριο Σιλντ",
+   "Λίμνη Τάχο (Καλιφόρνια/Νεβάδα)"
+  ],
+  "kokanee-salmon": [
+   "Flaming Gorge (UT/WY)",
+   "Γουάλοουα (Όρεγκον)",
+   "Στάμπεντ (Καλιφόρνια)",
+   "εσωτερικές λίμνες π.Χ."
+  ],
+  "black-drum": [
+   "Laguna Madre (TX)",
+   "Τα έλη της Λουιζιάνας",
+   "Λιμνοθάλασσα Mosquito (Φλόριντα)",
+   "Εξωτερικές τράπεζες (NC)"
+  ],
+  "sheepshead": [
+   "Γέφυρες/εισόδους FL",
+   "Τα έλη της Λουιζιάνας",
+   "προβλήτες του Τέξας"
+  ],
+  "bluefish": [
+   "Σερφ από τη Νέα Υόρκη έως τη Μασαχουσέτη",
+   "Νιου Τζέρσεϊ σχίζει",
+   "Εξωτερικές τράπεζες (NC)"
+  ],
+  "spanish-mackerel": [
+   "Κουίνσλαντ/Βόρεια Αυστραλία",
+   "PNG/Ινδονησία"
+  ],
+  "black-sea-bass": [
+   "Ύφαλοι Νιου Τζέρσεϊ-Μασαχουσέτη",
+   "Ναυάγια Τσέσαπικ/Βιρτζίνια"
+  ],
+  "tautog-blackfish": [
+   "Ναυάγια/ύφαλοι Ρόουντ Άιλαντ/Κονέκτικατ/Νέα Υόρκη",
+   "προβλήτες του Νιου Τζέρσεϊ"
+  ],
+  "kelp-bass": [
+   "Καταλίνα/Πάλος Βέρντες (ΚΑ)",
+   "Φύκια Λα Χόγια (Καλιφόρνια)"
+  ],
+  "wahoo": [
+   "Στενά Μπαχάμες/Φλόριντα",
+   "Χερσόνησος Μπάχα",
+   "Χαβάη περβάζια"
+  ],
+  "yellowfin-tuna": [
+   "Νότια Καλιφόρνια/Μπάχα, υπεράκτια",
+   "Ρεύμα του Κόλπου της Φλόριντα",
+   "Κανάρια Νησιά.",
+   "Οι όχθες του Ινδικού Ωκεανού"
+  ],
+  "bluefin-tuna": [
+   "Κέιπ Κοντ/Κόλπος του Μέιν",
+   "Εξωτερικές τράπεζες (NC)",
+   "Μεσογειακή"
+  ],
+  "sailfish": [
+   "Παλμ Μπιτς–Ισλαμοράδα (Φλόριντα)",
+   "Γουατεμάλα",
+   "Κόστα Ρίκα Ειρηνικός"
+  ],
+  "blue-marlin": [
+   "Αζόρες",
+   "Μαδέρα",
+   "Gulf Stream Μπαχάμες",
+   "Κάμπο Σαν Λούκας (Μεξικό)"
+  ],
+  "swordfish": [
+   "Φλόριντα Κις",
+   "Φαράγγια της Νότιας Καλιφόρνια",
+   "Φαράγγια της Μεσογείου"
+  ],
+  "cabezon": [
+   "Κεντρική/Βόρεια Καλιφόρνια, Όρεγκον, Ουάσινγκτον"
+  ],
+  "atlantic-cod": [
+   "Νορβηγικά φιόρδ",
+   "Ισλανδία",
+   "Ναυάγια στη Βόρεια Θάλασσα του Ηνωμένου Βασιλείου"
+  ],
+  "vermilion-rockfish": [
+   "Μοντερέι/Κάρμελ (Καλιφόρνια)",
+   "Ύφαλοι Όρεγκον/Ουάσινγκτον"
+  ],
+  "pink-salmon": [
+   "Puget Sound (WA)",
+   "Νοτιοανατολική Αλάσκα",
+   "παράκτιοι ποταμοί π.Χ."
+  ],
+  "chum-salmon": [
+   "Νοτιοανατολική Αλάσκα",
+   "Puget Sound (WA)",
+   "Π.Χ. ποτάμια"
+  ],
+  "sockeye-salmon": [
+   "Μπρίστολ Μπέι (ΑΚ)",
+   "Σύστημα Fraser (BC)"
+  ],
+  "cubera-snapper-pacific": [
+   "Κόλπος του Μεξικού (Φλόριντα/Τέξας)",
+   "Νότιος Ατλαντικός (FL–NC)",
+   "Καραϊβική",
+   "Ύφαλοι IWP"
+  ],
+  "peacock-bass-butterfly": [
+   "Αμερικάνικες λίμνες και δεξαμενές αγροκτημάτων",
+   "Great Lakes (ΗΠΑ/Καλιφόρνια)",
+   "Νότιοι ποταμοί των ΗΠΑ",
+   "Εισήγαγε τα ύδατα της ΕΕ"
+  ]
+ },
+ "ar": {
+  "yellow-perch": [
+   "بحيرات الغرب الأوسط العلوي",
+   "بحيرة سيمكو (أونتاريو)"
+  ],
+  "white-crappie": [
+   "خزانات مياه نهر المسيسيبي",
+   "بحيرات أوكلاهوما",
+   "بحيرة كنتاكي"
+  ],
+  "chain-pickerel": [
+   "برك/بحيرات جنوب شرق الولايات المتحدة",
+   "الجداول المدية في منتصف المحيط الأطلسي"
+  ],
+  "alligator-gar": [
+   "نهر ترينيتي (تكساس)",
+   "مستنقعات ساحل تكساس/لوس أنجلوس"
+  ],
+  "blue-catfish": [
+   "نهر جيمس (فرجينيا)",
+   "نهر المسيسيبي",
+   "سانتي كوبر (SC)"
+  ],
+  "flathead-catfish": [
+   "خزانات/أنهار كانساس",
+   "نهر أوهايو",
+   "قنوات أريزونا (تم إدخالها)"
+  ],
+  "lake-trout": [
+   "البحيرات العظمى (ميشيغان/أونتاريو)",
+   "المضيق المشتعل (UT/WY)",
+   "بحيرات درع أونتاريو",
+   "بحيرة تاهو (كاليفورنيا/نيفادا)"
+  ],
+  "kokanee-salmon": [
+   "المضيق المشتعل (UT/WY)",
+   "والووا (أوريغون)",
+   "ستامبيد (كاليفورنيا)",
+   "بحيرات كولومبيا البريطانية الداخلية"
+  ],
+  "black-drum": [
+   "لاجونا مادري (TX)",
+   "مستنقعات لويزيانا",
+   "بحيرة البعوض (فلوريدا)",
+   "البنوك الخارجية (NC)"
+  ],
+  "sheepshead": [
+   "جسور/مداخل فلوريدا",
+   "مستنقعات لويزيانا",
+   "أرصفة تكساس"
+  ],
+  "bluefish": [
+   "ركوب الأمواج بين نيويورك وماساتشوستس",
+   "نيوجيرسي تتمزق",
+   "البنوك الخارجية (NC)"
+  ],
+  "spanish-mackerel": [
+   "كوينزلاند/شمال أستراليا",
+   "بابوا غينيا الجديدة/إندونيسيا"
+  ],
+  "black-sea-bass": [
+   "الشعاب المرجانية في نيوجيرسي وماساتشوستس",
+   "حطام السفن في خليج تشيسابيك/فرجينيا"
+  ],
+  "tautog-blackfish": [
+   "حطام السفن/الشعاب المرجانية في رود آيلاند/كونيتيكت/نيويورك",
+   "أرصفة نيوجيرسي"
+  ],
+  "kelp-bass": [
+   "كاتالينا/بالوس فيرديس (كاليفورنيا)",
+   "عشب البحر في لا جولا (كاليفورنيا)"
+  ],
+  "wahoo": [
+   "مضيق جزر البهاما/فلوريدا",
+   "شبه جزيرة باجا",
+   "حواف هاواي"
+  ],
+  "yellowfin-tuna": [
+   "سواحل جنوب كاليفورنيا/باخا",
+   "تيار الخليج في فلوريدا",
+   "جزر الكناري",
+   "بنوك المحيط الهندي"
+  ],
+  "bluefin-tuna": [
+   "كيب كود/خليج مين",
+   "البنوك الخارجية (NC)",
+   "البحر الأبيض المتوسط"
+  ],
+  "sailfish": [
+   "بالم بيتش - إسلامورادا (فلوريدا)",
+   "غواتيمالا",
+   "كوستاريكا باسيفيك"
+  ],
+  "blue-marlin": [
+   "جزر الأزور",
+   "ماديرا",
+   "تيار الخليج جزر البهاما",
+   "كابو سان لوكاس (المكسيك)"
+  ],
+  "swordfish": [
+   "فلوريدا كيز",
+   "أودية جنوب كاليفورنيا",
+   "الأخاديد المتوسطية"
+  ],
+  "cabezon": [
+   "وسط/شمال كاليفورنيا، أوريغون، واشنطن"
+  ],
+  "atlantic-cod": [
+   "المضايق النرويجية",
+   "أيسلندا",
+   "حطام السفن في بحر الشمال البريطاني"
+  ],
+  "vermilion-rockfish": [
+   "مونتيري/كارمل (كاليفورنيا)",
+   "الشعاب المرجانية في ولايتي أوريغون وواشنطن"
+  ],
+  "pink-salmon": [
+   "بوجيه ساوند (واشنطن)",
+   "جنوب شرق ألاسكا",
+   "أنهار ساحل كولومبيا البريطانية"
+  ],
+  "chum-salmon": [
+   "جنوب شرق ألاسكا",
+   "بوجيه ساوند (واشنطن)",
+   "أنهار كولومبيا البريطانية"
+  ],
+  "sockeye-salmon": [
+   "خليج بريستول (ألاسكا)",
+   "نظام فريزر (كولومبيا البريطانية)"
+  ]
+ }
+}

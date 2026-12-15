@@ -266,7 +266,7 @@
 
 
 
-    {name:"Kelp (calicó) baixo", slug: "kelp-calico-bass", sci:"Paralabrax clathratus", env:"Saltwater",
+    {name: "Serrano-do-kelp", slug: "kelp-calico-bass", sci:"Paralabrax clathratus", env:"Saltwater",
 
      habitat:"Bordas de algas, rochas de caldeiras, portos.",
 
@@ -734,7 +734,7 @@
 
     // ===== South America / Caribbean =====
 
-    {name:"Robalo", slug: "peacock-bass", sci:"Cichla temensis", env:"Freshwater",
+    {name:"Tucunaré-açu", slug: "peacock-bass", sci:"Cichla temensis", env:"Freshwater",
 
      habitat:"Madeira inundada, lagoas; águas superficiais explosivas.",
 

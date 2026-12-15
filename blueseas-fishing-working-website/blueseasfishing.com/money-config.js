@@ -49,10 +49,19 @@
      unit; the id is the number in data-ad-slot (NOT the ca-pub- client id). */
   c.ADS = {
     CLIENT: 'ca-pub-0467059729557007',
+    /* Which fixed units a content page may carry. One unit per page keeps the
+       reading flow intact; the in-article unit used to sit between the intro and
+       the hero photo on every species page, which read as an ad wall. */
+    PLACEMENTS: {
+      inArticle: false,
+      footer: true
+    },
     SLOTS: {
       // Created in AdSense 2026-11-02 as "Blue Seas - In-article" / "Blue Seas - Footer"
-      // (both responsive display units). Auto ads is also ON for this site, so
-      // these fixed units sit alongside it rather than replacing it.
+      // (both responsive display units). Auto ads is configured in the AdSense
+      // dashboard (Ads -> By site), not here: no code on this site can switch it
+      // on or off, and the loader in analytics-consent.js serves both the manual
+      // units below and Auto ads. Keep this comment free of claims about its state.
       inArticle: '2835722251',
       footer: '1522640584'
     }

@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <title>Galerie communautaire — Blue Seas Fishing</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Partagez vos prises ! Les photos et vidéos des membres sont vérifiées avant publication.">
 <link rel="icon" href="/assets/images/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,13 +44,16 @@
   <script src="/analytics-consent.js?v=5" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Blue Seas Fishing">
-  <meta property="og:title" content="Community Gallery — Blue Seas Fishing">
-  <meta property="og:description" content="AI-assisted fish identification, species guides, and fishing tips.">
+  <meta property="og:title" content="Galerie communautaire — Blue Seas Fishing">
+  <meta property="og:description" content="Identification des poissons assistée par l’IA, guides des espèces et conseils de pêche.">
   <meta property="og:url" content="https://www.blueseasfishing.com/fr/community.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Community Gallery — Blue Seas Fishing">
-  <meta name="twitter:description" content="AI-assisted fish identification, species guides, and fishing tips.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Community Gallery","url":"https://www.blueseasfishing.com/community.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.blueseasfishing.com/"},{"@type":"ListItem","position":2,"name":"Blue Seas Fishing","item":"https://www.blueseasfishing.com/"},{"@type":"ListItem","position":3,"name":"Community Gallery"}]}]}</script>
+  <meta property="og:image" content="https://www.blueseasfishing.com/images/deep-sea-marlin-trolling-fishing-action.jpg">
+  <meta property="og:image:alt" content="Community Gallery">
+  <meta name="twitter:image" content="https://www.blueseasfishing.com/images/deep-sea-marlin-trolling-fishing-action.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Galerie communautaire — Blue Seas Fishing">
+  <meta name="twitter:description" content="Identification des poissons assistée par l’IA, guides des espèces et conseils de pêche.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Galerie communautaire","url":"https://www.blueseasfishing.com/community.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.blueseasfishing.com/"},{"@type":"ListItem","position":2,"name":"Blue Seas Fishing","item":"https://www.blueseasfishing.com/"},{"@type":"ListItem","position":3,"name":"Galerie communautaire"}]}]}</script>
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#1d4ed8">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -212,6 +216,18 @@
     pt:'aguardando revisão', ru:'ожидают проверки', el:'εκκρεμούν ελέγχου', ar:'بانتظار المراجعة'
   }[LANG] || 'awaiting review';
 
+  // Runtime messages (localized per language)
+  const STR = {
+    loading: 'Chargement…',
+    errLoad: 'Erreur lors du chargement de la galerie',
+    vidBig: 'Cette vidéo fait plus de 25 Mo. Enregistrez un clip plus court et réessayez.',
+    vidLong: 'Cette vidéo dure {d} secondes – la limite est de 15 secondes.',
+    upFail: 'Échec du téléchargement',
+    delFail: 'Échec de la suppression',
+    netErr: 'Erreur réseau. Essayer à nouveau.',
+    photo: 'Photo de la communauté'
+  };
+
   function cardHtml(p){
     const loc = p.location ? `<span class="muted">${esc(p.location)}</span>` : '';
     const sp  = p.species ? `<div class="badge">${esc(p.species)}</div>` : '';
@@ -224,7 +240,7 @@
     const kind = isVideo ? `<div class="badge">${VIDEO_LABEL}${p.duration ? ' · ' + p.duration + 's' : ''}</div>` : '';
     const media = isVideo
       ? `<video controls preload="metadata" playsinline src="${esc(p.image_url || src)}"></video>`
-      : `<img loading="lazy" src="${esc(src)}" alt="${esc(p.species || 'Community photo')}"
+      : `<img loading="lazy" src="${esc(src)}" alt="${esc(p.species || STR.photo)}"
              onerror="this.onerror=null;this.src='${FALLBACK}';">`;
     return `
       <div class="card">
@@ -242,7 +258,7 @@
 
   // Load gallery feed
   async function loadFeed(){
-    if (stat) stat.textContent = 'Loading…';
+    if (stat) stat.textContent = STR.loading;
     try{
       const r = await fetch(FEED, { credentials:'include' });
       const j = await r.json();
@@ -254,7 +270,7 @@
         ? `${STAT_LABEL}: ${items.length - pendingCount} · ${AWAIT_LABEL}: ${pendingCount}`
         : `${STAT_LABEL}: ${items.length}`;
     }catch(e){
-      if (stat) stat.textContent = 'Error loading gallery';
+      if (stat) stat.textContent = STR.errLoad;
       console.error('Gallery feed error:', e);
     }
   }
@@ -298,12 +314,12 @@
     const f = fileInput.files && fileInput.files[0];
     if (!f || !/^video\//.test(f.type)) return;
     if (f.size > MAX_VIDEO_BYTES) {
-      fileInput.setCustomValidity('That video is larger than 25 MB. Record a shorter clip and try again.');
+      fileInput.setCustomValidity(STR.vidBig);
       return fileInput.reportValidity();
     }
     const d = await videoDuration(f);
     if (d !== null && d > MAX_VIDEO_SECONDS + 0.5) {
-      fileInput.setCustomValidity('That video is ' + d.toFixed(1) + ' seconds long — the limit is 15 seconds.');
+      fileInput.setCustomValidity(STR.vidLong.replace('{d}', d.toFixed(1)));
       fileInput.reportValidity();
     }
   });
@@ -314,15 +330,16 @@
       e.preventDefault();
       if (fileInput && !fileInput.checkValidity()) { fileInput.reportValidity(); return; }
       const fd = new FormData(form);
+      fd.append('lang', LANG);
       try{
         const r = await fetch(UP, { method:'POST', body:fd, credentials:'include' });
         const j = await r.json();
-        if (!j.ok){ alert(j.error || 'Upload failed'); return; }
+        if (!j.ok){ alert(j.error || STR.upFail); return; }
         closeModal();
         if (toast){ toast.style.display='block'; setTimeout(()=>toast.style.display='none', 4000); }
         await loadFeed();
       }catch(e){
-        alert('Network error. Try again.');
+        alert(STR.netErr);
       }
     });
   }
@@ -336,12 +353,13 @@
     try{
       const fd = new FormData();
       fd.append('id', btn.getAttribute('data-del'));
+      fd.append('lang', LANG);
       const r = await fetch(DEL, { method:'POST', body:fd, credentials:'include' });
       const j = await r.json();
-      if (!j.ok){ alert(j.error || 'Delete failed'); btn.disabled = false; return; }
+      if (!j.ok){ alert(j.error || STR.delFail); btn.disabled = false; return; }
       await loadFeed();
     }catch(err){
-      alert('Network error. Try again.');
+      alert(STR.netErr);
       btn.disabled = false;
     }
   });

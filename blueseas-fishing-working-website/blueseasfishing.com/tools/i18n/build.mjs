@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { LOCALES, TARGETS, SKIP_DIRS, SKIP_FILES, SKIP_PATTERN } from './config.mjs';
 import { loadCache, saveCache, quotaExhausted, spendCapReached, spendSummary } from './mt.mjs';
 import { transformPage } from './transform.mjs';
+import { localizeFishId } from './localize-fish-id.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -155,6 +156,21 @@ for (const rel of sources) {
 // ---------- finalize ----------
 writeFileSync(MANIFEST, JSON.stringify(manifest));
 for (const l of LOCALES) saveCache(l.code, caches[l.code]);
+
+// The fish-ID app lives in <script> blocks, which transformPage copies VERBATIM
+// from the English source. So it must be localized after the mirror loop, or a
+// rebuild reverts it to English. Same pattern as the trip-planner/members-area
+// passes in mirror-auth.mjs. Idempotent and offline (no MT).
+if (!NO_EN) {
+  try {
+    const r = localizeFishId({ quiet: !ONLY_LOC && !ONLY });
+    if (!r.ok) { console.error('  ! fish-id app localization incomplete'); failed++; }
+  } catch (e) {
+    console.error(`  ! fish-id app localization: ${e.message}`);
+    failed++;
+  }
+}
+
 const secs = ((Date.now() - t0) / 1000).toFixed(0);
 console.log(`\nDone in ${secs}s: en-injected=${enWritten} (unchanged=${enSkipped}), mirrored=${mirrored}, skipped=${skipped}, deferred=${deferred}, failed=${failed}`);
 if (quotaExhausted) { console.log('MT quota hit — re-run this command to resume where it stopped.'); process.exit(2); }

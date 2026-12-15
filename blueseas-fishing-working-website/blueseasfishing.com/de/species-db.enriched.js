@@ -14,15 +14,15 @@
 
     { name:"Regenbogenforelle", slug: "rainbow-trout", sci:"Oncorhynchus mykiss", env:"Freshwater",
 
-      habitat:"Kalte, klare Flüsse und Seen; Gewehre, Tailouts, Einlässe.",
+      habitat:"Kalte, klare Flüsse und Seen; Stromschnellen, Tailouts, Einlässe.",
 
-      baits:"Inline-Spinner, Löffel, kleine Kurbeln, Würmer, Lachseier, Fliegen (Nymphen, Streamer)",
+      baits:"Inline-Spinner, Blinker, kleine Kurbeln, Würmer, Lachseier, Fliegen (Nymphen, Streamer)",
 
       season:"Frühling–Herbst; Sommermorgen/-abende; winterliches Unterwasser",
 
       regions:[
 
-        "Alpenseen der Sierra Nevada (Kalifornien)", "Deschutes + Metolius (ODER)", "Madison + Gallatin (MT)",
+        "Alpenseen der Sierra Nevada (Kalifornien)", "Deschutes + Metolius (OR)", "Madison + Gallatin (MT)",
 
         "Colorado River Tailwater (Lees Ferry, AZ)", "Zuflüsse der Großen Seen (MI/NY/PA/ON)"
 
@@ -30,7 +30,7 @@
 
     { name:"Bachforelle", slug: "brown-trout", sci:"Salmo trutta", env:"Freshwater",
 
-      habitat:"Kühle Flüsse mit Deckung; unterbotene Banken; tiefe Becken; Frühlingsbäche.",
+      habitat:"Kühle Flüsse mit Deckung; unterspülte Ufer; tiefe Becken; Frühlingsbäche.",
 
       baits:"Minnow-Plugs, Jerkbaits, Spinner, Nightcrawler, Streamer",
 
@@ -44,9 +44,9 @@
 
       ]},
 
-    { name:"Bachforelle", slug: "brook-trout", sci:"Salvelinus fontinalis", env:"Freshwater",
+    { name:"Bachsaibling", slug: "brook-trout", sci:"Salvelinus fontinalis", env:"Freshwater",
 
-      habitat:"Kleines kaltes Quellgebiet; Biberteiche; schattierte Gewehre.",
+      habitat:"Kleines kaltes Quellgebiet; Biberteiche; schattierte Stromschnellen.",
 
       baits:"Kleine Spinner, Trockenfliegen, Würmer, Mikrolöffel",
 
@@ -60,11 +60,11 @@
 
       ]},
 
-    { name:"Halsabschneider-Forelle", slug: "cutthroat-trout", sci:"Oncorhynchus clarkii", env:"Freshwater",
+    { name:"Cutthroat-Forelle", slug: "cutthroat-trout", sci:"Oncorhynchus clarkii", env:"Freshwater",
 
-      habitat:"Westliche Freestones, hohe Seen; langsame Nähte, Cutbanks.",
+      habitat:"Westliche Freestones, hohe Seen; langsame Strömungsnähte, Cutbanks.",
 
-      baits:"Trockenfliegen (Hopper), kleine Spinner, Löffel",
+      baits:"Trockenfliegen (Hopper), kleine Spinner, Blinker",
 
       season:"Sommer–Frühherbst (terrestrischer Höhepunkt)",
 
@@ -78,9 +78,9 @@
 
       habitat:"Unterlauf des Flusses, Ausläufe, Kanäle; Gezeitenzone zu Beginn der Saison.",
 
-      baits:"Perlen, Vorrichtungen unter Posen, Spinner, Löffel, geschwungene Fliegen",
+      baits:"Perlen, Montagen unter Posen, Spinner, Blinker, Swung-Flies",
 
-      season:"Winterläufe (Dez–Feb) und Sommerläufe (Jul–Okt)",
+      season:"Winterläufe (Dezember–Februar) und Sommerläufe (Juli–Oktober)",
 
       regions:[
 
@@ -90,25 +90,25 @@
 
       ]},
 
-    { name:"Chinook-Lachs", slug: "chinook-salmon", sci:"Oncorhynchus tshawytscha", env:"Freshwater",
+    { name:"Königslachs", slug: "chinook-salmon", sci:"Oncorhynchus tshawytscha", env:"Freshwater",
 
       habitat:"Gezeitenwasser bis zur Flussmitte; tiefe Schlitze bei Tageslicht.",
 
       baits:"Herings-/Sardellenvorfächer, Spinner, Wobbler, Rogen",
 
-      season:"Herbstläufe; Federelemente in einigen Systemen",
+      season:"Herbstläufe; Frühlingsläufe in einigen Systemen",
 
       regions:["Columbia River (WA/OR)", "Kenai (AK)", "Sacramento-System (Kalifornien)", "Fraser (BC)"]},
 
-    { name:"Coho-Lachs", slug: "coho-salmon", sci:"Oncorhynchus kisutch", env:"Freshwater",
+    { name:"Silberlachs", slug: "coho-salmon", sci:"Oncorhynchus kisutch", env:"Freshwater",
 
-      habitat:"Langsamere Pools und weiche Kanten in der Nähe der Struktur.",
+      habitat:"Langsamere Pools und weiche Kanten an Strukturen.",
 
       baits:"Spinner, Twitching Jigs, kleine Wobbler, Rogen",
 
       season:"Herbst (September–November)",
 
-      regions:["Zuflüsse im Puget Sound (WA)", "Bäche im Südosten Alaskas", "Oregon coastal rivers", "Zuflüsse der Großen Seen"]},
+      regions:["Zuflüsse im Puget Sound (WA)", "Bäche im Südosten Alaskas", "Oregons Küstenflüsse", "Zuflüsse der Großen Seen"]},
 
 
 
@@ -116,19 +116,19 @@
 
     { name:"Forellenbarsch", slug: "largemouth-bass", sci:"Micropterus salmoides", env:"Freshwater",
 
-      habitat:"Unkraut, Holz, Docks, Bachkanäle; im Frühling flach.",
+      habitat:"Unkraut, Holz, Stege, Bachkanäle; im Frühling flach.",
 
       baits:"Senko-Würmer, Spinnerbaits, Jigs + Craws, Frösche, Chatterbaits",
 
-      season:"Laichen (Frühling), Oberwasser (Sommerdämmerung/-dämmerung), Herbstjagd auf Maifische",
+      season:"Laichen (Frühling), Oberflächenköder (Morgendämmerung/Abenddämmerung im Sommer), Herbstjagd auf Maifische",
 
       regions:["Okeechobeesee (FL)","Lake Fork (TX)","Guntersville (AL)","Clear Lake (Kalifornien)","Sam Rayburn (TX)"]},
 
     { name:"Schwarzbarsch", slug: "smallmouth-bass", sci:"Micropterus dolomieu", env:"Freshwater",
 
-      habitat:"Felsige Flüsse/Seen; aktuelle Nähte; Schotterstellen.",
+      habitat:"Felsige Flüsse/Seen; Strömungsnähte; Schotterstellen.",
 
-      baits:"Ned-Rigs, Tubes, Jerkbaits, Kurbeln, Topwater-Walker",
+      baits:"Ned-Rigs, Tubes, Jerkbaits, Kurbeln, Topwater Walker",
 
       season:"Laich im späten Frühjahr; tiefe Buckel im Sommer; Herbstköderläufe",
 
@@ -136,19 +136,19 @@
 
     { name:"Streifenbarsch", slug: "striped-bass", sci:"Morone saxatilis", env:"Freshwater",
 
-      habitat:"Staupunkte, Flusskanäle; Nachtbrückenlichter.",
+      habitat:"Landzungen im Stausee, Flusskanäle; nachts im Licht der Brücken.",
 
       baits:"Schwimmköder, Bucktails, lebende Maifische, Topwater-Spooks",
 
       season:"Frühlingsläufe; Sommernachtbiss; Herbstblitz",
 
-      regions:["Sacramento-San Joaquin Delta (Kalifornien)","Lake Texoma (OK/TX)","Hudson River (NY)","Chesapeake tributaries"]},
+      regions:["Sacramento-San Joaquin Delta (Kalifornien)","Lake Texoma (OK/TX)","Hudson River (NY)","Zuflüsse der Chesapeake Bay"]},
 
-    { name:"Zander", slug: "walleye", sci:"Sander vitreus", env:"Freshwater",
+    { name:"Glasaugenbarsch", slug: "walleye", sci:"Sander vitreus", env:"Freshwater",
 
-      habitat:"Felsige Stellen, Bruchkanten, Unkrautkanten; Feeder bei schlechten Lichtverhältnissen.",
+      habitat:"Felsige Landzungen, Bruchkanten, Krautkanten; jagt bei schwachem Licht.",
 
-      baits:"Jig + Minnow, Lebendköder-Rigs, Kurbelköder, Klingen",
+      baits:"Jig + Minnow, Lebendköder-Rigs, Kurbelköder, Spinnköder",
 
       season:"Frühlingsflüsse nach dem Laichen; Sommerhöcker; Herbstnachtbiss",
 
@@ -160,13 +160,13 @@
 
       baits:"Spinnerbaits, Spoons, Jerkbaits, große Swimbaits",
 
-      season:"Eis ist flach; Sommerunkräuter; großer Köder fallen",
+      season:"Nach der Eisschmelze flach; Unkraut im Sommer; große Köder im Herbst",
 
-      regions:["Grenzgewässer (MN/ON)","Saskatchewan lakes","Alaska sloughs","Irish loughs"]},
+      regions:["Grenzgewässer (MN/ON)","Saskatchewan-Seen","Alaska sloughs","Irische Seen"]},
 
     { name:"Muskellunge", slug: "muskellunge", sci:"Esox masquinongy", env:"Freshwater",
 
-      habitat:"Weichen, Unkraut, Fels-/Waldübergänge; folgt & Abbildung-8.",
+      habitat:"Landzungen, Unkraut, Fels-/Holzübergänge; folgt dem Köder und beschreibt eine Acht.",
 
       baits:"Double 10 Bucktails, Jerkbaits, Glidebaits, Gummi",
 
@@ -174,43 +174,43 @@
 
       regions:["Lake St. Clair (MI/ON)","Green Bay (WI)","St. Lawrence (NY/ON)","Eagle Lake (ON)"]},
 
-    { name:"Bluegill", slug: "bluegill", sci:"Lepomis macrochirus", env:"Freshwater",
+    { name: "Blauer Sonnenbarsch", slug: "bluegill", sci:"Lepomis macrochirus", env:"Freshwater",
 
-      habitat:"Unkrautränder, flache Buchten, Hafenbecken; Bettwäsche-Flats-Frühling.",
+      habitat:"Unkrautränder, flache Buchten, Stege; Laichflächen im Frühling.",
 
-      baits:"Wurmstücke, kleine Vorrichtungen, Mikroplastik, Fliegen",
+      baits:"Wurmstücke, kleine Montagen, kleine Kunstköder, Fliegen",
 
-      season:"Frühlingslaich; Sommerschatten; Winter tiefe Becken",
+      season:"Frühlingslaich; Sommerschatten; tiefe Becken im Winter",
 
       regions:["Bundesweite Teiche/Seen (USA)","Krautkanten natürlicher Seen","Landwirtschaftliche Teiche (SE/MW)"]},
 
     { name:"Schwarzer Crappie", slug: "black-crappie", sci:"Pomoxis nigromaculatus", env:"Freshwater",
 
-      habitat:"Buschpfähle, stehendes Holz, Docks; suspendierte Schulen.",
+      habitat:"Buschhaufen, stehendes Holz, Stege; Schwärme im Mittelwasser.",
 
       baits:"Kleine Jigs, Minnows, Micro-Crankbaits",
 
       season:"Vorlaichstadium (Spätwinter), Laichstadium (Frühling), Herbstschwärme",
 
-      regions:["Mississippi-Stauseen","Kentucky","Minnesota natural lakes","Oklahoma timber reservoirs"]},
+      regions:["Mississippi-Stauseen","Kentucky","Natürliche Seen in Minnesota","Stauseen mit überschwemmtem Holz in Oklahoma"]},
 
     { name:"Kanalwels", slug: "channel-catfish", sci:"Ictalurus punctatus", env:"Freshwater",
 
       habitat:"Tiefe Löcher, Außenbiegungen, Steinschüttungen, warme Zuflüsse.",
 
-      baits:"Schnittköder, Stinkköder, Hühnerleber, Lebendköder",
+      baits:"Fetzenköder, Stinkköder, Hühnerleber, Lebendköder",
 
-      season:"Sommernächte; nach Regenfällen; Winter tiefe Löcher",
+      season:"Sommernächte; nach Regenfällen; tiefe Löcher im Winter",
 
       regions:["Red River (ND/MN)","Santee Cooper (SC)","Trinity River (TX)","Der Missouri River verläuft"]},
 
-    { name:"Karpfen", slug: "common-carp", sci:"Cyprinus carpio", env:"Freshwater",
+    { name:"Gemeiner Karpfen", slug: "common-carp", sci:"Cyprinus carpio", env:"Freshwater",
 
-      habitat:"Flache Wattflächen, warme Buchten, Flusswirbel.",
+      habitat:"Flache Schlammflächen, warme Buchten, Flusswirbel.",
 
       baits:"Mais, Teigbällchen, Brot, Boilies; Fliegen (Karpfenwanzen)",
 
-      season:"Spätfrühling–Herbst (Ansicht von Fischen im Flachland)",
+      season:"Spätfrühling–Herbst (Sichtfischen auf flachen Uferzonen)",
 
       regions:["Häfen der Großen Seen","Kanäle/Flüsse Großbritanniens und der EU","Nebenarme des Missouri","Städtische Teiche (USA)"]},
 
@@ -218,37 +218,37 @@
 
     // ===== Saltwater — Inshore/Coastal =====
 
-    { name:"Rote Trommel (Rotbarsch)", slug: "red-drum-redfish", sci:"Sciaenops ocellatus", env:"Saltwater",
+    { name:"Roter Trommler", slug: "red-drum-redfish", sci:"Sciaenops ocellatus", env:"Saltwater",
 
-      habitat:"Sümpfe, Austernbars, Ebenen, Brandungsabschnitte; bewegte Flut.",
+      habitat:"Sümpfe, Austernbänke, Uferzonen, Brandungsabschnitte; bewegte Flut.",
 
-      baits:"Goldlöffel, Paddelschwänze + Jigs, knallender Korken + Garnelen, geschnittene Meeräsche",
+      baits:"Goldlöffel, Paddelschwänze + Jigs, Popping Cork + Garnelen, geschnittene Meeräsche",
 
-      season:"Ganzjährig; Bullenrennen im Herbst; Winter-Rückenseen",
+      season:"Ganzjährig; im Herbst große Fische; im Winter Binnenbuchten",
 
-      regions:["Louisiana marshes","Laguna Madre (TX)","Mosquito/Indian River (FL)","Charleston Creeks (SC)"]},
+      regions:["Louisiana-Sümpfe","Laguna Madre (TX)","Mosquito/Indian River (FL)","Charleston Creeks (SC)"]},
 
     { name:"Gefleckte Meerforelle", slug: "spotted-seatrout", sci:"Cynoscion nebulosus", env:"Saltwater",
 
-      habitat:"Grasebenen, Schlaglöcher, Tröge, Hafenlichter.",
+      habitat:"Grasflächen, Löcher, Rinnen, Hafenlichter.",
 
-      baits:"Weiche Kunststoffe, Walk-the-Dog im Oberwasser, Garnelen unter Kork",
+      baits:"Weiche Kunststoffe, Walk-the-Dog an der Oberfläche, Garnelen unter Posen",
 
-      season:"Frühling–Herbst; Winter tiefe Kanäle",
+      season:"Frühling–Herbst; tiefe Kanäle im Winter",
 
       regions:["Tampa Bay (FL)","Laguna Madre (TX)","Louisiana interior bays","Indian River Lagoon (FL)"]},
 
     { name:"Snook", slug: "snook", sci:"Centropomus undecimalis", env:"Saltwater",
 
-      habitat:"Mangrovenspitzen, Brücken, Durchgänge; aktuelle Ränder.",
+      habitat:"Mangrovenspitzen, Brücken, Durchgänge; Strömungskanten.",
 
-      baits:"Paddelschwänze, Jerk Shads, lebende Nadelfische/Garnelen, Oberwasser",
+      baits:"Paddelschwänze, Jerk Shads, lebende Nadelfische/Garnelen, Oberflächenköder",
 
       season:"Sommernächte; Übergänge zwischen Frühling und Herbst",
 
       regions:["Strände und Buchten im Süden Floridas","Zehntausend Inseln (FL)","Mosquito Lagoon (FL)","Costa Rica Pazifische Ästuare"]},
 
-    { name:"Tarpon", slug: "tarpon", sci:"Megalops atlanticus", env:"Saltwater",
+    { name: "Atlantischer Tarpun", slug: "tarpon", sci:"Megalops atlanticus", env:"Saltwater",
 
       habitat:"Strände, Buchten, Brücken, Kanäle; wogende Fischschwärme.",
 
@@ -260,17 +260,17 @@
 
     { name:"Südliche Flunder", slug: "southern-flounder", sci:"Paralichthys lethostigma", env:"Saltwater",
 
-      habitat:"Kanten von Kanälen, Abflüssen, Weichen; Hinterhalt unten.",
+      habitat:"Kanten von Kanälen, Gräben, Landzungen; Lauerjagd am Grund.",
 
       baits:"Paddelschwänze + Jigs, Schlammminnows, Garnelen",
 
-      season:"Herbstlauf zu Pässen; Frühlingssumpfabflüsse",
+      season:"Herbstwanderung zu den Durchgängen; Sumpfabflüsse im Frühling",
 
       regions:["Galveston + Sabine (TX)","Mobile Bay (AL)","Pamlico Sound (NC)","Charleston-Gebiet (SC)"]},
 
     { name:"Kalifornischer Heilbutt", slug: "california-halibut", sci:"Paralichthys californicus", env:"Saltwater",
 
-      habitat:"Sandige Ebenen in der Nähe der Struktur; Häfen; Kanten von Seetang.",
+      habitat:"Sandige Uferzonen an Strukturen; Häfen; Kanten von Seetang.",
 
       baits:"Sardinen-/Sardellendrift, Schwimmköder, Bucktails",
 
@@ -278,29 +278,29 @@
 
       regions:["Santa Monica Bay (Kalifornien)","San Diego Bay (Kalifornien)","Monterey Bay (Kalifornien)","Hongkong"]},
 
-    { name:"Gelbschwanzmakrele", slug: "yellowtail-amberjack", sci:"Seriola lalandi dorsalis", env:"Saltwater",
+    { name:"Gelbschwanz-Bernsteinmakrele", slug: "yellowtail-amberjack", sci:"Seriola lalandi dorsalis", env:"Saltwater",
 
-      habitat:"Kelpwälder, vorgelagerte Reisfelder, felsige Erhebungen.",
+      habitat:"Kelpränder, vorgelagerte Kelpwälder, felsige Erhebungen.",
 
-      baits:"Lebende Sardine an Fliegenschnur, Oberflächeneisen, Jo-Jo-Vorrichtungen",
+      baits:"Lebende Sardine an Fliegenschnur, Oberflächeneisen, Yo-Yo-Jigs",
 
       season:"Spätfrühling bis Herbst (warmes Wasser drängt vor)",
 
-      regions:["Catalina/San Clemente (CA)","Kelp-Linien in Baja Norte","Insel Cedros (Mexiko)","Cortez/43 Fathom Banks (CA)"]},
+      regions:["Catalina/San Clemente (CA)","Kelpränder vor Baja Norte","Insel Cedros (Mexiko)","Cortez/43 Fathom Banks (CA)"]},
 
-    { name:"Barred Sand Bass", slug: "barred-sand-bass", sci:"Paralabrax nebulifer", env:"Saltwater",
+    { name:"Gebänderter Sandbarsch", slug: "barred-sand-bass", sci:"Paralabrax nebulifer", env:"Saltwater",
 
-      habitat:"Strände, Stege, Buchten, Kelplinien; Gezeiten-/Strömungsränder.",
+      habitat:"Strände, Molen, Buchten, Kelplinien; Gezeiten-/Strömungsränder.",
 
       baits:"Plastik-Swimbaits an Bleiköpfen, Sardellenstreifen, kleine Eisen",
 
-      season:"Ganzjährig; Sommersand/Strukturbiss",
+      season:"Ganzjährig; im Sommer an Sand und Struktur",
 
       regions:["Santa Monica + PV (CA)","Dana Point bis Oceanside Kelp (CA)","Mission + Molen in der Bucht von San Diego (Kalifornien)"]},
 
-    { name:"Weißer Wolfsbarsch", slug: "white-seabass", sci:"Atractoscion nobilis", env:"Saltwater",
+    { name:"Weißer Seebarsch", slug: "white-seabass", sci:"Atractoscion nobilis", env:"Saltwater",
 
-      habitat:"Seetanglinien, Tintenfischbänke, Küstenabhänge; wenig Licht.",
+      habitat:"Seetanglinien, Tintenfischbänke, Abbruchkanten; wenig Licht.",
 
       baits:"Lebende Tintenfische, Swimbaits, Slow-Pitch-Jigs",
 
@@ -308,13 +308,13 @@
 
       regions:["Tintenfischgründe vor Catalina (Kalifornien)","Santa Barbara Kanal (Kalifornien)","San Clemente Island (CA)"]},
 
-    { name:"Lingcod", slug: "lingcod", sci:"Ophiodon elongatus", env:"Saltwater",
+    { name: "Lengdorsch", slug: "lingcod", sci:"Ophiodon elongatus", env:"Saltwater",
 
       habitat:"Felshaufen, Felsvorsprünge, Riffe; starke Strukturaffinität.",
 
       baits:"Jigging-Metall, große Schwimmköder, ganze Köder",
 
-      season:"Die Öffnungszeiten variieren; Hauptfrühling",
+      season:"Saisonzeiten variieren; bester Frühling",
 
       regions:["Küstennahe Riffe in Oregon/Washington","Monterey/Carmel-Gipfel (Kalifornien)","Außenküste von British Columbia"]},
 
@@ -322,11 +322,11 @@
 
       habitat:"Offshore-Riffe, Wracks, Bohrinseln; mittlere Wassertiefe bis Meeresgrund.",
 
-      baits:"Schnittköder, lebende Nadelfische, vertikale Jigs",
+      baits:"Fetzenköder, lebende Nadelfische, vertikale Jigs",
 
       season:"Reguliert; Sommersaison im Golf",
 
-      regions:["Ölplattformen im Golf von Mexiko (Texas/Louisiana)","Panhandle-Riffe (FL)","Alabama artificial reefs"]},
+      regions:["Ölplattformen im Golf von Mexiko (Texas/Louisiana)","Panhandle-Riffe (FL)","künstliche Riffe in Alabama"]},
 
     { name:"Gag-Zackenbarsch", slug: "gag-grouper", sci:"Mycteroperca microlepis", env:"Saltwater",
 
@@ -338,15 +338,15 @@
 
       regions:["Felsvorsprünge vor der Küste der Tampa Bay (FL)","Big Bend Felsen (FL)","Schiffswracks im Golf von Mexiko (FL/AL)"]},
 
-    { name:"Mahi-mahi (Delfinfisch)", slug: "mahi-mahi-dolphinfish", sci:"Coryphaena hippurus", env:"Saltwater",
+    { name:"Mahi-Mahi (Goldmakrele)", slug: "mahi-mahi-dolphinfish", sci:"Coryphaena hippurus", env:"Saltwater",
 
       habitat:"Offshore-Unkrautstreifen, Treibgut, Strömungsränder.",
 
-      baits:"Trolling-Federn, Ballyhoo, Poppers, Jigs",
+      baits:"Federn, Ballyhoo, Poppers, Jigs",
 
       season:"Spätfrühling–Herbst (warme Strömungen)",
 
-      regions:["Florida Golfstromrand","Äußere Banken (NC)","Ränder des Puerto-Rico-Grabens","Baja offshore paddies"]}
+      regions:["Florida Golfstromrand","Äußere Banken (NC)","Ränder des Puerto-Rico-Grabens","Kelpwälder vor Baja"]}
 
   ];
 

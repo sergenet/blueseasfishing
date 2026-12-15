@@ -16,7 +16,7 @@
         // --- Sharks & rays (major angling and ID-misidentification targets) ---
         ['Καρχαρίας ταύρος', 'Carcharhinus leucas','bull-shark'],
         ['Καρχαρίας Τίγρης', 'Galeocerdo cuvier','tiger-shark'],
-        ['Sandbar Shark', 'Carcharhinus plumbeus','sandbar-shark'],
+        ['Σταχτοκαρχαρίας', 'Carcharhinus plumbeus','sandbar-shark'],
         ['Sand Tiger Shark', 'Carcharias taurus','sand-tiger-shark'],
         ['Καρχαρίας λεμονιού', 'Negaprion brevirostris','lemon-shark'],
         ['Καρχαρίας νοσοκόμα', 'Ginglymostoma cirratum','nurse-shark'],
@@ -24,7 +24,7 @@
         ['Blacktip Shark', 'Carcharhinus limbatus','blacktip-shark'],
         ['Blacktip Reef Shark', 'Carcharhinus melanopterus','blacktip-reef-shark'],
         ['Spinner Shark', 'Carcharhinus brevipinna','spinner-shark'],
-        ['Dusky Shark', 'Carcharhinus obscurus','dusky-shark'],
+        ['Σκοτεινός καρχαρίας', 'Carcharhinus obscurus','dusky-shark'],
         ['Reef Shark (Καραϊβική)', 'Carcharhinus perezi','reef-shark-caribbean'],
         ['Καρχαρίας γκρίζος ύφαλος', 'Carcharhinus amblyrhynchos','grey-reef-shark'],
         ['Άγγελος Καρχαρίας', 'Squatina squatina','angel-shark'],
@@ -40,7 +40,7 @@
         ['Μπουλ Ρέι', 'Aetomylaeus bovinus','bull-ray'],
         ['Κοινό Stingray', 'Dasyatis pastinaca','common-stingray'],
         // --- Snappers & IWP reef/tropical saltwater ---
-        ['Red Snapper (Βόρεια)', 'Lutjanus campechanus','red-snapper-northern'],
+        ['Red Snapper (Βόρεια)', 'Lutjanus campechanus','red-snapper'],
         ['Yellowtail Snapper', 'Ocyurus chrysurus','yellowtail-snapper'],
         ['Cubera Snapper (Ειρηνικός)', 'Lutjanus novemfasciatus','cubera-snapper-pacific'],
         ['Κόκκινος Αυτοκράτορας', 'Lutjanus sebae','red-emperor'],
@@ -55,7 +55,7 @@
         ['Blacktip Trevally', 'Caranx heberi','blacktip-trevally'],
         ['Γαλακτόψαρο', 'Chanos chanos','milkfish'],
         ['Πετεινόψαρο', 'Nematistius pectoralis','roosterfish'],
-        ['Mulloway (Εβραίος)', 'Argyrosomus japonicus','mulloway-jewfish'],
+        ['Mulloway (Εβραίος)', 'Argyrosomus japonicus','kob-dusky-spotted'],
         ['Ισπανική σημαία Snapper', 'Lutjanus carponotatus','spanish-flag-snapper'],
         ['Κουνελόψαρο μουντζουρωμένο', 'Siganus spinus','scribbled-rabbitfish'],
         ['Goldenline Seabream', 'Gymnocranius grandoculis','goldenline-seabream'],
@@ -64,7 +64,7 @@
         ['Τσιπούρα με δύο ταινίες', 'Diplodus vulgaris','two-banded-seabream'],
         ['Λευκή τσιπούρα', 'Diplodus sargus','white-seabream'],
         ['Μαύρη τσιπούρα', 'Spondyliosoma cantharus','black-seabream'],
-        ['Salema Porgy', 'Sarpa salpa','salema-porgy'],
+        ['Σάλπα', 'Sarpa salpa','salema-porgy'],
         ['Blackspot Seabream', 'Pagellus bogaraveo','blackspot-seabream'],
         ['Μασχαλιαία τσιπούρα', 'Pagellus acarne','axillary-seabream'],
         ['Ριγέ μπαρμπούνι', 'Mullus surmuletus','striped-red-mullet'],
@@ -76,11 +76,11 @@
         ['Flounder (Ευρωπαϊκό)', 'Platichthys flesus','flounder-european'],
         ['Μυρωμένος', 'Trisopterus luscus','pouting'],
         ['Νταούκι', 'Merlangius merlangus','whiting'],
-        ['Garfish', 'Belone belone','garfish'],
-        ['Greater Weever', 'Trachinus draco','greater-weever'],
+        ['Ζαργάνα', 'Belone belone','garfish'],
+        ['Μεγαλοδράκαινα', 'Trachinus draco','greater-weever'],
         ['Tub Gunard', 'Chelidonichthys lucerna','tub-gurnard'],
         ['Τζον Ντόρι', 'Zeus faber','john-dory'],
-        ['Conger Eel', 'Conger conger','conger-eel']
+        ['Μουγγρί', 'Conger conger','conger-eel']
       ]
     },
     {
@@ -110,7 +110,7 @@
         ['Γατόψαρο βουτύρου', 'Ompok bimaculatus','butter-catfish'],
         ['Μαρμάρινο Γατόψαρο', 'Leiarius marmoratus','marble-catfish'],
         ['Jau Γατόψαρο', 'Zungaro jahu','jau-catfish'],
-        ['Αφραγμένος Σουρουμπίμ', 'Pseudoplatystoma fasciatum','barred-surubim'],
+        ['Αφραγμένος Σουρουμπίμ', 'Pseudoplatystoma fasciatum','tiger-shovelnose-catfish'],
         ['Σουρουμπίμ με στίγματα', 'Pseudoplatystoma corruscans','spotted-surubim'],
         ['Peacock Bass (Πεταλούδα)', 'Cichla ocellaris','peacock-bass-butterfly'],
         ['Wolf Fish (Trairao)', 'Hoplias aimara','wolf-fish-trairao'],

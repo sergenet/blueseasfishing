@@ -40,7 +40,7 @@
         ['Arraia', 'Aetomylaeus bovinus','bull-ray'],
         ['Arraia Comum', 'Dasyatis pastinaca','common-stingray'],
         // --- Snappers & IWP reef/tropical saltwater ---
-        ['Pargo Vermelho (Norte)', 'Lutjanus campechanus','red-snapper-northern'],
+        ['Pargo Vermelho (Norte)', 'Lutjanus campechanus','red-snapper'],
         ['Pargo de cauda amarela', 'Ocyurus chrysurus','yellowtail-snapper'],
         ['Cubera Snapper (Pacífico)', 'Lutjanus novemfasciatus','cubera-snapper-pacific'],
         ['Imperador Vermelho', 'Lutjanus sebae','red-emperor'],
@@ -55,7 +55,7 @@
         ['Blacktip Trevally', 'Caranx heberi','blacktip-trevally'],
         ['Peixe Leiteiro', 'Chanos chanos','milkfish'],
         ['Peixe Galo', 'Nematistius pectoralis','roosterfish'],
-        ['Mulloway (peixe judeu)', 'Argyrosomus japonicus','mulloway-jewfish'],
+        ['Mulloway (peixe judeu)', 'Argyrosomus japonicus','kob-dusky-spotted'],
         ['Snapper da bandeira espanhola', 'Lutjanus carponotatus','spanish-flag-snapper'],
         ['Peixe-coelho rabiscado', 'Siganus spinus','scribbled-rabbitfish'],
         ['Dourada Dourada', 'Gymnocranius grandoculis','goldenline-seabream'],
@@ -110,12 +110,21 @@
         ['Peixe-gato com manteiga', 'Ompok bimaculatus','butter-catfish'],
         ['Peixe-gato de mármore', 'Leiarius marmoratus','marble-catfish'],
         ['Bagre Jaú', 'Zungaro jahu','jau-catfish'],
-        ['Surubim Barrado', 'Pseudoplatystoma fasciatum','barred-surubim'],
+        ['Surubim Barrado', 'Pseudoplatystoma fasciatum','tiger-shovelnose-catfish'],
         ['Surubim malhado', 'Pseudoplatystoma corruscans','spotted-surubim'],
         ['Tucunaré (Borboleta)', 'Cichla ocellaris','peacock-bass-butterfly'],
         ['Peixe Lobo (Trairão)', 'Hoplias aimara','wolf-fish-trairao'],
         ['Brycon de cauda vermelha', 'Brycon melanopterus','redtail-brycon'],
         ['Dólar de Prata (Metynnis)', 'Metynnis lippincottianus','silver-dollar-metynnis']
+      ]
+    },
+    {
+      env: 'Saltwater',
+      habitat: 'Águas costeiras, recifes, estuários ou oceano aberto, dependendo da espécie.',
+      baits: 'Iscas cortadas, iscas vivas, jigs e iscas de corrico adequadas às espécies-alvo',
+      season: 'Varia conforme a região e a regulamentação.',
+      fish: [
+        ['Sebastes nigrocinctus', 'Sebastes nigrocinctus', 'tiger-rockfish']
       ]
     }
   ];

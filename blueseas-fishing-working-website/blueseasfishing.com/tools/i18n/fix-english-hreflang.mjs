@@ -90,7 +90,7 @@ function walk(dir) {
     return out;
 }
 
-let scanned = 0, changed = 0, skippedNoindex = 0, skippedTooFew = 0, fileErrors = 0;
+let scanned = 0, changed = 0, skippedNoindex = 0, enOnly = 0, fileErrors = 0;
 const relOf = (abs) => abs.slice(ROOT.length + 1).replace(/\\/g, '/');
 
 for (const sect of SECTIONS) {
@@ -115,7 +115,14 @@ for (const sect of SECTIONS) {
         if (hasNoindex(html)) { skippedNoindex++; continue; }
 
         const codes = clusterCodes(rel);
-        if (codes.length < 2) { skippedTooFew++; continue; }
+        // An English-only cluster (['en']) used to be skipped. That left the page
+        // advertising whatever stale tags it already had: states/california/
+        // december.html named es…ar while all 7 mirrors are absent (they were
+        // never generated because December has no species in season in CA, MA or
+        // OR). Those 404ing alternates make Google discard the entire cluster,
+        // English included, so the page must be rewritten down to itself.
+        // Only a page with no cluster at all (codes empty) has nothing to fix,
+        // and clusterCodes always returns at least ['en'], so never skip here.
 
         const pairs = desiredPairs(rel, codes);
 
@@ -125,6 +132,7 @@ for (const sect of SECTIONS) {
         // Leave an already-correct cluster byte-for-byte alone: rewriting it
         // only for indentation would churn 239 files on every run.
         if (alreadyCorrect(head, pairs)) continue;
+        if (codes.length < 2) enOnly++;
         const block = buildBlock(pairs);
 
         // Replace the existing run if there is one, else insert before </head>.
@@ -154,6 +162,6 @@ console.log(`\n${DRY ? '[dry-run] ' : ''}reciprocal hreflang:`);
 console.log(`  scanned                    : ${scanned}`);
 console.log(`  rewritten                  : ${changed}`);
 console.log(`  skipped (page is noindex)  : ${skippedNoindex}`);
-console.log(`  skipped (no usable mirror) : ${skippedTooFew}`);
+console.log(`  rewritten to English-only  : ${enOnly}`);
 if (fileErrors) console.log(`  failed                     : ${fileErrors}`);
 process.exit(fileErrors ? 1 : 0);

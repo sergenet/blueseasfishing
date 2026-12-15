@@ -638,7 +638,7 @@
 
      habitat:"Large rivers, ponds, reservoirs.",
 
-     baits:"Dough/attas, corn, bread; method feeders",
+     baits:"Dough/atta, corn, bread; method feeders",
 
      season:"Warm months; monsoon dependent",
 
@@ -650,7 +650,7 @@
 
      habitat:"Large river channels; deep holes; reservoirs (stocked).",
 
-     baits:"Pellet/groundbait methods; live/cut in some areas",
+     baits:"Pellet/groundbait methods; live bait/cut bait in some areas",
 
      season:"Varies; often warm months",
 
@@ -662,7 +662,7 @@
 
      habitat:"Floodplains, reservoirs (stocked).",
 
-     baits:"Boilies/pellets/method; heavy tackle",
+     baits:"Boilies/pellets/method feeders; heavy tackle",
 
      season:"Warm months",
 

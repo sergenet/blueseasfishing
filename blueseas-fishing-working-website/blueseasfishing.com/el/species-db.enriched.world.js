@@ -218,7 +218,7 @@
 
 
 
-    {name:"Bluefish", slug: "bluefish", sci:"Pomatomus saltatrix", env:"Saltwater",
+    {name: "Γοφάρι", slug: "bluefish", sci:"Pomatomus saltatrix", env:"Saltwater",
 
      habitat:"Surf rips, inlets, blitzes σε σχολές δολωμάτων.",
 
@@ -462,7 +462,7 @@
 
 
 
-    {name:"Gilthead Seabream", slug: "gilthead-seabream", sci:"Sparus aurata", env:"Saltwater",
+    {name: "Τσιπούρα", slug: "gilthead-seabream", sci:"Sparus aurata", env:"Saltwater",
 
      habitat:"Μεσογειακοί βραχώδεις/αμμώδεις κόλποι· λιμάνια.",
 
@@ -474,7 +474,7 @@
 
 
 
-    {name:"Atlantic Cod", slug: "atlantic-cod", sci:"Gadus morhua", env:"Saltwater",
+    {name: "Μπακαλιάρος του Ατλαντικού", slug: "atlantic-cod", sci:"Gadus morhua", env:"Saltwater",
 
      habitat:"Τράπεζες, ναυάγια, ύφαλοι. πιο κρύο νερό.",
 
