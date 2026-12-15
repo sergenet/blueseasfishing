@@ -4,14 +4,18 @@ SMTP_PASS to the server Node .env via the established PHP bridge (same
 mechanism as set-cron-key.py), so the newsletter crons deliver through the
 Namecheap relay instead of anonymous mail().
 
-Credentials are read from mail_creds.py (same mailbox send-outreach.py uses)
-and NEVER printed. The temp PHP deletes itself after running.
+Credentials come from the git-ignored .env (BSF_MAIL_PASS) with mail_creds.py
+as fallback — mail_creds.py still held the pre-change password, and writing
+that back to the server is exactly the AUTH 535 failure this script repairs.
+Values are NEVER printed. The temp PHP deletes itself after running.
 
 Usage:  python set-smtp-relay.py
 """
 import base64
 import ftplib
+import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -23,15 +27,45 @@ REMOTE_PHP = "tmp/bsf-smtp-setup.php"
 SITE_URL = "https://www.blueseasfishing.com"
 
 
-def main() -> int:
+def env_value(key: str) -> str:
+    """One KEY=value from the git-ignored .env beside this script (or the env)."""
+    value = os.environ.get(key, "")
+    if value:
+        return value
     try:
-        from mail_creds import MAIL_HOST, MAIL_PORT, MAIL_USER, MAIL_PASSWORD
-    except ImportError:
-        print("ERROR: mail_creds.py not found next to this script.")
+        for line in (BASE / ".env").read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line.startswith(key + "="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return ""
+
+
+def mailbox_credentials():
+    """Current mailbox credentials: .env first, legacy mail_creds.py after."""
+    host = env_value("MAIL_HOST")
+    user = env_value("MAIL_USER") or "contact@blueseasfishing.com"
+    port = env_value("MAIL_PORT") or "465"
+    pwd = env_value("BSF_MAIL_PASS")
+    if not pwd:
+        try:
+            from mail_creds import MAIL_HOST as h, MAIL_PORT as p, MAIL_USER as u, MAIL_PASSWORD as pw
+            host, port, user, pwd = h, str(p), u, pw
+        except ImportError:
+            print("ERROR: no BSF_MAIL_PASS in .env and mail_creds.py not found.")
+            return None
+    if not str(pwd).strip():
+        print("ERROR: the mailbox password is empty.")
+        return None
+    return host or "mail.blueseasfishing.com", port, user, pwd
+
+
+def main() -> int:
+    creds = mailbox_credentials()
+    if creds is None:
         return 1
-    if not str(MAIL_PASSWORD).strip():
-        print("ERROR: mail_creds.py has an empty MAIL_PASSWORD.")
-        return 1
+    MAIL_HOST, MAIL_PORT, MAIL_USER, MAIL_PASSWORD = creds
 
     # base64 so quotes/backslashes in the password can never break the PHP
     def b64(v: str) -> str:
@@ -89,15 +123,28 @@ echo 'OK env updated (' . implode(', ', array_keys($want)) . ')';
         print("WARNING: .env update did not confirm; check the tmp/ script manually.")
         return 1
 
-    # confirm the temp script really removed itself
+    # Confirm the temp bridge deleted itself. Ask FTP, not HTTP: a WAF or a
+    # transient 503 right after the file unlinks itself makes the HTTP status
+    # lie, and a false alarm here looked like a leftover credentials file.
+    leftover = None
     try:
-        with urllib.request.urlopen(f"{SITE_URL}/{REMOTE_PHP}", timeout=30) as r:
-            leftover = r.status == 200
-    except urllib.error.HTTPError as e:
-        leftover = e.code != 404
-    except Exception:
-        leftover = True
-    print("temp script still reachable!" if leftover else "temp script removed (404)")
+        check = ftplib.FTP_TLS(deploy.FTP_HOST, deploy.FTP_USER, deploy.FTP_PASS, timeout=60)
+        try:
+            check.prot_p()
+        except ftplib.error_perm:
+            pass
+        try:
+            check.size(REMOTE_PHP)
+            leftover = True
+        except Exception:
+            leftover = False
+        check.quit()
+    except Exception as e:
+        print(f"could not verify the temp bridge was removed ({e}); check {REMOTE_PHP}")
+
+    if leftover is None:
+        return 1
+    print("temp script still on the server!" if leftover else "temp script removed")
     return 1 if leftover else 0
 
 

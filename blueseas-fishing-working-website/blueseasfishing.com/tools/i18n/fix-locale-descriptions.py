@@ -19,7 +19,7 @@ import os, re, sys, html as H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOCALES = ['es', 'fr', 'de', 'pt', 'ru', 'el', 'ar']
-SECTIONS = ['destinations', 'states', 'whats-biting', 'fish-size-charts', 'guides', '.']
+SECTIONS = ['destinations', 'states', 'whats-biting', 'fish-size-charts', 'guides', 'species', '.']
 MAXLEN = 155
 MINLEN = 70
 
@@ -154,7 +154,18 @@ def main():
                     lm = D.search(lh[:14000])
                     if not lm:
                         continue
-                    if lm.group(2).strip() != english_desc:
+                    # Exact equality with the CURRENT English original is the
+                    # strongest signal, but it is not sufficient on its own:
+                    # when an English page is regenerated with new wording its
+                    # mirrors keep the OLD English string, which then matches
+                    # nothing and slipped through this guard. Measured
+                    # 2026-12-06: 356 English pages (mostly the state
+                    # month pages) had drifted that way, leaving ~2,500 locale
+                    # mirrors with an English snippet under a translated title.
+                    # So accept either an exact match or a description that
+                    # still reads as English.
+                    local_desc = lm.group(2).strip()
+                    if local_desc != english_desc and not looks_english_only(local_desc):
                         skipped += 1
                         continue
 

@@ -100,7 +100,7 @@
         ['pez hueso','Albula vulpes','bonefish'],['Aleta roscada del Atlántico','Polydactylus octonemus','atlantic-threadfin'],['triple cola','Lobotes surinamensis','tripletail'],
         ['cobia','Rachycentron canadum','cobia'],['Pez espada del Atlántico','Chaetodipterus faber','atlantic-spadefish'],['Pez espada del Pacífico','Chaetodipterus zonatus','pacific-spadefish'],
         ['Pez aguja del Atlántico','Strongylura marina','atlantic-needlefish'],['Pez sabueso','Tylosurus crocodilus','houndfish'],['Alboroto','Hemiramphus brasiliensis','ballyhoo'],
-        ['Pez volador del Atlántico','Cheilopogon melanurus','atlantic-flyingfish'],['Pez volador de California','Cheilopogon pinnatibarbatus californicus','california-flyingfish'],['Salmonete rayado','Mugil cephalus','striped-mullet'],
+        ['Pez volador del Atlántico','Cheilopogon melanurus','atlantic-flyingfish'],['Pez volador de California','Cheilopogon pinnatibarbatus californicus','california-flyingfish'],['Striped Mullet','Mugil cephalus','striped-mullet'],
         ['salmonete blanco','Mugil curema','white-mullet'],['Lacha atlántica','Brevoortia tyrannus','atlantic-menhaden'],['Golfo Lacha','Brevoortia patronus','gulf-menhaden'],
         ['Sardina del Pacífico','Sardinops sagax','pacific-sardine'],['Sardina europea','Sardina pilchardus','european-pilchard'],['Anchoa del Norte','Engraulis mordax','northern-anchovy'],
         ['Arenque del Atlántico','Clupea harengus','atlantic-herring'],['Arenque del Pacífico','Clupea pallasii','pacific-herring'],['capelán','Mallotus villosus','capelin'],

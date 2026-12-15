@@ -33,8 +33,13 @@ CHECKS = [
     ("/ar/", "ok"),
     ("/sitemap.xml", "ok"),
     ("/robots.txt", "ok"),
+    # A state hub is a .html file, not a directory: /states/alabama/ and the
+    # extensionless /states/alabama both have to end on /states/alabama.html.
+    # This used to be listed as "denied", which asserted the 403 this change fixes.
+    ("/states/alabama/", "ok"),
+    ("/community/", "ok"),
+    ("/gallery/", "ok"),
     ("/guides/", "denied"),
-    ("/states/alabama/", "denied"),
     ("/assets/", "denied"),
     ("/ar/guides/", "denied"),
     ("/icons/", "denied"),

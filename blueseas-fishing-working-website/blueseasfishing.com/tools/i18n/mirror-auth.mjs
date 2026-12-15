@@ -24,6 +24,8 @@ import { LOCALES, TARGETS } from './config.mjs';
 import { transformPage } from './transform.mjs';
 import { localizeTripPlanner } from './localize-trip-planner.mjs';
 import { localizeMembersArea } from './localize-members-area.mjs';
+import { localizeFishId } from './localize-fish-id.mjs';
+import { applyAuthoritative } from './authoritative-apply.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -150,6 +152,13 @@ const MM = 'https://api.mymemory.translated.net/get';
 // re-runs keep the override instead of re-caching Google's English reply.
 const HAND = {
   'el\tStay on the Bite': 'Μείνετε στο δάγκωμα',
+  // MT answers Arabic "Brackish" with the same words as "Saltwater"
+  // (مياه مالحة), so the two categories became indistinguishable. The wording
+  // below is the one this site already publishes for brackish water on its own
+  // Arabic pages (e.g. /ar/states/alabama.html: "أنواع المياه المالحة والمياه
+  // قليلة الملوحة"), so it is reused rather than invented.
+  'ar\tBrackish': 'مياه قليلة الملوحة',
+  'ar\t(Brackish)': '(المياه قليلة الملوحة)',
 };
 // MyMemory raises the free daily cap from 1,000 to 50,000 segments when you
 // pass a contact email (documented at mymemory.translated.net/doc/usagelimits.php).
@@ -488,11 +497,32 @@ async function main() {
     const js = readFileSync(src, 'utf8');
     for (const l of targets) {
       throttled = false;
-      const out = await localizePack(js, l.code, caches[l.code]);
+      const out = applyAuthoritative(await localizePack(js, l.code, caches[l.code]), l.code);
       const dir = join(ROOT, l.code);
       if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, file), out, 'utf8');
       console.log(`  ✓ ${l.code}/${file}`);
+    }
+  }
+
+  // species-db*.js were just rewritten above, and the fish-ID card reads its
+  // hotspot fallbacks + UI strings from them-adjacent data. Re-derive both so
+  // the app cannot go stale or lose its localization. Offline except for the
+  // handful of new whole-sentence keys in gen-fish-id-ui. Runs only when the
+  // packs were actually touched, so --locale/--only stay cheap.
+  if (!DATA_ONLY && !ONLY && !ONLY_LOC) {
+    try {
+      const { execFileSync } = await import('node:child_process');
+      for (const script of ['fish-id-regions.mjs', 'fish-id-names.mjs', 'gen-fish-id-ui.mjs']) {
+        console.log(`\n  → ${script}`);
+        execFileSync(process.execPath, [join(HERE, script)], { cwd: ROOT, stdio: 'inherit' });
+      }
+      const lf = localizeFishId({ quiet: true });
+      if (!lf.ok) console.error('  ! fish-id app localization incomplete');
+      else console.log('  ✓ fish-id app localized for ' + lf.report.map((r) => r.code).join(' '));
+    } catch (e) {
+      console.error(`  ! fish-id refresh: ${e.message}`);
+      process.exit(1);
     }
   }
 

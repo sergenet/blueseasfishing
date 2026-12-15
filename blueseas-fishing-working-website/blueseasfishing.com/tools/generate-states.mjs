@@ -97,40 +97,82 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 const MONTH_ABBR = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, sept: 8, oct: 9, nov: 10, dec: 11 };
 const SEASON_SPANS = { spring: [2, 4], summer: [5, 7], fall: [8, 10], autumn: [8, 10], winter: [11, 1] };
 
+/* Words that turn a season string into a caveat instead of a window. */
+const AMBIGUOUS_SEASON = /varies|check |check\b|run-dependent|depends|region|weather|regulation/i;
+/* The same question asked of one clause, after the regional qualifier is
+ * stripped: does this clause state a window, or only a caveat? */
+const CAVEAT_CLAUSE = /\b(?:vary|varies|depends|check|regulation|weather|run-dependent)\b/i;
+
 function seasonMonths(season) {
   const s = String(season || '').toLowerCase();
-  if (!s || /varies|check |check\b|run-dependent|depends|region|weather|regulation/i.test(s)) return null;
+  if (!s) return null;
   const out = new Set();
   const addSpan = ([a, b]) => {
     if (a <= b) for (let i = a; i <= b; i++) out.add(i);
     else { for (let i = a; i < 12; i++) out.add(i); for (let i = 0; i <= b; i++) out.add(i); }
   };
-  if (/year-?round|all year/i.test(s)) {
-    const peak = s.match(/(spring|summer|fall|autumn|winter)\s*(?:\u2013|\u2014|-|to|through)\s*(?:early\s*|late\s*)?(spring|summer|fall|autumn|winter)/);
-    if (peak && /peak/i.test(s)) { addSpan([SEASON_SPANS[peak[1]][0], SEASON_SPANS[peak[2]][1]]); return out; }
-    for (let i = 0; i < 12; i++) out.add(i);
-    return out;
+  /** Read one concrete phrase into `out`; false when it carries no window. */
+  const read = (text) => {
+    const before = out.size;
+    if (/year-?round|all year/i.test(text)) {
+      const peak = text.match(/(spring|summer|fall|autumn|winter)\s*(?:\u2013|\u2014|-|to|through)\s*(?:early\s*|late\s*)?(spring|summer|fall|autumn|winter)/);
+      if (peak && /peak/i.test(text)) { addSpan([SEASON_SPANS[peak[1]][0], SEASON_SPANS[peak[2]][1]]); return out.size > before; }
+      for (let i = 0; i < 12; i++) out.add(i);
+      return true;
+    }
+    const range = text.match(/(spring|summer|fall|autumn|winter)\s*(?:\u2013|\u2014|-|to|through)\s*(?:early\s*|late\s*)?(spring|summer|fall|autumn|winter)/);
+    if (range) { addSpan([SEASON_SPANS[range[1]][0], SEASON_SPANS[range[2]][1]]); return true; }
+    let matched = false;
+    for (const [word, span] of Object.entries(SEASON_SPANS)) {
+      if (new RegExp(`\\b${word}\\b`, 'i').test(text)) { addSpan(span); matched = true; }
+    }
+    if (matched) return true;
+    const tokens = [...text.matchAll(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december)[a-z]*\b/gi)]
+      .map((m) => MONTH_ABBR[m[1].toLowerCase()]);
+    if (tokens.length >= 2) {
+      const [a, b] = [tokens[0], tokens[tokens.length - 1]];
+      if (a <= b) for (let i = a; i <= b; i++) out.add(i);
+      else { for (let i = a; i < 12; i++) out.add(i); for (let i = 0; i <= b; i++) out.add(i); }
+      return true;
+    }
+    if (tokens.length === 1) { out.add(tokens[0]); return true; }
+    return out.size > before;
+  };
+
+  // "Year-round" is a claim about the window itself; the sentence it usually
+  // shares with ('Often year-round; weather windows and depth matter') is about
+  // access. Reading the ambiguity guard first threw those away, which kept
+  // Atlantic cod, Pacific cod, haddock, pollock, lingcod, sablefish and both
+  // halibuts off every month table on the site despite being catchable all
+  // year. 'varies' is the one word that contradicts the claim, so it still wins.
+  if (/\byear-?round\b|\ball year\b/i.test(s) && !/varies/.test(s)) {
+    read(s);
+    return out.size ? out : null;
   }
-  const range = s.match(/(spring|summer|fall|autumn|winter)\s*(?:\u2013|\u2014|-|to|through)\s*(?:early\s*|late\s*)?(spring|summer|fall|autumn|winter)/);
-  if (range) { addSpan([SEASON_SPANS[range[1]][0], SEASON_SPANS[range[2]][1]]); return out; }
-  let matched = false;
-  for (const [word, span] of Object.entries(SEASON_SPANS)) {
-    if (new RegExp(`\\b${word}\\b`, 'i').test(s)) { addSpan(span); matched = true; }
+  if (!AMBIGUOUS_SEASON.test(s)) {
+    read(s);
+    return out.size ? out : null;
   }
-  if (matched) return out;
-  const tokens = [...s.matchAll(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december)[a-z]*\b/gi)]
-    .map((m) => MONTH_ABBR[m[1].toLowerCase()]);
-  if (tokens.length >= 2) {
-    const [a, b] = [tokens[0], tokens[tokens.length - 1]];
-    if (a <= b) for (let i = a; i <= b; i++) out.add(i);
-    else { for (let i = a; i < 12; i++) out.add(i); for (let i = 0; i <= b; i++) out.add(i); }
-    return out;
-  }
-  if (tokens.length === 1) out.add(tokens[0]);
+  // Qualified string: "Late Spring–Fall in many regions; varies by current /
+  // temperature", "Autumn–winter (regional)". The qualifier describes local
+  // variation, not an unknown season, so a concrete leading clause still counts
+  // — but only a leading clause ('check local regs; best in spring' stays
+  // unparsed, because nothing there says when).
+  const lead = s.split(/;|\u2014|,/)[0]
+    .replace(/\([^)]*\bregional\b[^)]*\)/g, ' ')
+    .replace(/\bin (?:many|most|some|all) regions\b/g, ' ');
+  if (!lead.trim() || CAVEAT_CLAUSE.test(lead)) return null;
+  read(lead);
   return out.size ? out : null;
 }
 
-/** Months where the most of a state's species are in season (>=60% of peak, floor 3). */
+/** Months the state page features as "best months": the peak share (>=60% of
+ *  peak, floor 3). This is a display of the strongest months, NOT the gate for
+ *  state × month pages — those are written for every month with MIN_SPECIES (3)
+ *  or more species in season, which is what gives December–February their
+ *  pages in California, Massachusetts, Oregon and Washington. Keeping the 60%
+ *  rule here and the absolute floor at the page gate is deliberate: one answers
+ *  "when is it best", the other answers "when is anything on". */
 function bestMonths(list) {
   const counts = new Array(12).fill(0);
   for (const s of list) {
@@ -205,7 +247,11 @@ const KEYWORDS = [
   [/outer banks|hatteras|carolina sounds/i, ['NC']],
   [/\bcarolinas?\b/i, ['NC', 'SC']],
   [/santee/i, ['SC']],
-  [/gulf of mexico|gulf coast\b|gulf \(fl\b|\bgulf\b|venice|louisiana marsh|laguna madre/i, ['FL', 'TX', 'LA', 'AL', 'MS']],
+  // "gulf" on its own is not the Gulf of Mexico: Gulf of Maine, Gulf of Alaska,
+  // Gulf Stream and Hauraki Gulf (NZ) all matched the old \bgulf\b branch and put
+  // cod, pollock, sablefish and New Zealand reef fish on the Gulf-coast state
+  // pages. The remaining branches name a Gulf-coast habitat explicitly.
+  [/gulf of mexico|gulf coast\b|gulf \(fl\b|gulf (?:beaches|wrecks|oil rigs|drift lines|coastal)\b|venice|louisiana marsh|laguna madre/i, ['FL', 'TX', 'LA', 'AL', 'MS']],
   [/florida/i, ['FL']],
   [/great lakes/i, ['MI', 'WI', 'MN', 'IL', 'IN', 'OH', 'PA', 'NY']],
   [/puget sound|columbia river|pacific northwest/i, ['WA', 'OR']],

@@ -15,6 +15,7 @@
 
 require_once __DIR__ . '/db-config.php';
 require_once __DIR__ . '/smtp-relay.php';
+require_once __DIR__ . '/pending-sweep.php';
 header('Content-Type: application/json; charset=utf-8');
 
 function wOut(bool $ok, $value = null, int $status = 200): void {
@@ -54,6 +55,10 @@ const MONTH_ALIASES = ['jan'=>1,'january'=>1,'feb'=>2,'february'=>2,'mar'=>3,'ma
     'may'=>5,'jun'=>6,'june'=>6,'jul'=>7,'july'=>7,'aug'=>8,'august'=>8,
     'sep'=>9,'sept'=>9,'september'=>9,'oct'=>10,'october'=>10,'nov'=>11,'november'=>11,'dec'=>12,'december'=>12];
 const SEASON_RANGE = ['spring'=>[3,5],'summer'=>[6,8],'fall'=>[9,11],'autumn'=>[9,11],'winter'=>[12,2]];
+
+/* Reported by the status endpoint so a deploy can be proven live rather than
+ * assumed: the file has been uploaded to a tree that was not the serving one. */
+const BSF_BRIEF_BUILD = '2026-11-24-dryrun';
 
 function monthsFor(?string $text): ?array {
     $s = strtolower((string)$text);
@@ -211,7 +216,7 @@ function briefHtml(array $rows, string $regionLabel, string $weekLabel, string $
         '<table style="width:100%;border-collapse:collapse;font-size:15px">' .
         '<tr style="text-align:left"><th style="padding:8px 10px">Target species</th><th style="padding:8px 10px">Baits &amp; lures</th><th style="padding:8px 10px">Season</th></tr>' .
         $items . '</table>' .
-        '<p style="margin-top:16px"><a href="https://www.blueseasfishing.com/trip-planner.html">Build a full printable trip plan →</a></p>' .
+        '<p style="margin-top:18px"><a href="https://www.blueseasfishing.com/trip-planner.html" style="display:inline-block;background:#0369a1;color:#fff;border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:14px">Build a full printable trip plan →</a></p>' .
         '<p style="color:#94a3b8;font-size:12px">You receive this because you opted in on Blue Seas Fishing. ' .
         '<a href="' . e($unsubUrl) . '">Unsubscribe</a></p></div>';
 }
@@ -226,6 +231,9 @@ if ($expected === '' || $key === '' || !hash_equals($expected, $key)) wOut(false
 
 try {
     $db = bsfDb();
+    /* A dead mailbox rejects the weekly brief exactly as it rejects the monthly
+     * issue, so both senders share the suppression list. */
+    bsfEnsureSuppressions($db);
     $db->exec("CREATE TABLE IF NOT EXISTS brief_send_log (
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
         week VARCHAR(16) NOT NULL,
@@ -253,6 +261,16 @@ try {
         UNIQUE KEY uq_brief_token (unsubscribe_token),
         KEY ix_brief_region_status (region, status)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    /* Retire unconfirmed signups whose link has expired (see pending-sweep.php),
+     * so the pending count and the weekly health alert stay meaningful. */
+    try {
+        bsfExpirePending($db, 'weekly_brief_subscribers');
+    } catch (Throwable $e) {
+        error_log('weekly-brief-cron pending sweep: ' . $e->getMessage());
+    }
+    /* Drop retirement-log rows older than a year (see pending-sweep.php). */
+    bsfPruneSweepLog($db);
 
     $speciesPath = siteData('assets/data/species.json');
     $regionsPath = siteData('assets/data/brief-regions.json');
@@ -294,13 +312,33 @@ try {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         $progress = $db->prepare("SELECT region, recipients, last_id FROM brief_send_log WHERE week=?");
         $progress->execute([$week]);
-        wOut(true, ['subscribers' => $subs, 'week' => $week, 'batch_size' => $batch,
-            'transport' => $transport,
+        /* active minus suppressed: what the next brief will actually reach */
+        $sendable = (int)$db->query("SELECT COUNT(*) FROM weekly_brief_subscribers b
+            WHERE b.status='active'
+              AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = b.email)")->fetchColumn();
+        /* Unconfirmed signups: never mailed, but a jump in this number is the
+         * only visible sign that a bot has found the signup form. */
+        $pending = (int)$db->query("SELECT COUNT(*) FROM weekly_brief_subscribers WHERE status='pending'")->fetchColumn();
+        $pendingOldest = $db->query("SELECT DATEDIFF(NOW(), MIN(confirm_sent_at)) FROM weekly_brief_subscribers
+            WHERE status='pending'")->fetchColumn();
+        /* Retirements in the last 7 days: the weekly watchdog compares this run
+         * to run, so an abandoned-signup wave shows up as a number that moved. */
+        $retired7 = bsfRetiredRecently($db, 'weekly_brief_subscribers', 7);
+        wOut(true, ['subscribers' => $subs, 'sendable' => $sendable, 'pending' => $pending,
+            'pending_oldest_days' => $pendingOldest === null ? null : (int)$pendingOldest,
+            'retired_7d' => $retired7,
+            'week' => $week, 'batch_size' => $batch,
+            'transport' => $transport, 'build' => BSF_BRIEF_BUILD,
             'progress' => $progress->fetchAll()]);
     }
 
     /* -------- send one batch across regions, resumable -------- */
-    $sent = 0; $failed = 0; $touchedRegions = [];
+    /* POST &dry=1 walks a whole batch — query, brief build, log write — with the
+     * sends skipped and the log write rolled back. It is the only way to see why
+     * a batch fails without mailing everyone, so keep it. */
+    $dry = ($_GET['dry'] ?? '') === '1';
+    if ($dry) $db->beginTransaction();
+    $sent = 0; $failed = 0; $touchedRegions = []; $errors = [];
     foreach ($regionDefs as $def) {
         $regionKey = $def['key'] ?? '';
         if ($regionKey === '') continue;
@@ -310,8 +348,10 @@ try {
         $log = $st->fetch();
         $lastId = (int)($log['last_id'] ?? 0);
 
-        $st = $db->prepare("SELECT id, email, unsubscribe_token FROM weekly_brief_subscribers
-                            WHERE status='active' AND region=? AND id > ? ORDER BY id ASC LIMIT " . $batch);
+        $st = $db->prepare("SELECT b.id, b.email, b.unsubscribe_token FROM weekly_brief_subscribers b
+                            WHERE b.status='active' AND b.region=? AND b.id > ?
+                              AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = b.email)
+                            ORDER BY b.id ASC LIMIT " . $batch);
         $st->execute([$regionKey, $lastId]);
         $rows = $st->fetchAll();
         if (!$rows) continue;
@@ -322,11 +362,23 @@ try {
         foreach ($rows as $sub) {
             $unsub = 'https://www.blueseasfishing.com/api/brief-subscribe.php?action=unsubscribe&token=' . $sub['unsubscribe_token'];
             $html = briefHtml($brief, $def['label'] ?? $regionKey, $weekLabel, $unsub);
-            if ($apiKey !== '' && !bsfSmtpReady()) [$code, $err] = sendViaSendgrid($apiKey, $sub['email'], $subject, $html, $fromEmail, $fromName);
-            else [$code, $err] = sendViaMail($sub['email'], $subject, $html, $fromEmail, $fromName);
-            if ($code >= 200 && $code < 300) { $sent++; $done++; }
-            else { $failed++; error_log("weekly-brief send failed {$sub['email']} [$code] $err"); }
             $maxId = max($maxId, (int)$sub['id']);
+            if ($dry) { $done++; continue; }
+            /* One unusable address must not abort the batch: without this the
+             * thrower stops every later subscriber too, and because no cursor is
+             * written the same failure repeats every week. */
+            try {
+                if ($apiKey !== '' && !bsfSmtpReady()) [$code, $err] = sendViaSendgrid($apiKey, $sub['email'], $subject, $html, $fromEmail, $fromName);
+                else [$code, $err] = sendViaMail($sub['email'], $subject, $html, $fromEmail, $fromName);
+            } catch (Throwable $e) {
+                $code = 0; $err = get_class($e) . ': ' . $e->getMessage();
+            }
+            if ($code >= 200 && $code < 300) { $sent++; $done++; }
+            else {
+                $failed++;
+                error_log("weekly-brief send failed {$sub['email']} [$code] $err");
+                if (count($errors) < 5) $errors[] = $sub['email'] . ': ' . ($code ?: 'throw') . ' ' . $err;
+            }
         }
 
         $up = $db->prepare("INSERT INTO brief_send_log (week, region, recipients, last_id)
@@ -340,15 +392,20 @@ try {
     $left = 0;
     foreach ($regionDefs as $def) {
         $regionKey = $def['key'] ?? '';
-        $st = $db->prepare("SELECT COUNT(*) FROM weekly_brief_subscribers
-                            WHERE status='active' AND region=? AND id > COALESCE((SELECT last_id FROM brief_send_log WHERE week=? AND region=?),0)");
+        $st = $db->prepare("SELECT COUNT(*) FROM weekly_brief_subscribers b
+                            WHERE b.status='active' AND b.region=? AND b.id > COALESCE((SELECT last_id FROM brief_send_log WHERE week=? AND region=?),0)
+                              AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = b.email)");
         $st->execute([$regionKey, $week, $regionKey]);
         $left += (int)$st->fetchColumn();
     }
 
-    wOut(true, ['sent' => $sent, 'failed' => $failed, 'week' => $week,
-        'remaining' => $left, 'complete' => $left === 0, 'regions' => $touchedRegions]);
+    if ($dry) $db->rollBack();
+    wOut(true, ['sent' => $sent, 'failed' => $failed, 'week' => $week, 'dry' => $dry,
+        'remaining' => $left, 'complete' => $left === 0, 'regions' => $touchedRegions,
+        'errors' => $errors]);
 } catch (Throwable $e) {
     error_log('Blue Seas weekly-brief failure: ' . $e->getMessage());
-    wOut(false, 'Service temporarily unavailable', 500);
+    /* The only caller is the key-holder, so the reason belongs in the response:
+     * a bare "temporarily unavailable" is what hid a three-week outage. */
+    wOut(false, 'Service temporarily unavailable: ' . get_class($e) . ': ' . $e->getMessage(), 500);
 }

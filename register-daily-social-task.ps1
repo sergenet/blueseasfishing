@@ -8,8 +8,12 @@ $ErrorActionPreference = 'Stop'
 $taskName = 'BlueSeas Daily Social Poster'
 $taskXml = Join-Path $env:TEMP 'bsf-daily-social-task.xml'
 
-# 1) Base task: daily at 08:30 AM
-schtasks /Create /TN $taskName /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\blueseasfishing\run-daily-social.ps1" /SC DAILY /ST 08:30 /F | Out-Null
+# 1) Base task: daily at 08:30 AM (windowless via pythonw.exe + run-hidden.py)
+$pyw = (Get-Command pythonw.exe -ErrorAction SilentlyContinue).Source
+if (-not $pyw) { $pyw = 'C:\Users\Serge\AppData\Local\Programs\Python\Python311\pythonw.exe' }
+$runner = 'C:\Projects\BlueSeasFishing-Website\blueseasfishing\unified-control-room\run-hidden.py'
+$tr = "`"$pyw`" `"$runner`" -- powershell.exe -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File `"C:\blueseasfishing\run-daily-social.ps1`""
+schtasks /Create /TN $taskName /TR $tr /SC DAILY /ST 08:30 /F | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "schtasks create failed" }
 
 # 2) Export the task XML, enable StartWhenAvailable (run ASAP if machine was asleep/off), re-import

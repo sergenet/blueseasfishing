@@ -50,6 +50,8 @@ session_set_cookie_params([
   'httponly' => true,
   'samesite' => 'Lax'
 ]);
+/* Keep a signed-in session alive for 8 idle hours (host default is 24 min). */
+ini_set('session.gc_maxlifetime', '28800');
 session_name('bsf_sess');
 session_start();
 
@@ -215,7 +217,7 @@ try {
       "SELECT t.id, t.title, t.created_at, u.name AS author_name,
               (SELECT COUNT(*) FROM forum_posts p WHERE p.topic_id = t.id) AS replies,
               (SELECT MAX(p2.created_at) FROM forum_posts p2 WHERE p2.topic_id = t.id) AS last_activity
-       FROM forum_topics t JOIN users u ON u.id = t.user_id
+       FROM forum_topics t LEFT JOIN users u ON u.id = t.user_id
        WHERE t.category_id = ?
        ORDER BY COALESCE(last_activity, t.created_at) DESC, t.id DESC
        LIMIT 200"
@@ -235,7 +237,7 @@ try {
     if (!$meta) j(false, 'Topic not found', 404);
     $st = db()->prepare(
       "SELECT p.id, p.body, p.created_at, u.name AS author_name
-       FROM forum_posts p JOIN users u ON u.id = p.user_id
+       FROM forum_posts p LEFT JOIN users u ON u.id = p.user_id
        WHERE p.topic_id = ? ORDER BY p.id ASC LIMIT 500"
     );
     $st->execute([$topic]);

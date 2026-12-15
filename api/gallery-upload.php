@@ -2,6 +2,7 @@
 // api/gallery-upload.php — member-only photo/video upload (pending review)
 
 require_once __DIR__ . '/db-config.php';
+require_once __DIR__ . '/api-i18n.php';
 const ORIGIN  = 'https://www.blueseasfishing.com';
 
 const MAX_IMAGE_BYTES   = 6 * 1024 * 1024;    // 6 MB photo
@@ -18,6 +19,7 @@ header("Access-Control-Allow-Headers: Content-Type");
 header("Access-Control-Allow-Methods: POST, OPTIONS");
 if ($_SERVER['REQUEST_METHOD']==='OPTIONS'){ http_response_code(204); exit; }
 header('Content-Type: application/json; charset=utf-8');
+$lang = apiRequestLang();
 
 function j($ok,$data=null,$code=200){ http_response_code($code); echo json_encode($ok?['ok'=>true,'data'=>$data]:['ok'=>false,'error'=>$data],JSON_UNESCAPED_SLASHES); exit; }
 
@@ -106,15 +108,17 @@ function bsfVideoDurationSeconds(string $path): ?float {
 }
 
 $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off');
+/* Keep a signed-in session alive for 8 idle hours (host default is 24 min). */
+ini_set('session.gc_maxlifetime', '28800');
 session_name('bsf_sess');
 session_set_cookie_params(['path'=>'/','secure'=>$secure,'httponly'=>true,'samesite'=>'Lax']);
 session_start();
-if (!isset($_SESSION['uid'])) j(false,'Not logged in',401);
+if (!isset($_SESSION['uid'])) j(false, apiT('Not logged in', $lang), 401);
 $uid = (int)$_SESSION['uid'];
 
 try{
   $pdo = bsfDb();
-} catch(Throwable $e){ j(false,'DB connection failed',500); }
+} catch(Throwable $e){ j(false, apiT('DB connection failed', $lang), 500); }
 
 /* The media columns are added by migrate-gallery-media.py. If that has not
    run yet, refuse videos instead of silently storing a row the admin page
@@ -125,15 +129,15 @@ try {
                        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'gallery_submissions'");
   $st->execute();
   foreach ($st as $r) $cols[strtolower($r['COLUMN_NAME'])] = true;
-} catch (Throwable $e) { j(false,'Gallery is unavailable',500); }
+} catch (Throwable $e) { j(false, apiT('Gallery is unavailable', $lang), 500); }
 $hasMediaCols = isset($cols['media_type']);
 
 $file = $_FILES['image'] ?? null;
 if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
   if ($file && in_array($file['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
-    j(false,'File too large for the server',413);
+    j(false, apiT('File too large for the server', $lang), 413);
   }
-  j(false,'A photo or video is required',422);
+  j(false, apiT('A photo or video is required', $lang), 422);
 }
 
 $species  = trim($_POST['species'] ?? '');
@@ -147,7 +151,7 @@ if ($fh) { $head = (string)fread($fh, 16); fclose($fh); }
 $isVideo = strlen($head) >= 12 && substr($head, 4, 4) === 'ftyp';
 $nameExt = strtolower(pathinfo((string)($file['name'] ?? ''), PATHINFO_EXTENSION));
 $looksVideo = in_array($nameExt, ['mp4', 'mov', 'm4v'], true);
-if (!$isVideo && $looksVideo) j(false,'That file is not a readable MP4 or MOV clip',422);
+if (!$isVideo && $looksVideo) j(false, apiT('That file is not a readable MP4 or MOV clip', $lang), 422);
 
 $ym = date('Y/m');
 $baseDir = $_SERVER['DOCUMENT_ROOT'].'/uploads/gallery/'.$ym;
@@ -158,15 +162,15 @@ $duration = null;
 $mediaType = 'image';
 
 if ($isVideo) {
-  if (!$hasMediaCols) j(false,'Video uploads are not enabled yet',503);
-  if ($file['size'] > MAX_VIDEO_BYTES) j(false,'Video too large (max 25MB)',413);
+  if (!$hasMediaCols) j(false, apiT('Video uploads are not enabled yet', $lang), 503);
+  if ($file['size'] > MAX_VIDEO_BYTES) j(false, apiT('Video too large (max 25MB)', $lang), 413);
 
   $duration = bsfVideoDurationSeconds($tmp);
   if ($duration === null) {
-    j(false,'Could not read the video length. Re-save it as a standard MP4 and try again.',422);
+    j(false, apiT('Could not read the video length. Re-save it as a standard MP4 and try again.', $lang), 422);
   }
   if ($duration > MAX_VIDEO_SECONDS + 0.5) {
-    j(false,'Video is ' . number_format($duration, 1) . 's — the limit is 15 seconds',422);
+    j(false, str_replace('{d}', number_format($duration, 1), apiT('Video is {d}s — the limit is 15 seconds', $lang)), 422);
   }
 
   // Brand at bytes 8-11 tells QuickTime apart from ISO MP4.
@@ -177,17 +181,17 @@ if ($isVideo) {
   $mediaType = 'video';
 } else {
   $info = getimagesize($tmp);
-  if (!$info) j(false,'Invalid image',422);
+  if (!$info) j(false, apiT('Invalid image', $lang), 422);
   $mime = $info['mime'];
   $ext = ($mime==='image/jpeg'?'jpg':($mime==='image/png'?'png':($mime==='image/webp'?'webp':'')));
-  if (!$ext) j(false,'Only JPG, PNG, or WEBP allowed',422);
-  if ($file['size'] > MAX_IMAGE_BYTES) j(false,'Image too large (max 6MB)',413);
+  if (!$ext) j(false, apiT('Only JPG, PNG, or WEBP allowed', $lang), 422);
+  if ($file['size'] > MAX_IMAGE_BYTES) j(false, apiT('Image too large (max 6MB)', $lang), 413);
 
   $fullPath = $baseDir.'/'.$basename.'.'.$ext;
   $thumbPath= $baseDir.'/'.$basename.'-thumb.'.$ext;
 }
 
-if (!move_uploaded_file($tmp, $fullPath)) j(false,'Failed to save the upload',500);
+if (!move_uploaded_file($tmp, $fullPath)) j(false, apiT('Failed to save the upload', $lang), 500);
 
 // Create a small thumb (max 640px) — photos only.
 if ($mediaType === 'image') {
@@ -235,11 +239,11 @@ try {
   @unlink($fullPath);
   if ($thumbPath !== $fullPath) @unlink($thumbPath);
   error_log('Blue Seas gallery upload insert: ' . $e->getMessage());
-  j(false,'Could not save the upload',500);
+  j(false, apiT('Could not save the upload', $lang), 500);
 }
 
 j(true, [
-  'message' => $mediaType === 'video' ? 'Video uploaded; pending review' : 'Uploaded; pending review',
+  'message' => apiT($mediaType === 'video' ? 'Video uploaded; pending review' : 'Uploaded; pending review', $lang),
   'type' => $mediaType,
   'duration' => $dur,
 ]);

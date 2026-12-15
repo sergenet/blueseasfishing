@@ -103,6 +103,10 @@
         </div>
       </div>
 
+      <!-- Spike alerts and excluded-traffic notes, injected by JavaScript -->
+      <div id="dataAlerts" class="data-alerts" hidden></div>
+      <div id="dataNotes" class="data-notes" hidden></div>
+
     <!-- Site Tabs Selector -->
     <div class="site-nav" id="siteNav">
       <!-- Injected by JavaScript -->
@@ -146,6 +150,18 @@
         <div class="kpi-subtext" id="kpiGrowthSub">vs Previous Period</div>
       </div>
     </div>
+
+    <!-- Newsletter list health (Blue Seas only). Aggregate counts written into the
+         snapshot by sync-ga4.py: no addresses are ever published, and the panel
+         only renders after the PIN unlock like everything else here. -->
+    <section class="newsletter-section" id="newsletterPanel" hidden>
+      <div class="nl-header">
+        <h2>Newsletter list health · Blue Seas Fishing</h2>
+        <span class="nl-stamp" id="newsletterStamp"></span>
+      </div>
+      <div class="nl-grid" id="newsletterGrid"></div>
+      <p class="nl-note" id="newsletterNote"></p>
+    </section>
 
     <!-- Multi-Line Chart -->
     <div class="chart-section">

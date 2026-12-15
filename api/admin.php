@@ -22,6 +22,7 @@
  */
 
 require_once __DIR__ . '/db-config.php';
+require_once __DIR__ . '/pending-sweep.php';
 
 /* reuse the same .env loader + key check as newsletter-cron.php */
 function bsfEnv(string $name): string {
@@ -613,13 +614,60 @@ $unsub  = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE sta
 $last30 = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='active' AND created_at >= NOW() - INTERVAL 30 DAY")->fetchColumn();
 $prev30 = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='active' AND created_at >= NOW() - INTERVAL 60 DAY AND created_at < NOW() - INTERVAL 30 DAY")->fetchColumn();
 
+/* List health, i.e. what the totals above cannot show. Unconfirmed rows are
+ * signups that never clicked the confirmation link: they are never mailed, so
+ * they are neither good news nor list damage. Retired is the same population
+ * once its 14-day link expired (api/pending-sweep.php removes and tallies it).
+ * Suppressed addresses hard-bounced, which is why active minus suppressed is the
+ * only number that predicts what the next issue actually reaches. */
+$suppressed = 0;
+$sendable = $active;
+$pending = 0;
+$pendingOldest = null;
+$retired30 = 0;
+try {
+    $suppressed = (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn();
+    $sendable = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
+        WHERE s.status='active'
+          AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)")->fetchColumn();
+    $pending = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='pending'")->fetchColumn();
+    $p = $db->query("SELECT DATEDIFF(NOW(), MIN(confirm_sent_at)) FROM newsletter_subscribers
+        WHERE status='pending'")->fetchColumn();
+    $pendingOldest = $p === null ? null : (int)$p;
+    $retired30 = bsfRetiredRecently($db, 'newsletter_subscribers');
+} catch (Throwable $e) { /* suppressions table not created yet on a fresh DB */ }
+
 $byState = $db->query("SELECT COALESCE(NULLIF(state_slug,''),'(no state)') s, COUNT(*) n
                        FROM newsletter_subscribers WHERE status='active' GROUP BY s ORDER BY n DESC")->fetchAll();
 $bySource = $db->query("SELECT source, COUNT(*) n FROM newsletter_subscribers WHERE status='active'
                         GROUP BY source ORDER BY n DESC")->fetchAll();
 $rows = $db->query("SELECT email, status, state_slug, source, created_at
                     FROM newsletter_subscribers ORDER BY created_at DESC LIMIT 500")->fetchAll();
-$sends = $db->query("SELECT stamp, issue, recipients, sent_at FROM newsletter_send_log ORDER BY sent_at DESC LIMIT 6")->fetchAll();
+bsfEnsureSendLogColumns($db);
+/* Per-issue history, so delivered / failed / retired can be compared across
+ * sends instead of being read once in the report email. `retired` is the sweep
+ * log for that stamp's month: expired unconfirmed signups, i.e. list hygiene
+ * around the send rather than a send outcome. */
+$history = [];
+try {
+    $history = $db->query("SELECT l.stamp, l.issue, l.recipients, l.failed, l.unreached, l.sent_at,
+            COALESCE((SELECT SUM(r.retired) FROM newsletter_signup_retirements r
+                      WHERE DATE_FORMAT(r.retired_at,'%Y-%m') = l.stamp), 0) AS retired
+        FROM newsletter_send_log l ORDER BY l.sent_at DESC LIMIT 12")->fetchAll();
+} catch (Throwable $e) { /* no send log yet */ }
+
+/* Per-day retirement tallies behind each row's sparkline. One grouped query:
+ * the log is a handful of aggregate rows, never addresses. */
+$retiredByMonth = [];
+try {
+    $byDay = $db->query("SELECT DATE_FORMAT(retired_at,'%Y-%m') m, DAY(retired_at) d, SUM(retired) n
+        FROM newsletter_signup_retirements
+        WHERE retired_at >= NOW() - INTERVAL 12 MONTH
+        GROUP BY m, d")->fetchAll();
+    foreach ($byDay as $r) {
+        $retiredByMonth[$r['m']][(int)$r['d']] = (int)$r['n'];
+    }
+} catch (Throwable $e) { /* no retirement log yet */ }
 
 /* ====== Members (users table) — each block defensive so one missing
    column/table never takes down the whole dashboard. ====== */
@@ -750,6 +798,42 @@ function stateName(?string $slug): string {
     if ($s === '') return '—';
     return ucfirst(str_replace('-', ' ', $s));
 }
+
+/**
+ * Inline bar sparkline for one issue's month: one bar per day, height scaled to
+ * that month's busiest day. The total alone cannot say whether retirements
+ * arrived as one burst or trickled all month; the shape can. Hand-rolled SVG on
+ * purpose — this page has no chart library and should not grow one.
+ */
+function bsfSparkline(array $byDay, string $stamp): string {
+    $parts = explode('-', $stamp);
+    $year = (int)($parts[0] ?? 0);
+    $month = (int)($parts[1] ?? 0);
+    $days = ($year > 0 && $month >= 1 && $month <= 12) ? (int)date('t', mktime(0, 0, 0, $month, 1, $year)) : 30;
+    $days = max(1, min(31, $days));
+
+    $max = 0;
+    for ($d = 1; $d <= $days; $d++) $max = max($max, (int)($byDay[$d] ?? 0));
+
+    $barW = 3.0;
+    $gap = 1.0;
+    $height = 16.0;
+    $width = round($days * ($barW + $gap) - $gap);
+    $svg = '<svg class="spark" width="' . $width . '" height="' . $height . '" viewBox="0 0 ' . $width . ' ' . $height
+         . '" role="img" aria-label="Retirements by day">'
+         . '<line x1="0" y1="' . ($height - 0.5) . '" x2="' . $width . '" y2="' . ($height - 0.5)
+         . '" stroke="#e2e8f0" stroke-width="1"/>';
+    for ($d = 1; $d <= $days; $d++) {
+        $value = (int)($byDay[$d] ?? 0);
+        if ($value <= 0) continue;
+        $barH = $max > 0 ? max(1.5, ($value / $max) * ($height - 2)) : 0;
+        $x = ($d - 1) * ($barW + $gap);
+        $svg .= '<rect x="' . round($x, 1) . '" y="' . round($height - $barH, 1) . '" width="' . $barW
+              . '" height="' . round($barH, 1) . '" rx="0.5" fill="#1d4ed8">'
+              . '<title>Day ' . $d . ': ' . $value . ' retired</title></rect>';
+    }
+    return $svg . '</svg>';
+}
 $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
 ?>
 <!doctype html>
@@ -833,6 +917,10 @@ $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
     <div class="card"><div class="num"><?= $active ?></div><div class="lbl">Active subscribers</div></div>
     <div class="card"><div class="num"><?= $last30 ?></div><div class="lbl">Joined last 30 days</div><?= $growth !== null ? '<span class="up">'.($growth>=0?'+':'').$growth.'% vs prior 30d</span>' : '' ?></div>
     <div class="card"><div class="num"><?= $unsub ?></div><div class="lbl">Unsubscribed (all time)</div></div>
+    <div class="card"><div class="num"><?= $suppressed ?></div><div class="lbl">Suppressed (hard bounces)</div></div>
+    <div class="card"><div class="num"><?= $sendable ?></div><div class="lbl">Sendable now</div></div>
+    <div class="card"><div class="num"><?= $pending ?></div><div class="lbl">Unconfirmed<?= $pendingOldest !== null ? ' · oldest ' . $pendingOldest . 'd' : '' ?></div></div>
+    <div class="card"><div class="num"><?= $retired30 ?></div><div class="lbl">Retired (30 days)</div></div>
   </div>
 
   <h2>Add member</h2>
@@ -1043,17 +1131,28 @@ $growth = $prev30 > 0 ? round((($last30 - $prev30) / $prev30) * 100) : null;
     <?php endforeach; ?>
   </table>
 
-  <h2>Recent newsletter sends</h2>
+  <h2>Issue history</h2>
   <table>
-    <?php if (!$sends): ?><tr><td class="sub">No sends yet.</td></tr><?php endif; ?>
-    <?php foreach ($sends as $r): ?>
+    <tr><th>Issue</th><th>Delivered</th><th>Failed</th><th>Not reached</th><th>Retired that month</th><th>Sent</th></tr>
+    <?php if (!$history): ?><tr><td class="sub" colspan="6">No sends logged yet.</td></tr><?php endif; ?>
+    <?php foreach ($history as $r): ?>
     <tr>
       <td><?= h($r['stamp']) ?> · <?= h($r['issue']) ?></td>
-      <td><?= (int)$r['recipients'] ?> sent</td>
+      <td style="font-weight:700"><?= (int)$r['recipients'] ?></td>
+      <td style="color:<?= (int)$r['failed'] > 0 ? '#991b1b' : 'var(--muted)' ?>"><?= (int)$r['failed'] ?></td>
+      <td style="color:<?= (int)$r['unreached'] > 0 ? '#b45309' : 'var(--muted)' ?>;font-weight:<?= (int)$r['unreached'] > 0 ? '700' : '400' ?>"
+          title="Sendable addresses this issue never attempted - re-run the send to finish them"><?= (int)$r['unreached'] > 0 ? (int)$r['unreached'] . ' (partial)' : '0' ?></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-weight:600;min-width:18px"><?= (int)$r['retired'] ?></span>
+          <?= bsfSparkline($retiredByMonth[$r['stamp']] ?? [], (string)$r['stamp']) ?>
+        </div>
+      </td>
       <td style="text-align:right;color:var(--muted)"><?= h($r['sent_at']) ?></td>
     </tr>
     <?php endforeach; ?>
   </table>
+  <p class="sub">Delivered is what the transport accepted. Failures are logged with the address and error in api/error_log. Not reached is how many sendable subscribers the issue had not attempted when its last batch finished: 0 means the whole list was covered, a number in amber means the send stopped part-way and needs another run. Retired counts expired unconfirmed signups in that month, and the bars are those retirements per day (tallest day scaled to the row height) — a burst reads as one spike, a steady trickle as an even comb. Rows sent before the failure and not-reached tallies existed read 0.</p>
 
   <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px">
     <h2 style="margin:0">All subscribers (newest first)</h2>

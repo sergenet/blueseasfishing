@@ -436,7 +436,7 @@
   { name: "Белый Хек", slug: "white-hake", regions: ["Залив Мэн","Гранд Бэнкс (Нидерланды)","Новая Шотландия"], replace: 1 },
   { name: "Белый Марлин", slug: "white-marlin", regions: ["Внешние банки (NC)","Cancún (MX)","Кабо-Верде"] },
   { name: "Белая кефаль", slug: "white-mullet", regions: ["Mediterranean estuaries","Атлантическая Европа","Мексиканский залив","Australian estuaries"] },
-  { name: "Белый окунь", slug: "white-perch", regions: ["Чесапик (Мэриленд)","Река Гудзон (Нью-Йорк)","Санти Купер (Южная Каролина)"] },
+  { name: "Белый американский лаврак", slug: "white-perch", regions: ["Чесапик (Мэриленд)","Река Гудзон (Нью-Йорк)","Санти Купер (Южная Каролина)"] },
   { name: "Белый морской лещ", slug: "white-seabream", regions: ["Средиземноморская","Канарские острова","Мексиканский залив","Южная Атлантика (США)"] },
   { name: "Белый осетр", slug: "white-sturgeon", regions: ["Река Колумбия ниже Бонневиля (Орегон/Вашингтон)","Река Фрейзер (Британская Колумбия)","Река Снейк (Айдахо)"] },
   { name: "Белый присоска", slug: "white-sucker", regions: ["Mississippi system rivers","заливы Великих озёр","Southern reservoirs","European stillwaters"] },

@@ -242,7 +242,7 @@
     statusEl.className = '';
     if (!email) { statusEl.textContent = 'تم حفظ التفضيلات على هذا الجهاز.'; return; }
     statusEl.textContent = 'جارٍ الحفظ…';
-    var body = new URLSearchParams({ action:'subscribe', email: email, region: region.value, consent:'yes', source:'members-area' });
+    var body = new URLSearchParams({ action:'subscribe', email: email, region: region.value, consent:'yes', source:'members-area', lang: (document.documentElement.lang || 'en').slice(0, 2) });
     fetch('/api/brief-subscribe.php', { method:'POST', credentials:'include',
       headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
       .then(function(r){ return r.json(); })
@@ -279,7 +279,7 @@
     if (!email || email.indexOf('@') === -1) { statusEl.className='err'; statusEl.textContent = 'أدخل عنوان بريد إلكتروني صالحًا.'; return; }
     if (!consent) { statusEl.className='err'; statusEl.textContent = 'يرجى الموافقة على استلام النشرة الأسبوعية.'; return; }
     statusEl.textContent = 'جارٍ الاشتراك…';
-    var body = new URLSearchParams({ action:'subscribe', email: email, region: gateRegion.value, consent:'yes', source:'members-area-gate' });
+    var body = new URLSearchParams({ action:'subscribe', email: email, region: gateRegion.value, consent:'yes', source:'members-area-gate', lang: (document.documentElement.lang || 'en').slice(0, 2) });
     fetch('/api/brief-subscribe.php', { method:'POST', credentials:'include',
       headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
       .then(function(r){ return r.json(); })

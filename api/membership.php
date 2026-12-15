@@ -29,6 +29,8 @@ session_set_cookie_params([
   'httponly' => true,
   'samesite' => 'Lax'
 ]);
+/* Keep a signed-in session alive for 8 idle hours (host default is 24 min). */
+ini_set('session.gc_maxlifetime', '28800');
 session_name('bsf_sess');
 session_start();
 

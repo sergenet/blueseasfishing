@@ -67,7 +67,7 @@
 
   <div id="gate-brief" class="card" style="display:none;margin-top:14px">
     <h2 style="margin-top:0">Weekly Regional Bite Brief — free</h2>
-    <p class="muted">Not premium yet? Get the weekly bite brief by email anyway — what's biting in your region, straight from our 548-species database. One-click unsubscribe.</p>
+    <p class="muted">Not premium yet? Get the weekly bite brief by email anyway — what's biting in your region, straight from our 1129-species database. One-click unsubscribe.</p>
     <label for="gate-region">Region</label>
     <select id="gate-region"></select>
     <label for="gate-email">Email for the weekly brief</label>
@@ -94,7 +94,7 @@
 
     <div class="card">
       <h2 style="margin-top:0">Weekly Regional Bite Brief</h2>
-      <p class="muted">Generated live from our 548-species database for your region and the current month. Save your email to also get it in your inbox every week.</p>
+      <p class="muted">Generated live from our 1129-species database for your region and the current month. Save your email to also get it in your inbox every week.</p>
       <label for="region">Region</label>
       <select id="region"></select>
       <label for="email">Email for the weekly brief (optional)</label>
@@ -109,7 +109,7 @@
     <div class="grid">
       <div class="card">
         <h2 style="margin-top:0">Advanced Species Intel</h2>
-        <p class="muted">Deep dives across all 548 profiles: habitat, season windows, baits and hotspots.</p>
+        <p class="muted">Deep dives across all 1129 profiles: habitat, season windows, baits and hotspots.</p>
         <input id="intel-search" type="text" placeholder="Search a species — e.g. pike, snapper, perch" autocomplete="off">
         <div id="intel"></div>
       </div>
@@ -178,7 +178,7 @@
   function renderIntel(q){
     q = String(q||'').trim().toLowerCase();
     if (!q) {
-      intelEl.innerHTML = '<p class="muted" style="margin-top:10px">Start typing to search all 548 species.</p>';
+      intelEl.innerHTML = '<p class="muted" style="margin-top:10px">Start typing to search all 1129 species.</p>';
       return;
     }
     var hits = species.filter(function(s){ return s.name.toLowerCase().indexOf(q) !== -1 || (s.sci||'').toLowerCase().indexOf(q) !== -1; }).slice(0, 8);
@@ -244,7 +244,7 @@
     statusEl.className = '';
     if (!email) { statusEl.textContent = 'Preferences saved on this device.'; return; }
     statusEl.textContent = 'Saving…';
-    var body = new URLSearchParams({ action:'subscribe', email: email, region: region.value, consent:'yes', source:'members-area' });
+    var body = new URLSearchParams({ action:'subscribe', email: email, region: region.value, consent:'yes', source:'members-area', lang: (document.documentElement.lang || 'en').slice(0, 2) });
     fetch('/api/brief-subscribe.php', { method:'POST', credentials:'include',
       headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
       .then(function(r){ return r.json(); })
@@ -281,7 +281,7 @@
     if (!email || email.indexOf('@') === -1) { statusEl.className='err'; statusEl.textContent = 'Enter a valid email address.'; return; }
     if (!consent) { statusEl.className='err'; statusEl.textContent = 'Please agree to receive the weekly brief.'; return; }
     statusEl.textContent = 'Subscribing…';
-    var body = new URLSearchParams({ action:'subscribe', email: email, region: gateRegion.value, consent:'yes', source:'members-area-gate' });
+    var body = new URLSearchParams({ action:'subscribe', email: email, region: gateRegion.value, consent:'yes', source:'members-area-gate', lang: (document.documentElement.lang || 'en').slice(0, 2) });
     fetch('/api/brief-subscribe.php', { method:'POST', credentials:'include',
       headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
       .then(function(r){ return r.json(); })
@@ -332,5 +332,6 @@
 })();
 </script>
 <script src="/assets/js/nav-back.js?v=3" defer></script><script src="/branding.js?v=3" defer></script>
+  <script src="/assets/js/lang-switch.js?v=5" defer></script>
 </body>
 </html>

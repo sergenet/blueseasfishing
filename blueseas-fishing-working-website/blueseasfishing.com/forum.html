@@ -94,6 +94,10 @@
   <link rel="alternate" hreflang="el" href="https://www.blueseasfishing.com/el/forum.html">
   <link rel="alternate" hreflang="ar" href="https://www.blueseasfishing.com/ar/forum.html">
   <link rel="alternate" hreflang="x-default" href="https://www.blueseasfishing.com/forum.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Community Forum - BlueSeasFishing.com">
+  <meta property="og:description" content="Join our fishing community forum to share experiences, ask questions, and connect with fellow anglers.">
+  <meta property="og:url" content="https://www.blueseasfishing.com/forum.html">
   <meta property="og:image" content="https://www.blueseasfishing.com/images/deep-sea-marlin-trolling-fishing-action.jpg">
   <meta property="og:image:alt" content="Community Forum">
   <meta name="twitter:image" content="https://www.blueseasfishing.com/images/deep-sea-marlin-trolling-fishing-action.jpg">
@@ -322,6 +326,50 @@
 
   function setCrumb(html) { $('forum-crumb').innerHTML = html || ''; }
 
+  /* ---------- login / session helpers ---------- */
+  function syncLoginLinks() {
+    var next = encodeURIComponent((location.pathname || '/forum.html') + (location.hash || ''));
+    var ids = ['guest-cta', 'topics-guest', 'posts-guest'];
+    for (var i = 0; i < ids.length; i++) {
+      var box = $(ids[i]);
+      if (!box) continue;
+      var links = box.querySelectorAll('a');
+      if (links[0]) links[0].href = 'login.html?next=' + next + '#register';
+      if (links[1]) links[1].href = 'login.html?next=' + next;
+    }
+  }
+
+  /* Drafts survive the round trip through login.html after a 401. */
+  function saveDraft(key, obj) { try { sessionStorage.setItem(key, JSON.stringify(obj)); } catch (x) {} }
+  function readDraft(key) {
+    try { var v = sessionStorage.getItem(key); return v ? JSON.parse(v) : null; } catch (x) { return null; }
+  }
+  function clearDraft(key) { try { sessionStorage.removeItem(key); } catch (x) {} }
+
+  /* A POST returned 401 because the PHP session expired. Hide the form, keep
+     the typed text as a draft, show the guest buttons (pointing back to this
+     view) and put a clickable login link in the error message. */
+  function sessionExpired(formId, guestId, draftKey, draft) {
+    state.user = null;
+    if (draft) saveDraft(draftKey, draft);
+    $(formId).hidden = true;
+    syncLoginLinks();
+    var box = $(guestId);
+    box.hidden = false;
+    msgEl.className = 'forum-msg err';
+    msgEl.textContent = 'Your session has expired. Please log in again to post. ';
+    var links = box.querySelectorAll('a');
+    if (links[1]) {
+      var a = document.createElement('a');
+      a.href = links[1].getAttribute('href');
+      a.textContent = links[1].textContent;
+      a.style.fontWeight = '700';
+      a.style.textDecoration = 'underline';
+      msgEl.appendChild(a);
+    }
+    msgEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
   function api(action, params, method) {
     var url = API + '?action=' + encodeURIComponent(action);
     var opts = { credentials: 'include', method: method || 'GET' };
@@ -332,8 +380,16 @@
     } else if (params) {
       for (var p in params) url += '&' + encodeURIComponent(p) + '=' + encodeURIComponent(params[p]);
     }
-    return fetch(url, opts).then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw new Error(j.error || 'Request failed'); return j.data; });
+    return fetch(url, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || !j.ok) {
+          var err = new Error(j.error || 'Request failed');
+          err.status = r.status || 0;
+          throw err;
+        }
+        return j.data;
+      });
+    });
   }
 
   /* ---------- categories ---------- */
@@ -345,13 +401,13 @@
       state.categories = data.categories || [];
       var list = $('cat-list');
       if (!state.categories.length) {
-        list.innerHTML = '<div class="forum-empty">No categories yet.</div>';
+        list.innerHTML = '<div class="forum-empty">There are no categories yet.</div>';
       } else {
         list.innerHTML = state.categories.map(function (c) {
           return '<div class="card forum-row" data-cat="' + c.id + '" role="button" tabindex="0">' +
             '<div class="ficon"><i class="fas ' + esc(c.icon) + '"></i></div>' +
             '<div style="min-width:0"><h3>' + esc(c.name) + '</h3><p>' + esc(c.description) + '</p></div>' +
-            '<div class="counts"><strong>' + (+c.topics) + '</strong> topics · ' + (+c.posts) + ' posts</div>' +
+            '<div class="counts">Topics: <strong>' + (+c.topics) + '</strong> · Posts: <strong>' + (+c.posts) + '</strong></div>' +
             '</div>';
         }).join('');
         Array.prototype.forEach.call(list.querySelectorAll('[data-cat]'), function (el) {
@@ -369,7 +425,7 @@
   /* ---------- topics ---------- */
   function loadTopics(catId) {
     showView('topics');
-    setCrumb('<a href="#/">← All categories</a>');
+    setCrumb('<a href="#/">← Back to all categories</a>');
     $('topics-loading').hidden = false;
     $('topics-wrap').hidden = true;
 
@@ -379,7 +435,7 @@
 
     Promise.all([
       api('topics', { cat: catId }),
-      state.user !== null || api('categories').then(function (d) { state.user = d.user; state.categories = d.categories || []; })
+      api('categories').then(function (d) { state.user = d.user; state.categories = d.categories || []; })
     ]).then(function (res) {
       var topics = res[0].topics || [];
       $('topics-loading').hidden = true;
@@ -389,13 +445,20 @@
       body.innerHTML = topics.map(function (t) {
         var last = t.last_activity || t.created_at;
         return '<tr><td><a href="#/topic/' + t.id + '">' + esc(t.title) + '</a>' +
-          '<div class="meta">by ' + esc(t.author_name || 'Member') + '</div></td>' +
+          '<div class="meta">Posted by ' + esc(t.author_name || 'Member') + '</div></td>' +
           '<td>' + Math.max(0, (+t.replies) - 1) + '</td>' +
           '<td class="meta">' + esc(fmtDate(last)) + '</td></tr>';
       }).join('');
       var signedIn = !!state.user;
       $('new-topic-form').hidden = !signedIn;
       $('topics-guest').hidden = signedIn;
+      if (signedIn) {
+        var draft = readDraft('bsf_forum_draft_new_' + catId);
+        if (draft) {
+          if (!$('nt-title').value) $('nt-title').value = draft.title || '';
+          if (!$('nt-body').value) $('nt-body').value = draft.body || '';
+        }
+      }
     }).catch(function (e) {
       $('topics-loading').hidden = true;
       $('topics-wrap').hidden = false;
@@ -406,13 +469,13 @@
   /* ---------- posts ---------- */
   function loadPosts(topicId) {
     showView('posts');
-    setCrumb('<a href="#/">← All categories</a>');
+    setCrumb('<a href="#/">← Back to all categories</a>');
     $('posts-loading').hidden = false;
     $('posts-list').hidden = true;
 
     Promise.all([
       api('posts', { topic: topicId }),
-      state.user !== null || api('categories').then(function (d) { state.user = d.user; })
+      api('categories').then(function (d) { state.user = d.user; })
     ]).then(function (res) {
       var data = res[0];
       $('posts-loading').hidden = true;
@@ -424,10 +487,14 @@
         return '<div class="forum-post"><div class="phead"><strong>' + esc(p.author_name || 'Member') + '</strong>' +
           '<span>' + esc(fmtDate(p.created_at)) + '</span></div>' +
           '<div class="pbody">' + esc(p.body) + '</div></div>';
-      }).join('') : '<div class="forum-empty">No posts yet.</div>';
+      }).join('') : '<div class="forum-empty">No messages yet.</div>';
       var signedIn = !!state.user;
       $('reply-form').hidden = !signedIn;
       $('posts-guest').hidden = signedIn;
+      if (signedIn) {
+        var draft = readDraft('bsf_forum_draft_topic_' + topicId);
+        if (draft && !$('rp-body').value) $('rp-body').value = draft.body || '';
+      }
       list.setAttribute('data-topic', topicId);
     }).catch(function (e) {
       $('posts-loading').hidden = true;
@@ -440,7 +507,7 @@
   /* ---------- posting ---------- */
   function busy(btn, on, label) {
     btn.disabled = on;
-    if (on) { btn.dataset.label = btn.textContent; btn.textContent = 'Posting…'; }
+    if (on) { btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
     else btn.textContent = btn.dataset.label || label;
   }
 
@@ -456,9 +523,14 @@
     api('new_topic', { cat: cat, title: title, body: body }, 'POST').then(function (d) {
       busy(btn, false);
       $('nt-title').value = ''; $('nt-body').value = '';
+      clearDraft('bsf_forum_draft_new_' + cat);
       showMsg('ok', 'Topic posted.');
       location.hash = '#/topic/' + d.topic_id;
-    }).catch(function (e) { busy(btn, false); showMsg('err', e.message); });
+    }).catch(function (e) {
+      busy(btn, false);
+      if (e.status === 401) return sessionExpired('new-topic-form', 'topics-guest', 'bsf_forum_draft_new_' + cat, { title: title, body: body });
+      showMsg('err', e.message);
+    });
   }
 
   function submitReply() {
@@ -466,14 +538,19 @@
     var body = $('rp-body').value.trim();
     var topic = (location.hash.match(/#\/topic\/(\d+)/) || [])[1];
     if (!topic) return showMsg('err', 'Missing topic.');
-    if (!body) return showMsg('err', 'Please write a reply.');
+    if (!body) return showMsg('err', 'Please write your reply.');
     busy(btn, true);
     api('reply', { topic: topic, body: body }, 'POST').then(function () {
       busy(btn, false);
       $('rp-body').value = '';
+      clearDraft('bsf_forum_draft_topic_' + topic);
       showMsg('ok', 'Reply posted.');
       loadPosts(topic);
-    }).catch(function (e) { busy(btn, false); showMsg('err', e.message); });
+    }).catch(function (e) {
+      busy(btn, false);
+      if (e.status === 401) return sessionExpired('reply-form', 'posts-guest', 'bsf_forum_draft_topic_' + topic, { body: body });
+      showMsg('err', e.message);
+    });
   }
 
   $('nt-submit').addEventListener('click', submitNewTopic);
@@ -482,6 +559,7 @@
   /* ---------- router ---------- */
   function route() {
     showMsg(null, '');
+    syncLoginLinks();
     var h = location.hash || '#/';
     var m;
     if (h === '#forum-rules') {

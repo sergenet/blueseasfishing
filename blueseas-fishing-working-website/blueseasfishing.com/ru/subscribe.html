@@ -205,6 +205,15 @@
   function save() { try { localStorage.setItem('bsf_subs_v1', JSON.stringify(state)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  // Runtime messages (localized per language)
+  var STR = {
+    subscribing: 'Подписка…',
+    failed: 'Подписка не удалась.',
+    inbox: 'Проверьте свой почтовый ящик для подтверждения.',
+    unavailable: 'Сервис временно недоступен.',
+    region: 'Пожалуйста, выберите свой регион.'
+  };
+
   function render() {
     var both = state.monthly && state.weekly;
     document.getElementById('done-both').hidden = !both;
@@ -275,20 +284,22 @@
     var email = document.getElementById('m-email').value.trim();
     var btn = e.currentTarget.querySelector('button');
     btn.disabled = true;
-    msg('m-msg', 'Subscribing…');
+    msg('m-msg', STR.subscribing);
     var body = new URLSearchParams({
       email: email,
       state: document.getElementById('m-state').value,
       consent: 'yes',
-      source: 'subscribe-page'
+      source: 'subscribe-page',
+      lang: (document.documentElement.lang || 'en').slice(0, 2)
     });
     fetch('/api/newsletter.php', { method: 'POST', body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) throw new Error(j.error || 'Subscription failed.');
+        if (!j.ok) throw new Error(j.error || STR.failed);
+        if (j.data && j.data.status === 'pending') { msg('m-msg', j.data.message || STR.inbox); return; }
         done('monthly', email);
       })
-      .catch(function (err) { msg('m-msg', err.message || 'Service temporarily unavailable.', true); })
+      .catch(function (err) { msg('m-msg', err.message || STR.unavailable, true); })
       .finally(function () { btn.disabled = false; });
   });
 
@@ -296,24 +307,26 @@
     e.preventDefault();
     var email = document.getElementById('w-email').value.trim();
     var region = document.getElementById('w-region').value;
-    if (!region) { msg('w-msg', 'Please choose your region.', true); return; }
+    if (!region) { msg('w-msg', STR.region, true); return; }
     var btn = e.currentTarget.querySelector('button');
     btn.disabled = true;
-    msg('w-msg', 'Subscribing…');
+    msg('w-msg', STR.subscribing);
     var body = new URLSearchParams({
       action: 'subscribe',
       email: email,
       region: region,
       consent: 'yes',
-      source: 'subscribe-page'
+      source: 'subscribe-page',
+      lang: (document.documentElement.lang || 'en').slice(0, 2)
     });
     fetch('/api/brief-subscribe.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) throw new Error(j.error || 'Subscription failed.');
+        if (!j.ok) throw new Error(j.error || STR.failed);
+        if (j.data && j.data.status === 'pending') { msg('w-msg', j.data.message || STR.inbox); return; }
         done('weekly', email);
       })
-      .catch(function (err) { msg('w-msg', err.message || 'Service temporarily unavailable.', true); })
+      .catch(function (err) { msg('w-msg', err.message || STR.unavailable, true); })
       .finally(function () { btn.disabled = false; });
   });
 })();

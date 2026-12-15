@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reiseplaner – Pläne für mehrere Fischarten und Köder | Blue Seas Fishing</title>
-  <meta name="description" content="Wählen Sie ein Ziel und einen Monat aus – wir vergleichen alle 548 Artenprofile und erstellen eine Zielliste für mehrere Fische mit Ködern.">
+  <meta name="description" content="Wählen Sie ein Ziel und einen Monat aus – wir vergleichen alle 1129 Artenprofile und erstellen eine Zielliste für mehrere Fische mit Ködern.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://www.blueseasfishing.com/de/trip-planner.html">
   <link rel="stylesheet" href="/assets/css/modern-styles.css?v=20261017-1">
@@ -53,7 +53,7 @@
 
   <main class="container" style="max-width:920px;padding:24px 16px">
     <h1>Reiseplaner</h1>
-    <p class="lead">Wählen Sie ein Ziel und einen Monat aus – wir vergleichen alle 548 Artenprofile und erstellen eine Zielliste für mehrere Fische mit Ködern, Jahreszeiten und Hotspot-Daten. <strong>Premium-Funktion.</strong></p>
+    <p class="lead">Wählen Sie ein Ziel und einen Monat aus – wir vergleichen alle 1129 Artenprofile und erstellen eine Zielliste für mehrere Fische mit Ködern, Jahreszeiten und Hotspot-Daten. <strong>Premium-Funktion.</strong></p>
 
     <div id="gate" class="gate" hidden>
       <h2 style="margin-top:0">Premium-Mitglieder planen Reisen</h2>
@@ -177,7 +177,7 @@ window.addEventListener('load', function () {
     }
     var where = dest ? dest : (regionDef ? regionDef.label : 'allen Gewässern');
     var head = '<h2 style="margin-top:18px">Ihr ' + esc(MONTH_NAMES[month-1]) + '-Plan für ' + esc(where) + '</h2>' +
-               '<p class="muted">' + picks.length + ' Zielarten aus unserer Datenbank mit 548 Profilen, beste Treffer zuerst. Arten außerhalb der Saison sind markiert.</p>';
+               '<p class="muted">' + picks.length + ' Zielarten aus unserer Datenbank mit 1129 Profilen, beste Treffer zuerst. Arten außerhalb der Saison sind markiert.</p>';
     results.innerHTML = head + picks.map(function (p) {
       var r = p.row;
       var spots = (r.regions || []).slice(0, 4).map(esc).join(' · ');

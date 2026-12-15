@@ -938,3 +938,110 @@ header {
   opacity: 1;
 }
 
+
+/* Snapshot age warning: the hourly sync has stopped (see #lastUpdated). */
+#lastUpdated.stale {
+  color: #ffb300 !important;
+  font-weight: 600;
+}
+
+/* Excluded-traffic notice under the timeframe bar. */
+.data-notes {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 179, 0, 0.35);
+  border-left: 3px solid #ffb300;
+  border-radius: 10px;
+  background: rgba(255, 179, 0, 0.08);
+  color: #d9c08a;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* Spike alert strip: a day far above its trailing median. */
+.data-alerts {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 82, 82, 0.45);
+  border-left: 3px solid #ff5252;
+  border-radius: 10px;
+  background: rgba(255, 82, 82, 0.12);
+  color: #ffb3b3;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+/* Newsletter list health (Blue Seas only). Aggregate counts only; see
+   fetch_newsletter_health() in sync-ga4.py. */
+.newsletter-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.nl-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.nl-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.nl-stamp {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+/* Same signal as #lastUpdated.stale: the daily sync stopped, so these counts are
+   frozen at the last run rather than live. */
+.nl-stamp.stale {
+  color: var(--accent-amber);
+  font-weight: 600;
+}
+.nl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.nl-card {
+  background: var(--bg-card-hover);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.nl-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.nl-label {
+  margin-top: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+.nl-sub {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+.nl-note {
+  margin-top: 14px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+@media (max-width: 768px) {
+  .nl-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .nl-value { font-size: 1.35rem; }
+}

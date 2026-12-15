@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trip Planner — Multi-Fish Species &amp; Bait Plans</title>
-  <meta name="description" content="Premium trip planner: pick a destination and month, get a species-and-bait plan cross-referenced against all 548 profiles, with hotspot data you can print.">
+  <meta name="description" content="Premium trip planner: pick a destination and month, get a species-and-bait plan cross-referenced against all 1129 profiles, with hotspot data you can print.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://www.blueseasfishing.com/trip-planner.html">
   <link rel="stylesheet" href="/assets/css/modern-styles.css?v=20261017-1">
@@ -57,7 +57,7 @@
 
   <main class="container" style="max-width:920px;padding:24px 16px">
     <h1>Trip Planner</h1>
-    <p class="lead">Pick a destination and a month — we cross-reference all 548 species profiles and build a multi-fish target list with baits, seasons and hotspot data. <strong>Premium feature.</strong></p>
+    <p class="lead">Pick a destination and a month — we cross-reference all 1129 species profiles and build a multi-fish target list with baits, seasons and hotspot data. <strong>Premium feature.</strong></p>
 
     <div id="gate" class="gate" hidden>
       <h2 style="margin-top:0">Premium members plan trips</h2>
@@ -181,7 +181,7 @@ window.addEventListener('load', function () {
     }
     var where = dest ? dest : (regionDef ? regionDef.label : 'all waters');
     var head = '<h2 style="margin-top:18px">Your ' + esc(MONTH_NAMES[month-1]) + ' plan for ' + esc(where) + '</h2>' +
-               '<p class="muted">' + picks.length + ' target species from our 548-profile database, best matches first. Off-season species are marked.</p>';
+               '<p class="muted">' + picks.length + ' target species from our 1129-profile database, best matches first. Off-season species are marked.</p>';
     results.innerHTML = head + picks.map(function (p) {
       var r = p.row;
       var spots = (r.regions || []).slice(0, 4).map(esc).join(' · ');
@@ -215,5 +215,6 @@ window.addEventListener('load', function () {
 </script>
 
 <script src="/assets/js/nav-back.js?v=3" defer></script>
+  <script src="/assets/js/lang-switch.js?v=5" defer></script>
 </body>
 </html>

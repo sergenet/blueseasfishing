@@ -216,6 +216,18 @@
     pt:'aguardando revisão', ru:'ожидают проверки', el:'εκκρεμούν ελέγχου', ar:'بانتظار المراجعة'
   }[LANG] || 'awaiting review';
 
+  // Runtime messages (localized per language)
+  const STR = {
+    loading: 'Loading…',
+    errLoad: 'Error loading gallery',
+    vidBig: 'That video is larger than 25 MB. Record a shorter clip and try again.',
+    vidLong: 'That video is {d} seconds long — the limit is 15 seconds.',
+    upFail: 'Upload failed',
+    delFail: 'Delete failed',
+    netErr: 'Network error. Try again.',
+    photo: 'Community photo'
+  };
+
   function cardHtml(p){
     const loc = p.location ? `<span class="muted">${esc(p.location)}</span>` : '';
     const sp  = p.species ? `<div class="badge">${esc(p.species)}</div>` : '';
@@ -228,7 +240,7 @@
     const kind = isVideo ? `<div class="badge">${VIDEO_LABEL}${p.duration ? ' · ' + p.duration + 's' : ''}</div>` : '';
     const media = isVideo
       ? `<video controls preload="metadata" playsinline src="${esc(p.image_url || src)}"></video>`
-      : `<img loading="lazy" src="${esc(src)}" alt="${esc(p.species || 'Community photo')}"
+      : `<img loading="lazy" src="${esc(src)}" alt="${esc(p.species || STR.photo)}"
              onerror="this.onerror=null;this.src='${FALLBACK}';">`;
     return `
       <div class="card">
@@ -246,7 +258,7 @@
 
   // Load gallery feed
   async function loadFeed(){
-    if (stat) stat.textContent = 'Loading…';
+    if (stat) stat.textContent = STR.loading;
     try{
       const r = await fetch(FEED, { credentials:'include' });
       const j = await r.json();
@@ -258,7 +270,7 @@
         ? `${STAT_LABEL}: ${items.length - pendingCount} · ${AWAIT_LABEL}: ${pendingCount}`
         : `${STAT_LABEL}: ${items.length}`;
     }catch(e){
-      if (stat) stat.textContent = 'Error loading gallery';
+      if (stat) stat.textContent = STR.errLoad;
       console.error('Gallery feed error:', e);
     }
   }
@@ -302,12 +314,12 @@
     const f = fileInput.files && fileInput.files[0];
     if (!f || !/^video\//.test(f.type)) return;
     if (f.size > MAX_VIDEO_BYTES) {
-      fileInput.setCustomValidity('That video is larger than 25 MB. Record a shorter clip and try again.');
+      fileInput.setCustomValidity(STR.vidBig);
       return fileInput.reportValidity();
     }
     const d = await videoDuration(f);
     if (d !== null && d > MAX_VIDEO_SECONDS + 0.5) {
-      fileInput.setCustomValidity('That video is ' + d.toFixed(1) + ' seconds long — the limit is 15 seconds.');
+      fileInput.setCustomValidity(STR.vidLong.replace('{d}', d.toFixed(1)));
       fileInput.reportValidity();
     }
   });
@@ -318,15 +330,16 @@
       e.preventDefault();
       if (fileInput && !fileInput.checkValidity()) { fileInput.reportValidity(); return; }
       const fd = new FormData(form);
+      fd.append('lang', LANG);
       try{
         const r = await fetch(UP, { method:'POST', body:fd, credentials:'include' });
         const j = await r.json();
-        if (!j.ok){ alert(j.error || 'Upload failed'); return; }
+        if (!j.ok){ alert(j.error || STR.upFail); return; }
         closeModal();
         if (toast){ toast.style.display='block'; setTimeout(()=>toast.style.display='none', 4000); }
         await loadFeed();
       }catch(e){
-        alert('Network error. Try again.');
+        alert(STR.netErr);
       }
     });
   }
@@ -340,12 +353,13 @@
     try{
       const fd = new FormData();
       fd.append('id', btn.getAttribute('data-del'));
+      fd.append('lang', LANG);
       const r = await fetch(DEL, { method:'POST', body:fd, credentials:'include' });
       const j = await r.json();
-      if (!j.ok){ alert(j.error || 'Delete failed'); btn.disabled = false; return; }
+      if (!j.ok){ alert(j.error || STR.delFail); btn.disabled = false; return; }
       await loadFeed();
     }catch(err){
-      alert('Network error. Try again.');
+      alert(STR.netErr);
       btn.disabled = false;
     }
   });

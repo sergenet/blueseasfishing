@@ -96,7 +96,8 @@
     const diffMin = Math.floor(diffSec / 60);
     if (diffMin < 60) return `${diffMin}m ago`;
     const diffHours = Math.floor(diffMin / 60);
-    return `${diffHours}h ago`;
+    if (diffHours < 24) return `${diffHours}h ago`;
+    return `${Math.floor(diffHours / 24)}d ago`;
   }
 
   // 4. Render All Views
@@ -104,14 +105,108 @@
     if (!rawData) return;
 
     if (lastUpdatedEl) {
-      lastUpdatedEl.textContent = `Synced: ${formatTimeAgo(rawData.lastUpdated)}`;
+      // Show the snapshot's real age, and say so plainly once it stops being
+      // current: the hourly sync can fail, and a stale panel that claims to be
+      // live is how "zero visitors everywhere" went unnoticed for a week.
+      const ageSeconds = rawData.lastUpdated
+        ? (Date.now() - new Date(rawData.lastUpdated).getTime()) / 1000
+        : null;
+      const stamp = formatTimeAgo(rawData.lastUpdated);
+      lastUpdatedEl.textContent = ageSeconds !== null && ageSeconds > 7200
+        ? `Synced: ${stamp} — STALE`
+        : `Synced: ${stamp}`;
+      lastUpdatedEl.classList.toggle('stale', ageSeconds !== null && ageSeconds > 7200);
     }
 
     renderKPIs();
+    renderNewsletter();
     renderSiteTabs();
     renderSitesGrid();
     renderChart();
     renderBreakdown();
+    renderNotes();
+    renderAlerts();
+  }
+
+  // 4c. Spike alerts: a day that dwarfs its trailing median.
+  function renderAlerts() {
+    const alertsEl = document.getElementById('dataAlerts');
+    if (!alertsEl) return;
+    const alerts = Array.isArray(rawData && rawData.alerts) ? rawData.alerts : [];
+    alertsEl.textContent = alerts.map((a) => a.message).join('  ·  ');
+    alertsEl.hidden = alerts.length === 0;
+  }
+
+  // 4d. Newsletter list health. Counts only — see fetch_newsletter_health() in
+  // sync-ga4.py. Absent block means the sync skipped it (no key, or the site was
+  // unreachable), so the panel hides instead of showing invented zeros.
+  function renderNewsletter() {
+    const panel = document.getElementById('newsletterPanel');
+    const grid = document.getElementById('newsletterGrid');
+    const note = document.getElementById('newsletterNote');
+    const stampEl = document.getElementById('newsletterStamp');
+    if (!panel || !grid) return;
+
+    const nl = rawData && rawData.newsletter;
+    if (!nl || !nl.monthly) {
+      panel.hidden = true;
+      return;
+    }
+    const m = nl.monthly;
+    const b = nl.brief || {};
+    const fmt = (v) => (typeof v === 'number' ? v.toLocaleString() : '—');
+
+    const cards = [
+      { label: 'Monthly subscribers', value: m.active, sub: `${fmt(m.sendable)} sendable now` },
+      { label: 'Suppressed', value: m.suppressed, sub: 'hard bounces, never mailed' },
+      {
+        label: 'Unconfirmed',
+        value: m.unconfirmed,
+        sub: m.unconfirmed && m.pendingOldestDays ? `oldest waiting ${m.pendingOldestDays}d` : 'nobody mid-flow'
+      },
+      { label: 'Retired (30 days)', value: m.retired30d, sub: 'expired confirmation links' },
+      { label: 'Brief subscribers', value: b.active, sub: `${fmt(b.sendable)} sendable · ${fmt(b.unconfirmed)} unconfirmed` }
+    ];
+
+    grid.innerHTML = cards.map((c) => `
+      <div class="nl-card">
+        <div class="nl-value">${fmt(c.value)}</div>
+        <div class="nl-label">${c.label}</div>
+        <div class="nl-sub">${c.sub}</div>
+      </div>`).join('');
+
+    // Staleness is the panel's one real failure mode: the block rides along with
+    // the daily GA4 sync, so if that stops running these counts quietly freeze at
+    // whatever they were. Say so rather than showing an authoritative-looking 185.
+    const ageMs = nl.fetchedAt ? Date.now() - new Date(nl.fetchedAt).getTime() : null;
+    const stale = ageMs === null || ageMs > 24 * 60 * 60 * 1000;
+    if (stampEl) {
+      stampEl.textContent = nl.fetchedAt
+        ? `Updated ${formatTimeAgo(nl.fetchedAt)}${stale ? ' — STALE' : ''}`
+        : 'No sync timestamp — STALE';
+      stampEl.classList.toggle('stale', stale);
+    }
+    if (note) {
+      const parts = [];
+      if (stale) {
+        parts.push('These counts are more than a day old: the daily sync has not updated them, so read them as the state at the last run.');
+      }
+      parts.push('Counts only — no subscriber address is published here.');
+      if (m.unconfirmed) parts.push('Unconfirmed signups never receive mail; retired are those past the 14-day confirmation window.');
+      note.textContent = parts.join(' ');
+    }
+    panel.hidden = false;
+  }
+
+  // 4b. Excluded-traffic notes, so a filtered period is never silently missing.
+  function renderNotes() {
+    const notesEl = document.getElementById('dataNotes');
+    if (!notesEl) return;
+    const notes = Array.isArray(rawData && rawData.notes) ? rawData.notes : [];
+    const siteName = currentSite === 'all' ? null : (rawData.sites[currentSite] || {}).name;
+    const relevant = siteName ? notes.filter((n) => n.startsWith(siteName)) : notes;
+    notesEl.textContent = relevant.join('  ·  ');
+    notesEl.hidden = relevant.length === 0;
   }
 
   // 5. Render KPIs
@@ -360,20 +455,16 @@
       refreshBtn.classList.add('rotating');
       if (lastUpdatedEl) lastUpdatedEl.textContent = 'Syncing...';
       try {
-        const res = await fetch('api/refresh.php');
+        const res = await fetch('api/refresh.php?t=' + Date.now());
         const json = await res.json();
         if (json.data) {
+          // Keep the snapshot's own timestamp: stamping "now" here would claim
+          // a refresh that never happened (GA4 is only queried by sync-ga4.py).
           rawData = json.data;
-        } else {
-          rawData.lastUpdated = new Date().toISOString();
-        }
-        renderAll();
-      } catch (e) {
-        console.warn('Sync failed', e);
-        if (rawData) {
-          rawData.lastUpdated = new Date().toISOString();
           renderAll();
         }
+      } catch (e) {
+        console.warn('Refresh check failed', e);
       } finally {
         setTimeout(() => {
           refreshBtn.classList.remove('rotating');
@@ -660,7 +751,7 @@
       links: [
         { label: "Homepage", url: "https://www.blueseasfishing.com" },
         { label: "AI Fish ID", url: "https://www.blueseasfishing.com/fish-id.html" },
-        { label: "Subscribers Admin", url: "https://www.blueseasfishing.com/api/subscribers-admin.php" },
+        { label: "Subscribers Admin", url: "https://www.blueseasfishing.com/admin" },
         { label: "GSC Console", url: "https://search.google.com/search-console?resource_id=sc-domain%3Ablueseasfishing.com" }
       ]
     },

@@ -20,6 +20,7 @@
 
 require_once __DIR__ . '/db-config.php';
 require_once __DIR__ . '/smtp-relay.php';
+require_once __DIR__ . '/pending-sweep.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -79,17 +80,36 @@ $db->exec("CREATE TABLE IF NOT EXISTS newsletter_send_log (
     UNIQUE KEY uq_send (stamp, issue)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+/* Hard-bounce suppression. A mailbox that rejected one issue will reject the
+ * next one too, and mailing it repeatedly is what teaches Gmail/Yahoo that this
+ * sender ignores its own bounces. Rows here are permanent and only stop sends:
+ * the subscriber record itself is untouched, so history and a later explicit
+ * re-subscribe both survive. */
+bsfEnsureSuppressions($db); // shared with the weekly brief sender
+
 /* add state column if the table predates personalization */
 $col = $db->query("SHOW COLUMNS FROM newsletter_subscribers LIKE 'state_slug'")->fetch();
 if (!$col) {
     $db->exec("ALTER TABLE newsletter_subscribers ADD COLUMN state_slug VARCHAR(40) NULL AFTER source,
                ADD INDEX ix_state_slug (state_slug)");
 }
-/* send-log: add the resumable-send cursor if the table predates it */
-$col = $db->query("SHOW COLUMNS FROM newsletter_send_log LIKE 'last_id'")->fetch();
-if (!$col) {
-    $db->exec("ALTER TABLE newsletter_send_log ADD COLUMN last_id BIGINT UNSIGNED NOT NULL DEFAULT 0 AFTER recipients");
+/* send-log: add the resumable cursor and the failure tally if the table
+ * predates them (shared with admin.php, in db-config.php) */
+bsfEnsureSendLogColumns($db);
+
+/* Every scheduled tick retires unconfirmed signups whose link has expired, so
+ * the pending count keeps meaning "people mid-flow" and the health check's wave
+ * alert does not drown in months of abandoned rows. Cheap, idempotent, harmless
+ * on a table with no pending rows. */
+try {
+    bsfExpirePending($db, 'newsletter_subscribers');
+} catch (Throwable $e) {
+    error_log('newsletter-cron pending sweep: ' . $e->getMessage());
 }
+/* Keep the retirement log a year deep: the report reads 30 days and the
+ * watchdog 7, so older aggregate rows are only storage. Ticks are the right
+ * place for housekeeping; a signup submit is not. */
+bsfPruneSweepLog($db);
 
 /* ------------------------------------------------------------ helpers -- */
 function monthStamp(int $back = 0): string {
@@ -230,7 +250,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['mode'] ?? '') === 'test') {
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $byState = $db->query("SELECT COALESCE(NULLIF(state_slug,''),'(none)') s, COUNT(*) n
                            FROM newsletter_subscribers WHERE status='active' GROUP BY s ORDER BY n DESC")->fetchAll();
-    $log = $db->query("SELECT stamp, issue, recipients, sent_at FROM newsletter_send_log ORDER BY sent_at DESC LIMIT 6")->fetchAll();
+    /* failed / unreached are what tell a finished issue from an abandoned one:
+     * the watchdog reads the newest row to spot a send that stopped part-way. */
+    $log = $db->query("SELECT stamp, issue, recipients, failed, unreached, sent_at
+                       FROM newsletter_send_log ORDER BY sent_at DESC LIMIT 6")->fetchAll();
     $stamp = monthStamp();
     $hasIssues = is_dir($issuesRoot . '/' . $stamp);
     out(true, [
@@ -239,9 +262,82 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         'pending_stamp' => $stamp,
         'issues_uploaded' => $hasIssues,
         'recent_sends' => $log,
+        'last_send' => $log[0] ?? null,
+        'suppressed' => (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn(),
+        /* Signups waiting for their confirmation click. They are never mailed, but
+         * a sudden jump is the only visible trace of a bot filling the form. */
+        'pending' => (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='pending'")->fetchColumn(),
+        'pending_oldest_days' => ($p = $db->query("SELECT DATEDIFF(NOW(), MIN(confirm_sent_at))
+            FROM newsletter_subscribers WHERE status='pending'")->fetchColumn()) === null ? null : (int)$p,
+        /* Unconfirmed signups the sweep has retired in the last 30 days: the other
+         * half of the list-health story, reported alongside the live pending count.
+         * 7 days is what the weekly watchdog compares run to run. */
+        'retired_30d' => bsfRetiredRecently($db, 'newsletter_subscribers'),
+        'retired_7d' => bsfRetiredRecently($db, 'newsletter_subscribers', 7),
+        /* Per-day tallies (only days with retirements) so the weekly check can
+         * draw the shape in an email; aggregates, never addresses. */
+        'retired_daily_30d' => bsfRetiredDaily($db, 'newsletter_subscribers'),
+        /* active minus suppressed = what the next issue will actually reach */
+        'sendable' => (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
+            WHERE s.status='active'
+              AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)")->fetchColumn(),
         'send_mode' => $sendMode,
         'from' => $fromEmail,
         'batch_size' => $batchSize,
+    ]);
+}
+
+/* ---------------------------------------------------------- suppress -- */
+/* POST ?key=CRON_KEY&action=suppress with form field `emails` (newline-,
+ * space- or comma-separated) and optional `note`. Duplicates are ignored, so
+ * re-posting a harvested list is always safe. */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_GET['action'] ?? '') === 'suppress') {
+    $raw = (string)($_POST['emails'] ?? '');
+    if (trim($raw) === '') out(false, 'No addresses supplied (form field "emails").', 422);
+    $tokens = preg_split('/[\s,;]+/', $raw, -1, PREG_SPLIT_NO_EMPTY);
+    if (count($tokens) > 5000) out(false, 'Too many addresses in one call (max 5000).', 422);
+    $note = substr(trim((string)($_POST['note'] ?? '')), 0, 255);
+    $ins = $db->prepare("INSERT IGNORE INTO newsletter_suppressions (email, reason, note) VALUES (?, 'hard_bounce', ?)");
+    $added = 0; $dupe = 0; $invalid = [];
+    foreach ($tokens as $t) {
+        $e = strtolower(trim($t));
+        if (!filter_var($e, FILTER_VALIDATE_EMAIL)) {
+            if (count($invalid) < 20) $invalid[] = $t;
+            continue;
+        }
+        $ins->execute([$e, $note !== '' ? $note : 'hard bounce']);
+        if ($ins->rowCount() === 1) $added++; else $dupe++;
+    }
+    out(true, [
+        'added' => $added,
+        'already_suppressed' => $dupe,
+        'invalid' => $invalid,
+        'invalid_count' => count($invalid),
+        'suppressed_total' => (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn(),
+    ]);
+}
+
+/* POST ?key=CRON_KEY&action=unsuppress with form field `emails` removes
+ * suppressions again. Needed for addresses that were suppressed on weak
+ * evidence (a notice that never distinguished a temporary deferral from a dead
+ * mailbox): a subscriber who should still be receiving the issue must not be
+ * quietly dropped forever. */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_GET['action'] ?? '') === 'unsuppress') {
+    $raw = (string)($_POST['emails'] ?? '');
+    if (trim($raw) === '') out(false, 'No addresses supplied (form field "emails").', 422);
+    $tokens = preg_split('/[\s,;]+/', $raw, -1, PREG_SPLIT_NO_EMPTY);
+    if (count($tokens) > 5000) out(false, 'Too many addresses in one call (max 5000).', 422);
+    $del = $db->prepare("DELETE FROM newsletter_suppressions WHERE email = ?");
+    $removed = 0;
+    foreach ($tokens as $t) {
+        $e = strtolower(trim($t));
+        if (!filter_var($e, FILTER_VALIDATE_EMAIL)) continue;
+        $del->execute([$e]);
+        if ($del->rowCount() > 0) $removed++;
+    }
+    out(true, [
+        'removed' => $removed,
+        'suppressed_total' => (int)$db->query("SELECT COUNT(*) FROM newsletter_suppressions")->fetchColumn(),
     ]);
 }
 
@@ -259,8 +355,11 @@ $cur = $db->prepare("SELECT recipients, last_id FROM newsletter_send_log WHERE s
 $cur->execute([$stamp]);
 $cursor = $cur->fetch() ?: ['recipients' => 0, 'last_id' => 0];
 
-$stmt = $db->prepare("SELECT id, email, COALESCE(NULLIF(state_slug,''),'') AS state_slug, unsubscribe_token
-                      FROM newsletter_subscribers WHERE status='active' AND id > ? ORDER BY id ASC LIMIT ?");
+$stmt = $db->prepare("SELECT s.id, s.email, COALESCE(NULLIF(s.state_slug,''),'') AS state_slug, s.unsubscribe_token
+                      FROM newsletter_subscribers s
+                      WHERE s.status='active' AND s.id > ?
+                        AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)
+                      ORDER BY s.id ASC LIMIT ?");
 $stmt->bindValue(1, (int)$cursor['last_id'], PDO::PARAM_INT);
 $stmt->bindValue(2, $batchSize, PDO::PARAM_INT);
 $stmt->execute();
@@ -269,6 +368,17 @@ if (!$recipients) {
     $msg = $cursor['recipients'] > 0
         ? "Issue for {$stamp} complete: {$cursor['recipients']} recipients total."
         : 'No active subscribers; nothing to send.';
+    /* Nothing sendable remains past the cursor, so an earlier shortfall is
+     * settled: the leftovers unsubscribed or were suppressed instead of waiting.
+     * Clearing it keeps the watchdog from reporting a gap that no longer exists. */
+    if ($cursor['recipients'] > 0) {
+        try {
+            $db->prepare("UPDATE newsletter_send_log SET unreached=0 WHERE stamp=? AND issue='monthly'")
+               ->execute([$stamp]);
+        } catch (Throwable $e) {
+            /* column not created yet — nothing to clear */
+        }
+    }
     out(true, ['message' => $msg, 'sent' => 0, 'complete' => true]);
 }
 
@@ -302,11 +412,23 @@ foreach ($recipients as $r) {
     usleep(500000);
 }
 
-$up = $db->prepare("INSERT INTO newsletter_send_log (stamp, issue, recipients, last_id) VALUES (?,'monthly',?,?)
-    ON DUPLICATE KEY UPDATE recipients = recipients + VALUES(recipients), last_id = VALUES(last_id)");
-$up->execute([$stamp, $sent, $maxId]);
+/* recipients accumulates what was accepted (it is the delivered count the
+ * dashboard and reports read); failed accumulates the rest, so an issue's
+ * history survives after the batch response is gone. `unreached` is measured
+ * after the batch: sendable rows still past the cursor, i.e. addresses this
+ * issue has not attempted yet. It is overwritten each batch rather than summed,
+ * so the row reads 0 only once the whole list has been covered - a send that
+ * stops part-way keeps the shortfall visible in the history. */
+$left = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers s
+    WHERE s.status='active' AND s.id > {$maxId}
+      AND NOT EXISTS (SELECT 1 FROM newsletter_suppressions x WHERE x.email = s.email)")->fetchColumn();
 
-$left = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers WHERE status='active' AND id > {$maxId}")->fetchColumn();
+$up = $db->prepare("INSERT INTO newsletter_send_log (stamp, issue, recipients, failed, last_id, unreached)
+    VALUES (?,'monthly',?,?,?,?)
+    ON DUPLICATE KEY UPDATE recipients = recipients + VALUES(recipients),
+        failed = failed + VALUES(failed), last_id = VALUES(last_id),
+        unreached = VALUES(unreached)");
+$up->execute([$stamp, $sent, $failed, $maxId, $left]);
 } catch (Throwable $e) {
     error_log('Blue Seas newsletter send failure: ' . $e->getMessage());
     out(false, 'Send failed: ' . $e->getMessage(), 500);

@@ -22,12 +22,25 @@ try {
   if (-not $env:BSF_CRON_KEY) { $env:BSF_CRON_KEY = [Environment]::GetEnvironmentVariable('BSF_CRON_KEY', 'User') }
   if (-not $env:BSF_CRON_KEY) { throw "BSF_CRON_KEY not set (run: setx BSF_CRON_KEY <key>)." }
 
-  $status = Invoke-RestMethod -Uri "https://www.blueseasfishing.com/api/weekly-brief-cron.php?key=$env:BSF_CRON_KEY" -TimeoutSec 60
-  Write-Host ("Brief status: {0} subscribers; week {1}; batch size {2}; transport {3}" -f `
-    $status.data.subscribers, $status.data.week, $status.data.batch_size, $status.data.transport)
+  # 1) Harvest new hard bounces BEFORE this week's brief, so a dead mailbox is
+  #    dropped before it can bounce again. Weekly, not monthly, on purpose: the
+  #    hosting purges INBOX.Trash on its own schedule, and a monthly-only harvest
+  #    loses the notices before it ever reads them (that is exactly how the
+  #    2026-11-01 bounces had to be reconstructed by hand). Both senders share the
+  #    suppression table, so this also cleans the list for the monthly issue.
+  #    Non-fatal: a mailbox problem must never block the send itself.
+  Push-Location $root
+  try {
+    python harvest-bounces.py --days 30 --json-out (Join-Path $root 'logs\harvest-last.json')
+    if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: bounce harvest failed - sending with the current suppression list only." }
+  } finally { Pop-Location }
 
-  if ([int]$status.data.subscribers -eq 0) {
-    Write-Host "No active brief subscribers - nothing to send."
+  $status = Invoke-RestMethod -Uri "https://www.blueseasfishing.com/api/weekly-brief-cron.php?key=$env:BSF_CRON_KEY" -TimeoutSec 60
+  Write-Host ("Brief status: {0} subscribers ({1} sendable after suppression); week {2}; batch size {3}; transport {4}" -f `
+    $status.data.subscribers, $status.data.sendable, $status.data.week, $status.data.batch_size, $status.data.transport)
+
+  if ([int]$status.data.sendable -eq 0) {
+    Write-Host "No sendable brief subscribers (all suppressed) - nothing to send."
     exit 0
   }
 
@@ -47,6 +60,15 @@ try {
   }
   Write-Host ("Weekly brief send complete: {0} sent, {1} failed, across {2} batch(es)" -f $totalSent, $totalFailed, $batches)
   if ($totalFailed -gt 0) { Write-Host "WARNING: $totalFailed recipient(s) failed - see server cron logs." }
+
+  # Report the outcome by email (same shape as the monthly report). Non-fatal:
+  # the brief already went out, so a mail hiccup must not fail the run.
+  Push-Location $root
+  try {
+    python send-report.py --kind weekly --sent $totalSent --failed $totalFailed
+    if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: the weekly report email could not be delivered." }
+  } finally { Pop-Location }
+
   exit 0
 } catch {
   Write-Host "WEEKLY RUN FAILED: $_"

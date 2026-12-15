@@ -106,5 +106,6 @@
   "Yellowfin Shiner": ["Appalachian creeks (GA/SC/NC)", "Southeast Piedmont rivers", "Tennessee Valley streams"],
   "Yellowtail (California)": ["San Diego kelp paddies", "Catalina Island", "Baja banks (MX)"],
   "Witch Flounder": ["Georges Bank deep channels (MA)", "Grand Banks (NL)", "Norway deep channels", "Gulf of Maine"],
-  "Yellowtail Flounder": ["Georges Bank (MA)", "Southern New England", "Grand Banks (NL)"]
+  "Yellowtail Flounder": ["Georges Bank (MA)", "Southern New England", "Grand Banks (NL)"],
+  "Pacific Cod": ["Gulf of Alaska", "BC coast banks", "Pacific Northwest deepwater"]
 }

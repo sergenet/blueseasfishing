@@ -2,13 +2,22 @@
 # BlueSeasFishing.com - Apache/LiteSpeed config
 # =============================================
 
-# --- No directory listings ---
-# Without this, every directory that has no index.html served a crawlable
+# --- No directory listings, no content negotiation ---
+# Without -Indexes, every directory that has no index.html served a crawlable
 # autoindex page named "Index of /<dir>/": /guides/, /assets/, and all ~380
 # states/<name>/ directories. Verified on this host 2026-11-01 before applying:
 # a probe directory carrying this exact directive returned 403 while its child
 # file stayed 200, so `Options` is permitted here and cannot 500 the site.
-Options -Indexes
+#
+# -MultiViews stops mod_negotiation resolving a missing path component onto a
+# sibling <name>.html. Left on, /states/maine/x.html matched "maine" against
+# maine.html and kept the rest as PATH_INFO; the extensionless rule at the
+# bottom then re-appended ".html" to the whole URI on every pass, so
+# /states/maine/x.html 301'd to x.html.html and onwards without end (observed
+# 2026-12-11 on /de/states/maine/april.html). Removing the negotiation table
+# also means /states/maine and /blog return the intended 301 to the .html URL
+# instead of quietly serving a duplicate 200.
+Options -Indexes -MultiViews
 
 # --- Default document ---
 DirectoryIndex index.html
@@ -37,6 +46,7 @@ RewriteRule ^(.*)species/payara\.html$ https://www.blueseasfishing.com/species/p
 RewriteRule ^(.*)species/giant-barb\.html$ https://www.blueseasfishing.com/species/siamese-carp.html [R=301,L]
 RewriteRule ^(.*)species/atlantic-tarpon\.html$ https://www.blueseasfishing.com/species/tarpon.html [R=301,L]
 RewriteRule ^(.*)species/common-snook\.html$ https://www.blueseasfishing.com/species/snook.html [R=301,L]
+RewriteRule ^(.*)species/red-snapper-northern\.html$ https://www.blueseasfishing.com/species/red-snapper.html [R=301,L]
 RewriteRule ^(.*)species/atlantic-permit\.html$ https://www.blueseasfishing.com/species/permit.html [R=301,L]
 RewriteRule ^(.*)species/florida-pompano\.html$ https://www.blueseasfishing.com/species/pompano.html [R=301,L]
 RewriteRule ^(.*)species/golden-tilefish\.html$ https://www.blueseasfishing.com/species/tilefish.html [R=301,L]
@@ -52,9 +62,28 @@ RewriteRule ^.+/index\.html$ https://www.blueseasfishing.com/%1 [R=301,L]
 # --- Hub & localized directory trailing slash -> canonical https://www.blueseasfishing.com/<dir>/ (1-hop 301) ---
 RewriteRule ^((?:(?:ar|de|el|es|fr|pt|ru)/)?(?:species|destinations|whats-biting|fish-size-charts|states))$ https://www.blueseasfishing.com/$1/ [R=301,L]
 
-# --- Any other physical directory missing trailing slash -> canonical https://www.blueseasfishing.com/<dir>/ (1-hop 301) ---
+# --- Any other physical directory missing trailing slash -> canonical URL (1-hop 301) ---
+# `states/<name>/` directories exist on disk but hold only month files, no
+# index.html. /states/texas therefore used to match the rule below, gain a slash
+# and land on a 403 (Options -Indexes, no index document) instead of the real hub
+# at /states/texas.html. When the .html twin exists, redirect there instead.
+# Only $1 is used, never %N — %N refers to the last matched RewriteCond's groups
+# and silently changes meaning as conditions are added or reordered.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+[^/])$ https://www.blueseasfishing.com/$1.html [R=301,L]
+
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.+[^/])$ https://www.blueseasfishing.com/$1/ [R=301,L]
+
+# --- /states/<name>/ and /<lang>/states/<name>/ -> the .html hub (1-hop 301) ---
+# These are real directories holding only month files, so the rules above skip
+# them (the first needs a missing slash, the second a non-directory) and
+# mod_dir answers 403 for want of an index.html. The capture comes from the
+# RewriteRule pattern; %1 is avoided on purpose because it would depend on which
+# RewriteCond matched last.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^((?:[a-z]{2}/)?states/[a-z0-9-]+)/$ https://www.blueseasfishing.com/$1.html [R=301,L]
 
 # --- Canonical Host & Protocol: Force HTTPS + WWW on all requests (1-hop 301) ---
 RewriteCond %{HTTPS} off [OR]
@@ -67,7 +96,29 @@ RewriteRule ^ https://www.blueseasfishing.com%{REQUEST_URI} [R=301,L]
 # on the page keep resolving against the same URL.
 RewriteRule ^admin/?$ /api/admin.php [L,QSA]
 
+# --- Directory-style URL for a page that is really X.html -> X.html (1-hop) ---
+# /community/ and /gallery/ are not directories at all; the page is
+# community.html. Without this they fell into the extensionless rule below and
+# looped /community/ -> /community/.html -> /community/.html.html ... forever,
+# which Google logs as "Page with redirect".
+# The twin is tested through $1, not %{REQUEST_FILENAME}: for a URL ending in a
+# slash that variable already ends in "/", so "%{REQUEST_FILENAME}.html" would
+# look for /community/.html and never match.
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ https://www.blueseasfishing.com/$1.html [R=301,L]
+
 # --- Extensionless URLs -> canonical .html (was 404: /blog, /species/<slug>) ---
+# The .html twin must be a real file. Testing only `!-d` (as this rule used to)
+# let any extensionless URL through, including the directory-style ones handled
+# above, and fed the loop described there.
+#
+# The URI guard is belt-and-braces against the MultiViews loop described at the
+# top: whatever %{REQUEST_FILENAME} resolves to, a request that already names a
+# .html file must never get a second ".html" appended. Without it the condition
+# below could be satisfied through a negotiated path while `$1` still held the
+# full URI, appending ".html" forever.
+RewriteCond %{REQUEST_URI} !\.html$ [NC]
+RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ /$1.html [R=301,L]

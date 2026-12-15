@@ -1,0 +1,10 @@
+# Dev source only — this tree is not part of the website and must never be
+# readable over HTTP. It is uploaded by deploy-site.py, so the deny rule lives
+# here rather than only on the server.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

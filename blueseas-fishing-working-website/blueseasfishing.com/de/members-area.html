@@ -64,7 +64,7 @@
 
   <div id="gate-brief" class="card" style="display:none;margin-top:14px">
     <h2 style="margin-top:0">Wöchentlicher regionaler Snackbrief – kostenlos</h2>
-    <p class="muted">Noch kein Premium? Erhalten Sie auf jeden Fall die wöchentliche Bissübersicht per E-Mail – was in Ihrer Region gerade beißt, direkt aus unserer Datenbank mit 548 Arten. Mit einem Klick abmelden.</p>
+    <p class="muted">Noch kein Premium? Erhalten Sie auf jeden Fall die wöchentliche Bissübersicht per E-Mail – was in Ihrer Region gerade beißt, direkt aus unserer Datenbank mit 1129 Arten. Mit einem Klick abmelden.</p>
     <label for="gate-region">Region</label>
     <select id="gate-region"></select>
     <label for="gate-email">E-Mail für das wöchentliche Briefing</label>
@@ -91,7 +91,7 @@
 
     <div class="card">
       <h2 style="margin-top:0">Wöchentlicher regionaler Snack-Brief</h2>
-      <p class="muted">Live generiert aus unserer 548 Arten umfassenden Datenbank für Ihre Region und den aktuellen Monat. Speichern Sie Ihre E-Mail, um sie jede Woche auch in Ihrem Posteingang zu erhalten.</p>
+      <p class="muted">Live generiert aus unserer 1129 Arten umfassenden Datenbank für Ihre Region und den aktuellen Monat. Speichern Sie Ihre E-Mail, um sie jede Woche auch in Ihrem Posteingang zu erhalten.</p>
       <label for="region">Region</label>
       <select id="region"></select>
       <label for="email">E-Mail für das wöchentliche Briefing (optional)</label>
@@ -106,7 +106,7 @@
     <div class="grid">
       <div class="card">
         <h2 style="margin-top:0">Fortgeschrittene Spezies-Intelligenz</h2>
-        <p class="muted">Tiefe Einblicke in alle 548 Profile: Lebensraum, Jahreszeitenfenster, Köder und Hotspots.</p>
+        <p class="muted">Tiefe Einblicke in alle 1129 Profile: Lebensraum, Jahreszeitenfenster, Köder und Hotspots.</p>
         <input id="intel-search" type="text" placeholder="Suchen Sie nach einer Art – z.B. Hecht, Schnapper, Barsch" autocomplete="off">
         <div id="intel"></div>
       </div>
@@ -175,7 +175,7 @@
   function renderIntel(q){
     q = String(q||'').trim().toLowerCase();
     if (!q) {
-      intelEl.innerHTML = '<p class="muted" style="margin-top:10px">Tippen Sie, um alle 548 Arten zu durchsuchen.</p>';
+      intelEl.innerHTML = '<p class="muted" style="margin-top:10px">Tippen Sie, um alle 1129 Arten zu durchsuchen.</p>';
       return;
     }
     var hits = species.filter(function(s){ return s.name.toLowerCase().indexOf(q) !== -1 || (s.sci||'').toLowerCase().indexOf(q) !== -1; }).slice(0, 8);
@@ -241,7 +241,7 @@
     statusEl.className = '';
     if (!email) { statusEl.textContent = 'Einstellungen auf diesem Gerät gespeichert.'; return; }
     statusEl.textContent = 'Wird gespeichert…';
-    var body = new URLSearchParams({ action:'subscribe', email: email, region: region.value, consent:'yes', source:'members-area' });
+    var body = new URLSearchParams({ action:'subscribe', email: email, region: region.value, consent:'yes', source:'members-area', lang: (document.documentElement.lang || 'en').slice(0, 2) });
     fetch('/api/brief-subscribe.php', { method:'POST', credentials:'include',
       headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
       .then(function(r){ return r.json(); })
@@ -278,7 +278,7 @@
     if (!email || email.indexOf('@') === -1) { statusEl.className='err'; statusEl.textContent = 'Geben Sie eine gültige E-Mail-Adresse ein.'; return; }
     if (!consent) { statusEl.className='err'; statusEl.textContent = 'Bitte stimmen Sie dem wöchentlichen Brief zu.'; return; }
     statusEl.textContent = 'Anmeldung läuft…';
-    var body = new URLSearchParams({ action:'subscribe', email: email, region: gateRegion.value, consent:'yes', source:'members-area-gate' });
+    var body = new URLSearchParams({ action:'subscribe', email: email, region: gateRegion.value, consent:'yes', source:'members-area-gate', lang: (document.documentElement.lang || 'en').slice(0, 2) });
     fetch('/api/brief-subscribe.php', { method:'POST', credentials:'include',
       headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
       .then(function(r){ return r.json(); })

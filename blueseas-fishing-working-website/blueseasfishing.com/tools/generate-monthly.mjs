@@ -70,40 +70,76 @@ const SEASONS = { spring: [2, 3, 4, 5], summer: [5, 6, 7, 8], fall: [8, 9, 10, 1
 
 /** Expand a season string into a Set of month indexes (0-11). */
 const SEASON_SPANS = { spring: [2, 4], summer: [5, 7], fall: [8, 10], autumn: [8, 10], winter: [11, 1] };
+/* Words that turn a season string into a caveat instead of a window. */
+const AMBIGUOUS_SEASON = /varies|check |check\b|run-dependent|depends|region|weather|regulation/i;
+/* The same question asked of one clause, after the regional qualifier is
+ * stripped: does this clause state a window, or only a caveat? */
+const CAVEAT_CLAUSE = /\b(?:vary|varies|depends|check|regulation|weather|run-dependent)\b/i;
+
 function seasonMonths(season) {
   const s = String(season || '').toLowerCase();
-  if (!s || /varies|check |check\b|run-dependent|depends|region|weather|regulation/i.test(s)) return null; // ambiguous — skip
+  if (!s) return null;
   const out = new Set();
   const addSpan = ([a, b]) => {
     if (a <= b) for (let i = a; i <= b; i++) out.add(i);
     else { for (let i = a; i < 12; i++) out.add(i); for (let i = 0; i <= b; i++) out.add(i); }
   };
-  // "Year-round" (optionally with a peak window: "year-round ... spring–fall peaks")
-  if (/year-?round|all year/i.test(s)) {
-    const peak = s.match(/(spring|summer|fall|autumn|winter)\s*(?:\u2013|\u2014|-|to|through)\s*(?:early\s*|late\s*)?(spring|summer|fall|autumn|winter)/);
-    if (peak && /peak/i.test(s)) { addSpan([SEASON_SPANS[peak[1]][0], SEASON_SPANS[peak[2]][1]]); return out; }
-    for (let i = 0; i < 12; i++) out.add(i);
-    return out;
+  /** Read one concrete phrase into `out`; false when it carries no window. */
+  const read = (text) => {
+    const before = out.size;
+    // "Year-round" (optionally with a peak window: "year-round ... spring–fall peaks")
+    if (/year-?round|all year/i.test(text)) {
+      const peak = text.match(/(spring|summer|fall|autumn|winter)\s*(?:\u2013|\u2014|-|to|through)\s*(?:early\s*|late\s*)?(spring|summer|fall|autumn|winter)/);
+      if (peak && /peak/i.test(text)) { addSpan([SEASON_SPANS[peak[1]][0], SEASON_SPANS[peak[2]][1]]); return out.size > before; }
+      for (let i = 0; i < 12; i++) out.add(i);
+      return true;
+    }
+    // Season-word range: "Spring–Fall", "Late Spring–Early Fall" -> inclusive span
+    const range = text.match(/(spring|summer|fall|autumn|winter)\s*(?:\u2013|\u2014|-|to|through)\s*(?:early\s*|late\s*)?(spring|summer|fall|autumn|winter)/);
+    if (range) { addSpan([SEASON_SPANS[range[1]][0], SEASON_SPANS[range[2]][1]]); return true; }
+    // Individual season words: "spring & fall peaks"
+    let matched = false;
+    for (const [word, span] of Object.entries(SEASON_SPANS)) {
+      if (new RegExp(`\\b${word}\\b`, 'i').test(text)) { addSpan(span); matched = true; }
+    }
+    if (matched) return true;
+    // Month tokens with optional range: "June–August", "Sep - Nov"
+    const tokens = [...text.matchAll(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december)[a-z]*\b/gi)]
+      .map((m) => MONTH_ABBR[m[1].toLowerCase()]);
+    if (tokens.length >= 2) {
+      const [a, b] = [tokens[0], tokens[tokens.length - 1]];
+      if (a <= b) for (let i = a; i <= b; i++) out.add(i);
+      else { for (let i = a; i < 12; i++) out.add(i); for (let i = 0; i <= b; i++) out.add(i); }
+      return true;
+    }
+    if (tokens.length === 1) { out.add(tokens[0]); return true; }
+    return out.size > before;
+  };
+
+  // "Year-round" is a claim about the window itself; the sentence it usually
+  // shares with ('Often year-round; weather windows and depth matter') is about
+  // access. Reading the ambiguity guard first threw those away, which kept
+  // Atlantic cod, Pacific cod, haddock, pollock, lingcod, sablefish and both
+  // halibuts off every month table on the site despite being catchable all
+  // year. 'varies' is the one word that contradicts the claim, so it still wins.
+  if (/\byear-?round\b|\ball year\b/i.test(s) && !/varies/.test(s)) {
+    read(s);
+    return out.size ? out : null;
   }
-  // Season-word range: "Spring–Fall", "Late Spring–Early Fall" -> inclusive span
-  const range = s.match(/(spring|summer|fall|autumn|winter)\s*(?:\u2013|\u2014|-|to|through)\s*(?:early\s*|late\s*)?(spring|summer|fall|autumn|winter)/);
-  if (range) { addSpan([SEASON_SPANS[range[1]][0], SEASON_SPANS[range[2]][1]]); return out; }
-  // Individual season words: "spring & fall peaks"
-  let matched = false;
-  for (const [word, span] of Object.entries(SEASON_SPANS)) {
-    if (new RegExp(`\\b${word}\\b`, 'i').test(s)) { addSpan(span); matched = true; }
+  if (!AMBIGUOUS_SEASON.test(s)) {
+    read(s);
+    return out.size ? out : null;
   }
-  if (matched) return out;
-  // Month tokens with optional range: "June–August", "Sep - Nov"
-  const tokens = [...s.matchAll(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec|january|february|march|april|june|july|august|september|october|november|december)[a-z]*\b/gi)]
-    .map((m) => MONTH_ABBR[m[1].toLowerCase()]);
-  if (tokens.length >= 2) {
-    const [a, b] = [tokens[0], tokens[tokens.length - 1]];
-    if (a <= b) for (let i = a; i <= b; i++) out.add(i);
-    else { for (let i = a; i < 12; i++) out.add(i); for (let i = 0; i <= b; i++) out.add(i); }
-    return out;
-  }
-  if (tokens.length === 1) out.add(tokens[0]);
+  // Qualified string: "Late Spring–Fall in many regions; varies by current /
+  // temperature", "Autumn–winter (regional)". The qualifier describes local
+  // variation, not an unknown season, so a concrete leading clause still counts
+  // — but only a leading clause ('check local regs; best in spring' stays
+  // unparsed, because nothing there says when).
+  const lead = s.split(/;|\u2014|,/)[0]
+    .replace(/\([^)]*\bregional\b[^)]*\)/g, ' ')
+    .replace(/\bin (?:many|most|some|all) regions\b/g, ' ');
+  if (!lead.trim() || CAVEAT_CLAUSE.test(lead)) return null;
+  read(lead);
   return out.size ? out : null;
 }
 

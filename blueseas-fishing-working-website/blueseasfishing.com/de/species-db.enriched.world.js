@@ -16,7 +16,7 @@
 
      habitat:"Tiefkalte Seen; Hauptseebecken, Buckel, Spitzen.",
 
-     baits:"Jigging Tubes, Schwimmköder, Löffel, toter Köder",
+     baits:"Jigging Tubes, Schwimmköder, Blinker, toter Köder",
 
      season:"Eiszeit tief; Frühling flach; Sommerthermokline",
 
@@ -24,13 +24,13 @@
 
 
 
-    {name:"Kokanee<x> 0</x> N", slug: "kokanee-salmon", sci:"Oncorhynchus nerka (Binnenland)", env:"Freshwater",
+    {name:"Kokanee-Lachs", slug: "kokanee-salmon", sci:"Oncorhynchus nerka (Binnenland)", env:"Freshwater",
 
      habitat:"Pelagisch, Schulbildung über tiefen Becken; Sommerthermokline.",
 
-     baits:"Dodger + Hoochie/Mais, kleine Löffel",
+     baits:"Dodger + Hoochie/Mais, kleine Blinker",
 
-     season:"Frühjahr Sommer",
+     season:"Frühjahr–Sommer",
 
      regions:["Flaming Gorge (UT/WY)", "Wallowa (OR)", "Stampede (CA)", "Binnenseen von British Columbia"]},
 
@@ -40,19 +40,19 @@
 
      habitat:"Flüsse + Seen während der Pisten; Seeausgänge.",
 
-     baits:"Fliegen (knochenfischartig spärlich), kleine Löffel",
+     baits:"Fliegen (knochenfischartig spärlich), kleine Blinker",
 
-     season:"Summer runs",
+     season:"Sommerläufe",
 
      regions:["Bristol Bay (AK)", "Fraser-System (BC)"]},
 
 
 
-    {name:"Rosa<x> 0</x> N", slug: "pink-salmon", sci:"Oncorhynchus gorbuscha", env:"Freshwater",
+    {name:"Rosa Lachs", slug: "pink-salmon", sci:"Oncorhynchus gorbuscha", env:"Freshwater",
 
      habitat:"Gezeiten zu niedrigeren Flüssen; Fahrspuren in Küstennähe.",
 
-     baits:"Kleine Löffel, Spinner, Jigs",
+     baits:"Kleine Blinker, Spinner, Jigs",
 
      season:"Sommerläufe in ungeraden Jahren (viele Gebiete)",
 
@@ -60,25 +60,25 @@
 
 
 
-    {name:"Chum Lachs", slug: "chum-salmon", sci:"Oncorhynchus keta", env:"Freshwater",
+    {name:"Ketalachs", slug: "chum-salmon", sci:"Oncorhynchus keta", env:"Freshwater",
 
      habitat:"Untere Flüsse, Gezeitenabschüttungen.",
 
      baits:"Jigs, Spinner, auffällige Fliegen",
 
-     season:"Late fall",
+     season:"Spätherbst",
 
      regions:["Alaska", "Puget Sound (WA)", "Flüsse in British Columbia"]},
 
 
 
-    {name:"Stierforelle", slug: "bull-trout", sci:"Salvelinus confluentus", env:"Freshwater",
+    {name:"Bullenforelle", slug: "bull-trout", sci:"Salvelinus confluentus", env:"Freshwater",
 
-     habitat:"Kalte, verbundene Flusssysteme; wandernd; tiefe Pools.",
+     habitat:"Kalte, miteinander verbundene Flusssysteme; wandernde Flüsse; tiefe Becken.",
 
-     baits:"Große Luftschlangen, Schwimmköder, Löffel",
+     baits:"Große Streamer, Schwimmköder, Blinker",
 
-     season:"Spring–Fall (wo offen)",
+     season:"Frühling–Herbst (sofern geöffnet)",
 
      regions:["Alberta/BC Flüsse", "Idaho/Montana Systeme"]},
 
@@ -86,13 +86,13 @@
 
     {name:"Arktische Äsche", slug: "arctic-grayling", sci:"Thymallus arcticus", env:"Freshwater",
 
-     habitat:"Kalte klare Flüsse/Seen; Riffles & Pools.",
+     habitat:"Kalte klare Flüsse/Seen; Stromschnellen und Gumpen.",
 
      baits:"Trockenfliegen, kleine Spinner, Mikrolöffel",
 
-     season:"Sommer-Frühherbst",
+     season:"Sommer–Frühherbst",
 
-     regions:["Alaska interior", "NWT/Yukon", "Montana high country"]},
+     regions:["Alaska interior", "NWT/Yukon", "Hochland von Montana"]},
 
 
 
@@ -100,9 +100,9 @@
 
      habitat:"Bürste/stehendes Holz; verschmutzte Reservoirs.",
 
-     baits:"Kleine Vorrichtungen, Elritzen, Klingen",
+     baits:"Kleine Montagen, Elritzen, Spinnköder",
 
-     season:"Prespawn-Inszenierung im Spätwinter; Frühlings-Spawn; Herbstschulen",
+     season:"Vorlaichzeit im Spätwinter; Frühlingslaich; Herbstschwärme",
 
      regions:["Mississippi reservoirs", "Oklahoma lakes", "Kentucky"]},
 
@@ -110,9 +110,9 @@
 
     {name:"Gelbbarsch", slug: "yellow-perch", sci:"Perca flavescens", env:"Freshwater",
 
-     habitat:"Unkrautkanten, mitteltiefe Abflachungen, Beckenschulen.",
+     habitat:"Krautkanten, mitteltiefe Flachwasserzonen, Schwärme im Becken.",
 
-     baits:"Kleine Vorrichtungen, Löffel, Elritzen",
+     baits:"Kleine Montagen, Blinker, Elritzen",
 
      season:"Ganzjährig; Prime Ice & Frühling/Herbst",
 
@@ -132,7 +132,7 @@
 
 
 
-    {name:"Flachkopfwelse", slug: "flathead-catfish", sci:"Pylodictis olivaris", env:"Freshwater",
+    {name:"Flachkopfwels", slug: "flathead-catfish", sci:"Pylodictis olivaris", env:"Freshwater",
 
      habitat:"Blockaden, tiefe Löcher, Außenbögen.",
 
@@ -146,23 +146,23 @@
 
     {name:"Alligatorhecht", slug: "alligator-gar", sci:"Atractosteus spatula", env:"Freshwater",
 
-     habitat:"Backwaters, Bayous, langsame Flüsse.",
+     habitat:"Altarme, Bayous, langsam fließende Flüsse.",
 
-     baits:"Lebend-/Schnittköder; Seilköder (Zahngewirr)",
+     baits:"Lebend-/Fetzenköder; Seilköder (verheddern sich in den Zähnen)",
 
-     season:"Warm months",
+     season:"Warme Monate",
 
      regions:["Trinity River (TX)", "Coastal TX/LA Bayous"]},
 
 
 
-    {name:"Kettenpflücker", slug: "chain-pickerel", sci:"Esox niger", env:"Freshwater",
+    {name:"Kettenhecht", slug: "chain-pickerel", sci:"Esox niger", env:"Freshwater",
 
-     habitat:"Unkrautige Buchten, Backwaters.",
+     habitat:"Unkrautige Buchten, Altarme.",
 
-     baits:"Spinnerbaits, Löffel, Jerkbaits",
+     baits:"Spinnerbaits, Blinker, Jerkbaits",
 
-     season:"Frühling-Fall; Winter im Süden",
+     season:"Frühling–Herbst; Winter im Süden",
 
      regions:["Südost-US-Teiche/-Seen", "Mittelatlantische Gezeitenbäche"]},
 
@@ -172,17 +172,17 @@
 
     {name:"Schwarzer Trommler", slug: "black-drum", sci:"Pogonias cromis", env:"Saltwater",
 
-     habitat:"Austernbarren, Kanäle, Surfschnitte; Anlegestellen.",
+     habitat:"Austernbänke, Kanäle, Brandungsrinnen; Molen.",
 
-     baits:"Krabben, Garnelen, Schnittköder; Jigs",
+     baits:"Krabben, Garnelen, Fetzenköder; Jigs",
 
      season:"Ganzjährig; große Trommelläufe im Frühling",
 
-     regions:["Laguna Madre (TX)", "Louisiana marshes", "Mosquito Lagoon (FL)", "Äußere Banken (NC)"]},
+     regions:["Laguna Madre (TX)", "Louisiana-Sümpfe", "Mosquito Lagoon (FL)", "Äußere Banken (NC)"]},
 
 
 
-    {name:"Schafkopf", slug: "sheepshead", sci:"Archosargus probatocephalus", env:"Saltwater",
+    {name:"Sträflings-Meerbrasse", slug: "sheepshead", sci:"Archosargus probatocephalus", env:"Saltwater",
 
      habitat:"Pfeiler, Anlegestellen, Austernbetten.",
 
@@ -190,17 +190,17 @@
 
      season:"Spätwinter-Frühlingsgipfel",
 
-     regions:["FL-Brücken/-einlässe", "Louisiana marshes", "TX-Anlegestellen"]},
+     regions:["FL-Brücken/-einlässe", "Louisiana-Sümpfe", "TX-Anlegestellen"]},
 
 
 
-    {name:"Schwarzer Sägebarsch", slug: "black-sea-bass", sci:"Centropristis striata", env:"Saltwater",
+    {name:"Schwarzer Seebarsch", slug: "black-sea-bass", sci:"Centropristis striata", env:"Saltwater",
 
      habitat:"Küstennahe Wracks/Riffe, Felsvorsprünge.",
 
-     baits:"Vorrichtungen, Tintenfischstreifen, Muscheln",
+     baits:"Montagen, Tintenfischstreifen, Muscheln",
 
-     season:"Spring–Fall (Tiefenverschiebungen mit Temp)",
+     season:"Frühling–Herbst (Tiefenverschiebungen mit der Temperatur)",
 
      regions:["NJ–MA Riffe", "Chesapeake/Virginia Wracks"]},
 
@@ -212,7 +212,7 @@
 
      baits:"Grüne Krabben, Asiatische Krabben auf Jigs",
 
-     season:"Frühling & Spätherbst Prime",
+     season:"Frühling & Spätherbst",
 
      regions:["RI/CT/NY Wracks/Riffe", "NJ Anlegestellen"]},
 
@@ -220,45 +220,45 @@
 
     {name:"Blaufisch", slug: "bluefish", sci:"Pomatomus saltatrix", env:"Saltwater",
 
-     habitat:"Surfrisse, Buchten, Blitze auf Köderschulen.",
+     habitat:"Brandungsströmungen, Einlässe, Blitzangriffe auf Köderfischschwärme.",
 
-     baits:"Metalle, Oberwasser, Schwimmer; Schnittköder",
+     baits:"Metalle, Oberflächenköder, Schwimmköder; Fetzenköder",
 
-     season:"Frühlings-Fall-Migrationen",
+     season:"Frühling–Herbst-Migrationen",
 
      regions:["NY–MA Surf", "NJ Rips", "Äußere Banken (NC)"]},
 
 
 
-    {name:"Makrele", slug: "atlantic-mackerel", sci:"Scomber scombrus", env:"Saltwater",
+    {name:"Atlantische Makrele", slug: "atlantic-mackerel", sci:"Scomber scombrus", env:"Saltwater",
 
-     habitat:"Schulen Nearshore/Offshore; Strukturkanten.",
+     habitat:"Schwärme in Küstennähe und auf hoher See; Ränder von Strukturen.",
 
      baits:"Sabikis, kleine Metalle, Federn",
 
-     season:"Frühjahr-Frühsommer",
+     season:"Frühling–Frühsommer",
 
      regions:["Golf von Maine", "UK/IE-Küsten (auch in EU-Packung)"]},
 
 
 
-    {name:"Falscher Weißer Thun (Little Tunny)", slug: "false-albacore-little-tunny", sci:"Euthynnus alletteratus", env:"Saltwater",
+    {name:"Falscher Weißer Thun (Kleiner Thun)", slug: "false-albacore-little-tunny", sci:"Euthynnus alletteratus", env:"Saltwater",
 
-     habitat:"Nearshore-Blitze auf Glasminnows; Risse.",
+     habitat:"Blitzangriffe auf Glasfische in Küstennähe; Strömungen.",
 
-     baits:"Epoxidschablonen, Metalle, kleine Fliegen",
+     baits:"Epoxy-Jigs, Metallköder, kleine Fliegen",
 
-     season:"Spätsommer-Fall",
+     season:"Spätsommer–Herbst",
 
      regions:["Cape Cod–NJ (Herbstlauf)", "Äußere Banken (NC)"]},
 
 
 
-    {name:"Kalifornischer Schafskopf", slug: "california-sheephead", sci:"Semicossyphus pulcher", env:"Saltwater",
+    {name: "Kalifornisches Schafskopf", slug: "california-sheephead", sci:"Semicossyphus pulcher", env:"Saltwater",
 
      habitat:"Kelpwälder, Riffe, Felsformationen.",
 
-     baits:"Crabs/shrimp, squid; jigs",
+     baits:"Krabben/Garnelen, Tintenfisch; Jigs",
 
      season:"Ganzjährig (bester Sommer/Herbst)",
 
@@ -272,19 +272,19 @@
 
      baits:"Schwimmköder, Oberflächeneisen, Kunststoffe",
 
-     season:"Spätfrühling-Fall",
+     season:"Spätfrühling–Herbst",
 
      regions:["Catalina/Palos Verdes (CA)", "La Jolla Seetang (CA)"]},
 
 
 
-    {name:"Zinnoberroter Steinfisch", slug: "vermilion-rockfish", sci:"Sebastes miniatus", env:"Saltwater",
+    {name:"Zinnoberroter Felsenbarsch", slug: "vermilion-rockfish", sci:"Sebastes miniatus", env:"Saltwater",
 
      habitat:"Tiefe Riffe/Felsvorsprünge; harter Boden.",
 
-     baits:"Vorrichtungen, Köderanlagen, langsame Steigung",
+     baits:"Montagen, Köderanlagen, langsame Steigung",
 
-     season:"Open seasons vary",
+     season:"Variiert je nach Region",
 
      regions:["Monterey/Carmel (Kalifornien)", "Oregon/WA Riffe"]},
 
@@ -296,7 +296,7 @@
 
      baits:"Jigs mit Köder, Schwimmköder",
 
-     season:"Rockfish seasons",
+     season:"Saison für Felsenbarsche",
 
      regions:["Zentral-/Nordkalifornien, Oregon, Washington"]},
 
@@ -304,7 +304,7 @@
 
     // ===== Offshore — Pelagics (global use) =====
 
-    {name:"Gelbflossenthun", slug: "yellowfin-tuna", sci:"Thunnus albacares", env:"Saltwater",
+    {name:"Gelbflossenthunfisch", slug: "yellowfin-tuna", sci:"Thunnus albacares", env:"Saltwater",
 
      habitat:"Blaues Wasser, Temperaturunterbrechungen, Stromkanten.",
 
@@ -316,13 +316,13 @@
 
 
 
-    {name:"Blauflossenthun", slug: "bluefin-tuna", sci:"Thunnus thynnus", env:"Saltwater",
+    {name:"Blauflossenthunfisch", slug: "bluefin-tuna", sci:"Thunnus thynnus", env:"Saltwater",
 
      habitat:"Offshore-Köderkonzentrationen; Regalkanten.",
 
      baits:"Stickbaits, Poppers, Jigs, Lebendköder; Trolled Spread",
 
-     season:"Variiert (Frühling-Fall in NA/EU)",
+     season:"Variiert (Frühling–Herbst in NA/EU)",
 
      regions:["Cape Cod/Golf von Maine", "Äußere Banken (NC)", "Mittelmeer"]},
 
@@ -340,7 +340,7 @@
 
 
 
-    {name:"Atlantischer Blauer Marlin", slug: "blue-marlin", sci:"Makaira nigricans", env:"Saltwater",
+    {name:"Blauer Marlin", slug: "blue-marlin", sci:"Makaira nigricans", env:"Saltwater",
 
      habitat:"Tiefblaues Wasser in der Nähe von Seebergen; Köderkonzentrationen.",
 
@@ -378,15 +378,15 @@
 
     // ===== Europe (fresh + salt) =====
 
-    {name:"Atlantik Salmon", slug: "atlantic-salmon", sci:"Salmo salar", env:"Freshwater",
+    {name:"Atlantischer Lachs", slug: "atlantic-salmon", sci:"Salmo salar", env:"Freshwater",
 
-     habitat:"Riffles, Pools, Runs; klassische Lachsflüsse.",
+     habitat:"Stromschnellen, Gumpen, Fließstrecken; klassische Lachsflüsse.",
 
-     baits:"Fliege (Haarflügel, Tuben), Spinner, Löffel",
+     baits:"Fliege (Haarflügel, Tuben), Spinner, Blinker",
 
-     season:"Variiert am Fluss; Frühlings-Fall",
+     season:"Variiert je nach Fluss; Frühling–Herbst",
 
-     regions:["Norwegen Gaula", "Schottland Spey/Dee", "Iceland rivers", "Russland Kola"]},
+     regions:["Norwegen Gaula", "Schottland Spey/Dee", "Flüsse Islands", "Russland Kola"]},
 
 
 
@@ -396,7 +396,7 @@
 
      baits:"Jigged Shads, Kurbelköder, lebende Köder",
 
-     season:"Frühling-Fall; Nacht im Sommer",
+     season:"Frühling–Herbst; Nacht im Sommer",
 
      regions:["Becken Ostsee/Elbe/Donau", "UK-Reservoirs (bestückt)"]},
 
@@ -404,23 +404,23 @@
 
     {name:"Europäischer Barsch", slug: "european-perch", sci:"Perca fluviatilis", env:"Freshwater",
 
-     habitat:"Weedlines, Piers, Kanäle; Schwärmen von Raubtieren.",
+     habitat:"Krautkanten, Molen, Kanäle; dicht beieinander stehende Raubfische.",
 
      baits:"Kleine weiche Kunststoffe, Spinner, Dropshot",
 
      season:"Ganzjährig; bester Frühling/Herbst",
 
-     regions:["UK-Kanäle/-Seen", "Scandinavia lakes", "Flüsse in der Mitte der EU"]},
+     regions:["UK-Kanäle/-Seen", "Skandinavische Seen", "Flüsse in der Mitte der EU"]},
 
 
 
     {name:"Schleie", slug: "tench", sci:"Tinca tinca", env:"Freshwater",
 
-     habitat:"Weedy Stillwaters; Margen; warme Monate aktiv.",
+     habitat:"Verkrautete Stillgewässer; Uferbereiche; in den warmen Monaten aktiv.",
 
      baits:"Würmer, Mais, Brot, Boilies (Method Feeder)",
 
-     season:"FRÜHLING SOMMER",
+     season:"Spätfrühling–Sommer",
 
      regions:["UK/EU Stillgewässer & Kanäle"]},
 
@@ -428,53 +428,53 @@
 
     {name:"Barbe", slug: "barbel", sci:"Barbus barbus", env:"Freshwater",
 
-     habitat:"Schotterpisten, schnelle Flüsse; auf dem Grund.",
+     habitat:"Schotterwege, reißende Flüsse; am Grund.",
 
      baits:"Pellets, Boilies, Fleisch, Käse; Feeder-Rigs",
 
-     season:"Sommer-Fall",
+     season:"Sommer–Herbst",
 
      regions:["Fluss Wye/Trent/Severn (GB)", "Rhein/Seine/Donau"]},
 
 
 
-    {name:"Döbel", slug: "european-chub", sci:"Squalius cephalus", env:"Freshwater",
+    {name:"Europäischer Döbel", slug: "european-chub", sci:"Squalius cephalus", env:"Freshwater",
 
-     habitat:"Flüsse mit Abdeckung; Kanten; Brückenbecken.",
+     habitat:"Flüsse mit Ufervegetation; Uferbereiche; Brückenbecken.",
 
      baits:"Brot, Würmer, kleine Köder, Fliegen",
 
-     season:"Ganzjährig; Low-Clear-Water-Sight-Fishing",
+     season:"Ganzjährig; Sichtangeln in niedrigem, klarem Wasser",
 
      regions:["UK/EU Flüsse & Kanäle"]},
 
 
 
-    {name:"Wolfsbarsch", slug: "european-seabass", sci:"Dicentrarchus labrax", env:"Saltwater",
+    {name:"Europäischer Wolfsbarsch", slug: "european-seabass", sci:"Dicentrarchus labrax", env:"Saltwater",
 
-     habitat:"Surfstrände, Flussmündungen, Felsspuren.",
+     habitat:"Surfstrände, Flussmündungen, Felsformationen.",
 
      baits:"Weiche Kunststoffe, Oberflächenstopfen, Metalle, Köder",
 
-     season:"Spätfrühling-Herbst",
+     season:"Spätfrühling–Herbst",
 
-     regions:["UK/IE/FR Atlantikküste", "Mediterranean harbors"]},
+     regions:["UK/IE/FR Atlantikküste", "Mittelmeerhäfen"]},
 
 
 
-    {name:"Meerbrasse", slug: "gilthead-seabream", sci:"Sparus aurata", env:"Saltwater",
+    {name:"Goldbrasse", slug: "gilthead-seabream", sci:"Sparus aurata", env:"Saltwater",
 
-     habitat:"Mediterrane Fels-/Sandbuchten; Häfen.",
+     habitat:"Felsige/sandige Buchten des Mittelmeers; Häfen.",
 
-     baits:"Krabben, Garnelen, Schalentiere; kleine Vorrichtungen",
+     baits:"Krabben, Garnelen, Schalentiere; kleine Montagen",
 
-     season:"Warm months",
+     season:"Warme Monate",
 
      regions:["Küste Spanien/Italien/Griechenland"]},
 
 
 
-    {name:"Kabeljau", slug: "atlantic-cod", sci:"Gadus morhua", env:"Saltwater",
+    {name:"Atlantischer Kabeljau", slug: "atlantic-cod", sci:"Gadus morhua", env:"Saltwater",
 
      habitat:"Ufer, Wracks, Riffe; kälteres Wasser.",
 
@@ -482,17 +482,17 @@
 
      season:"Winterfrühling in vielen Bereichen",
 
-     regions:["Norway fjords", "Island", "UK Nordsee Wracks"]},
+     regions:["Norwegens Fjorde", "Island", "UK Nordsee Wracks"]},
 
 
 
     {name:"Pollack", slug: "pollack", sci:"Pollachius pollachius", env:"Saltwater",
 
-     habitat:"Seetang-Felsspuren, Wracks; Mittelwasserjäger.",
+     habitat:"Kelpbewachsene Felsformationen, Wracks; Verfolger im Mittelwasser.",
 
      baits:"Schatten auf Jigheads, Metalle",
 
-     season:"der Frühling, den Herbst",
+     season:"Frühling–Herbst",
 
      regions:["UK/IE Atlantikküste", "Bretagne"]},
 
@@ -500,11 +500,11 @@
 
     {name:"Steinbutt", slug: "turbot", sci:"Scophthalmus maximus", env:"Saltwater",
 
-     habitat:"Sandige Ufer in der Nähe von Gezeitenabfahrten; Surfstrände.",
+     habitat:"Sandige Ufer in Gezeitennähe; Surfstrände.",
 
      baits:"Fischstreifen, Sandalen; Schlepplöffel",
 
-     season:"Frühjahr Sommer",
+     season:"Frühling–Sommer",
 
      regions:["Nordseebänke", "Biscay beaches"]},
 
@@ -512,37 +512,37 @@
 
     // ===== Australia / New Zealand / Pacific =====
 
-    {name:"Baramundi", slug: "barramundi", sci:"Lates calcarifer", env:"Brackish",
+    {name:"Barramundi", slug: "barramundi", sci:"Lates calcarifer", env:"Brackish",
 
-     habitat:"Mangrovenbäche, Haken, Abflüsse; Aufstauungen.",
+     habitat:"Mangrovenbäche, Baumstümpfe, Entwässerungsgräben; Stauseen.",
 
      baits:"Hardbodies, weiche Vibes, Schwimmköder; lebende Meerbarbe",
 
-     season:"Tropische Regenzeit gebaut; Aufstauungen ganzjährig",
+     season:"Aufbau während der tropischen Regenzeit; Stauseen ganzjährig",
 
      regions:["NT/QLD Gezeitenbäche (AU)", "Kakadu Billabongs (AU)", "Oberseitige Dämme"]},
 
 
 
-    {name:"Murray Cod", slug: "murray-cod", sci:"Maccullochella peelii", env:"Freshwater",
+    {name:"Murray-Kabeljau", slug: "murray-cod", sci:"Maccullochella peelii", env:"Freshwater",
 
-     habitat:"Große Flusshälse, Felsbarren; Hinterhalt schlägt zu.",
+     habitat:"Große Hindernisse im Fluss, Felsbänke; Hinterhaltangriffe.",
 
      baits:"Große Schwimmköder, Wakebaits, Spinnerbaits",
 
-     season:"Im Frühjahr (AU) geschlossen; Hauptsommer/Herbst",
+     season:"Im Frühling geschlossen (AU); Hauptsaison Sommer/Herbst",
 
      regions:["Murray-Darling-Becken (AU)"]},
 
 
 
-    {name:"Australischer Bass", slug: "australian-bass", sci:"Macquaria novemaculeata", env:"Freshwater",
+    {name:"Australischer Barsch", slug: "australian-bass", sci:"Macquaria novemaculeata", env:"Freshwater",
 
-     habitat:"Ostküstenflüsse; Hänge/Stromschnellen; Brackwasser im Winter.",
+     habitat:"Flüsse an der Ostküste; Hindernisse/Stromschnellen; im Winter brackig.",
 
      baits:"Oberflächendreher, Spinnerköder, Kunststoffe",
 
-     season:"Sommeroberfläche; Winterbrackisch geschult",
+     season:"Sommerliche Oberfläche; winterliche Brackwasserschwärme",
 
      regions:["NSW/QLD Rivers (AU)"]},
 
@@ -550,59 +550,59 @@
 
     {name:"Dunkler Flachkopf", slug: "dusky-flathead", sci:"Platycephalus fuscus", env:"Saltwater",
 
-     habitat:"Mündungssandböden, Abflüsse, Drop-offs; Sit-and-Ambush.",
+     habitat:"Sandbänke in Flussmündungen, Gräben, Abbruchkanten; Lauerjagd.",
 
      baits:"Weiche Kunststoffe, Vibes, Garnelenköder",
 
-     season:"der Frühling, den Herbst",
+     season:"Frühling–Herbst",
 
      regions:["NSW/QLD-Mündungen (AU)"]},
 
 
 
-    {name:"Schnapper (Australasian)", slug: "snapper-australasian", sci:"Pagrus auratus", env:"Saltwater",
+    {name:"Schnapper (Australasiatisch)", slug: "snapper-australasian", sci:"Pagrus auratus", env:"Saltwater",
 
-     habitat:"Riffe, Muschelbetten, Kanäle; Köderschulen.",
+     habitat:"Riffe, Muschelbänke, Kanäle; Köderfischschwärme.",
 
      baits:"Softbaits, Micro-Jigs, Ledger-Rigs",
 
-     season:"Frühlings-Spawn; Herbst-Aufarbeitungen",
+     season:"Frühjahrslaich; Herbstaufarbeitungen",
 
      regions:["Hauraki Gulf (Neuseeland)", "SA/VIC Riffe (AU)"]},
 
 
 
-    {name:"Gelbschwanz-Kingfish", slug: "yellowtail-kingfish", sci:"Seriola lalandi", env:"Saltwater",
+    {name:"Gelbschwanzmakrele", slug: "yellowtail-kingfish", sci:"Seriola lalandi", env:"Saltwater",
 
-     habitat:"Stifte, Stromkanten, Seetangleisten.",
+     habitat:"Pins, Strömungskanten, Kelpvorsprünge.",
 
      baits:"Lebendköder, Topwater Stickbaits, Jigs",
 
-     season:"Sommer/Herbst",
+     season:"Sommer–Herbst",
 
      regions:["Bay of Islands (Neuseeland)", "NSW Südküste (AU)"]},
 
 
 
-    {name:"Riesenmakrele (GT)", slug: "giant-trevally-gt", sci:"Caranx ignobilis", env:"Saltwater",
+    {name:"Riesentrevally (GT)", slug: "giant-trevally-gt", sci:"Caranx ignobilis", env:"Saltwater",
 
-     habitat:"Riffkanten, Bommies, Surfbreaks.",
+     habitat:"Riffkanten, Korallenblöcke, Brandungszonen.",
 
      baits:"Große Poppers, Stickbaits, Jigs",
 
-     season:"Tropical warm months",
+     season:"Tropische warme Monate",
 
      regions:["Korallenmeer-Atolle", "Malediven", "Simbabwe Somalia"]},
 
 
 
-    {name:"Makrelen", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
+    {name:"Spanische Makrele", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
 
      habitat:"Landzungen, Riffpunkte, Köderschulen.",
 
      baits:"Elritzen, Metallscheiben, lebende Köder",
 
-     season:"Warm months",
+     season:"Warme Monate",
 
      regions:["QLD/Nord-AU", "PNG/Indonesien"]},
 
@@ -612,9 +612,9 @@
 
     {name:"Mahseer (Golden)", slug: "mahseer-golden", sci:"Tor putitora", env:"Freshwater",
 
-     habitat:"Vorgebirgige Flüsse; schnelle Läufe/Pools; wandernd.",
+     habitat:"Flüsse im Vorgebirge; schnell fließende Gewässer/Gumpen; Wanderflüsse.",
 
-     baits:"Löffel, Spinner, Pfropfen; Teig/Köder in einigen Regionen",
+     baits:"Blinker, Spinner, Pfropfen; Teig/Köder in einigen Regionen",
 
      season:"Post-Monsun-Tropfen; Winter niedrig klar",
 
@@ -622,15 +622,15 @@
 
 
 
-    {name:"Schlangenkopf (Riese)", slug: "snakehead-giant", sci:"Channa micropeltes", env:"Freshwater",
+    {name:"Schlangenkopf (Riesen-)", slug: "snakehead-giant", sci:"Channa micropeltes", env:"Freshwater",
 
-     habitat:"Von Unkraut erstickte Seen/Kanäle; Raubtier aus dem Hinterhalt.",
+     habitat:"Mit Wasserpflanzen überwucherte Seen/Kanäle; Lauerjäger.",
 
      baits:"Frösche, Summerköder, Schwimmköder; lebende Köder",
 
-     season:"Hochwasser in der Regenzeit; Angeln bei niedrigem Wasserstand",
+     season:"Hochwasser in der Regenzeit; Sichtfischen bei Niedrigwasser",
 
-     regions:["Malaysia/Thailand Stauseen", "Borneo lakes"]},
+     regions:["Malaysia/Thailand Stauseen", "Borneo-Seen"]},
 
 
 
@@ -638,19 +638,19 @@
 
      habitat:"Große Flüsse, Teiche, Stauseen.",
 
-     baits:"Teig/Attas, Mais, Brot; Method Feeder",
+     baits:"Teig/Atta, Mais, Brot; Methodenfütterung",
 
-     season:"Warme Monate; Monsunabhängig",
+     season:"Warme Monate; abhängig vom Monsun",
 
      regions:["Gangesbecken (IN/BD)", "Pakistan canals"]},
 
 
 
-    {name:"Riesen-Mekong-Wels", slug: "giant-mekong-catfish", sci:"Pangasianodon gigas", env:"Freshwater",
+    {name:"Riesenwels aus dem Mekong", slug: "giant-mekong-catfish", sci:"Pangasianodon gigas", env:"Freshwater",
 
-     habitat:"Große Flusskanäle; tiefe Löcher; Stauseen (bestückt).",
+     habitat:"Große Flussläufe; tiefe Löcher; (mit Fischen besetzte) Stauseen.",
 
-     baits:"Pellet-/Groundbait-Methoden; in einigen Bereichen leben/schneiden",
+     baits:"Pellet-/Groundbait-Methoden; Lebendköder/Fetzenköder in einigen Gebieten",
 
      season:"Variiert; oft warme Monate",
 
@@ -658,13 +658,13 @@
 
 
 
-    {name:"Siamkarpfen", slug: "siamese-carp", sci:"Catlocarpio siamensis", env:"Freshwater",
+    {name:"Siamesischer Karpfen", slug: "siamese-carp", sci:"Catlocarpio siamensis", env:"Freshwater",
 
-     habitat:"Überschwemmungsgebiete, Stauseen (bestückt).",
+     habitat:"Überschwemmungsgebiete, Stauseen (mit Fischbesatz).",
 
-     baits:"Boilies/Pellets/Methode; schweres Gerät",
+     baits:"Boilies/Pellets/Methodenfütterung; schweres Gerät",
 
-     season:"Warm months",
+     season:"Warme Monate",
 
      regions:["Thailändische Stauseen/Fischerei"]},
 
@@ -674,7 +674,7 @@
 
     {name:"Nilbarsch", slug: "nile-perch", sci:"Lates niloticus", env:"Freshwater",
 
-     habitat:"See-/Flussstruktur, Drop-offs; Hinterhalt.",
+     habitat:"See-/Flussstrukturen, Abbruchkanten; Hinterhalt.",
 
      baits:"Tiefe Schwimmköder, lebende Köder, Trolling-Plugs",
 
@@ -686,9 +686,9 @@
 
     {name:"Tigerfisch", slug: "tigerfish", sci:"Hydrocynus vittatus", env:"Freshwater",
 
-     habitat:"Schnelle Flüsse; Sandbänke/Wirbel; freie Abfahrten.",
+     habitat:"Schnell fließende Flüsse; Sandbänke/Strömungen; klare Wasserläufe.",
 
-     baits:"Spinner, Löffel, Elritzen; Drahtführer",
+     baits:"Spinner, Blinker, Elritzen; Drahtführer",
 
      season:"Trockenzeit (niedrigere, klarere Strömungen)",
 
@@ -696,37 +696,37 @@
 
 
 
-    {name:"Gelbfisch (Smallmouth)", slug: "yellowfish-smallmouth", sci:"Labeobarbus aeneus", env:"Freshwater",
+    {name:"Gelbfisch (Schwarzbarsch)", slug: "yellowfish-smallmouth", sci:"Labeobarbus aeneus", env:"Freshwater",
 
-     habitat:"Riffles/Läufe; Angeln; Fliegen/Ködern.",
+     habitat:"Stromschnellen/Rinnen; Sichtfischen; Fliegenfischen/Köderfischen.",
 
      baits:"Nymphen, kleine Kurbeln, weiche Kunststoffe",
 
-     season:"der Frühling, den Herbst",
+     season:"Frühling–Herbst",
 
      regions:["Vaal (ZA)"]},
 
 
 
-    {name:"Südafrikanischer Galjoen", slug: "galjoen", sci:"Dichistius capensis", env:"Saltwater",
+    {name:"Galjoen", slug: "galjoen", sci:"Dichistius capensis", env:"Saltwater",
 
-     habitat:"Südafrikanische Surffelsen; Wildwasser.",
+     habitat:"Südafrikanische Brandungsfelsen; Weißwasser.",
 
-     baits:"Roter Köder/Miesmuscheln; kleine Jigs",
+     baits:"Redbait/Miesmuscheln; kleine Jigs",
 
-     season:"Winterfrühling (kühleres Wasser)",
+     season:"Winter–Frühling (kühleres Wasser)",
 
      regions:["Felsstrände Westkap (ZA)"]},
 
 
 
-    {name:"Kob (dunkler/gefleckter Kob)", slug: "kob-dusky-spotted", sci:"Argyrosomus japonicus", env:"Saltwater",
+    {name:"Kob (Dunkel/Gefleckt)", slug: "kob-dusky-spotted", sci:"Argyrosomus japonicus", env:"Saltwater",
 
-     habitat:"Surflöcher, Flussmündungen, Flussmündungen.",
+     habitat:"Brandungslöcher, Flussmündungen, Ästuare.",
 
      baits:"Lebende Meeräsche, weiche Kunststoffe, Bucktails",
 
-     season:"Herbst-Winter (regional)",
+     season:"Herbst–Winter (regional)",
 
      regions:["Südafrikanische Küste", "Westaustralien (als Mulloway)"]},
 
@@ -734,11 +734,11 @@
 
     // ===== South America / Caribbean =====
 
-    {name:"Grüner Augenfleck Kammbarsch", slug: "peacock-bass", sci:"Cichla temensis", env:"Freshwater",
+    {name:"Pfauenbarsch", slug: "peacock-bass", sci:"Cichla temensis", env:"Freshwater",
 
-     habitat:"Überschwemmtes Holz, Lagunen; explosives Oberwasser.",
+     habitat:"Überflutete Wälder, Lagunen; explosive Bisse an der Oberfläche.",
 
-     baits:"Große Requisitenköder, Stickbaits, Jigs",
+     baits:"Große Propellerköder, Stickbaits, Jigs",
 
      season:"Trockenzeit (Niedrigwasser)",
 
@@ -746,35 +746,35 @@
 
 
 
-    {name:"Goldenes Dorado", slug: "golden-dorado", sci:"Salminus brasiliensis", env:"Freshwater",
+    {name:"Goldener Dorado", slug: "golden-dorado", sci:"Salminus brasiliensis", env:"Freshwater",
 
      habitat:"Schnelle Läufe, Felsnähte; schwere Struktur.",
 
-     baits:"Streamer, Jerkbaits, Löffel (Drahtführer)",
+     baits:"Streamer, Jerkbaits, Blinker (Drahtführer)",
 
-     season:"Frühjahr-Herbst (regional)",
+     season:"Frühling–Herbst (regional)",
 
-     regions:["Ibera-Sumpf (AR)", "Bolivia jungle rivers", "Uruguay-Fluss"]},
+     regions:["Ibera-Sumpf (AR)", "Boliviens Dschungelflüsse", "Uruguay-Fluss"]},
 
 
 
     {name:"Pacu", slug: "pacu", sci:"Colossoma/Piaractus spp.", env:"Freshwater",
 
-     habitat:"Langsame Flüsse, überschwemmte Wälder.",
+     habitat:"Langsam fließende Flüsse, überflutete Wälder.",
 
      baits:"Fruit, nuts, corn, pellets; flies",
 
-     season:"Hoher Wassertropfen; warme Monate",
+     season:"Hohe Wasserstände führen zu Fruchtfall; warme Monate",
 
      regions:["Amazonasbecken (BR/PE/BO)"]},
 
 
 
-    {name:"Piraíba (Lau Lau)", slug: "pira-ba-lau-lau", sci:"Brachyplatystoma filamentosum", env:"Freshwater",
+    {name: "Riesenantennenwels", slug: "pira-ba-lau-lau", sci:"Brachyplatystoma filamentosum", env:"Freshwater",
 
      habitat:"Tiefe Amazon-Kanäle; Zusammenflüsse.",
 
-     baits:"Riesige Schnittköder; schweres Tackle",
+     baits:"Riesige Fetzenköder; schweres Tackle",
 
      season:"Variiert je nach Fluss; oft fallendes Wasser",
 
@@ -786,9 +786,9 @@
 
      habitat:"Schnelle felsige Läufe und Stürze; sauerstoffreiches Wasser.",
 
-     baits:"Große Löffel, Vorrichtungen, Stickbaits; große Luftschlangen",
+     baits:"Große Blinker, Montagen, Stickbaits; große Streamer",
 
-     season:"Lower water periods",
+     season:"Perioden mit Niedrigwasser",
 
      regions:["Orinoco-/Amazonas-Stämme (VE/CO/BR)"]},
 
@@ -796,23 +796,23 @@
 
     {name:"Knochenfisch", slug: "bonefish", sci:"Albula vulpes", env:"Saltwater",
 
-     habitat:"Flache Wohnungen, Schildkrötengras, Sand.",
+     habitat:"Flache Uferzonen, Seegras, Sand.",
 
-     baits:"Kleine Garnelenfliegen, Schablonen",
+     baits:"Kleine Garnelenfliegen, Jigs",
 
-     season:"Ganzjährige Tropen; Gezeiten + SONNENWINKEL-TASTE",
+     season:"Ganzjährige Tropen; Gezeiten- und Sonnenstandschlüssel",
 
      regions:["Aruba", "Florida Keys", "Yucatán"]},
 
 
 
-    {name:"Genehmigung", slug: "permit", sci:"Trachinotus falcatus", env:"Saltwater",
+    {name:"Permit", slug: "permit", sci:"Trachinotus falcatus", env:"Saltwater",
 
-     habitat:"Flache Wohnungen; Schwanzfische; vorsichtig.",
+     habitat:"Flache Uferzonen; jagende Fische; vorsichtig.",
 
-     baits:"Krabbenfliegen, kleine Vorrichtungen; lebende Krabben",
+     baits:"Krabbenfliegen, kleine Montagen; lebende Krabben",
 
-     season:"Frühjahr-Herbst (Gezeitenfenster)",
+     season:"Frühling–Herbst (Gezeitenfenster)",
 
      regions:["Belize", "Yucatán", "Tasten"]},
 

@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abonnieren – Monatliche und wöchentliche Angelbriefe – Blue Seas Fishing</title>
   <meta name="robots" content="noindex,follow">
-    <meta name="description" content="Zwei E-Mail-Briefs, erstellt aus unserer Datenbank mit 548 Arten. Abonnieren Sie eines oder beide.">
+    <meta name="description" content="Zwei E-Mail-Briefs, erstellt aus unserer Datenbank mit 1129 Arten. Abonnieren Sie eines oder beide.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@
         <section class="section" style="padding-bottom: 40px;">
             <div style="text-align:center; max-width: 640px; margin: 0 auto;">
                 <h1>Bleiben Sie auf dem Laufenden</h1>
-                <p class="lead" style="color:#64748b">Zwei E-Mail-Briefs, erstellt aus unserer Datenbank mit 548 Arten. Abonnieren Sie eines oder beide – mit einem Klick können Sie sich von jeder E-Mail abmelden.</p>
+                <p class="lead" style="color:#64748b">Zwei E-Mail-Briefs, erstellt aus unserer Datenbank mit 1129 Arten. Abonnieren Sie eines oder beide – mit einem Klick können Sie sich von jeder E-Mail abmelden.</p>
             </div>
 
             <!-- Shown only when BOTH subscriptions are active -->
@@ -117,7 +117,7 @@
                     <div id="card-weekly" class="sub-card">
                         <div class="cadence">Wöchentlich</div>
                         <h2><i class="fas fa-fish" style="color:#1d4ed8"></i> Wöchentlicher regionaler Snack-Brief</h2>
-                        <p style="color:#64748b;margin:6px 0 0">Jede Woche: Zielarten, beste Köder und Saisonfenster für <strong>Ihre Region</strong> – direkt aus der 548-Arten-Datenbank.</p>
+                        <p style="color:#64748b;margin:6px 0 0">Jede Woche: Zielarten, beste Köder und Saisonfenster für <strong>Ihre Region</strong> – direkt aus der 1129-Arten-Datenbank.</p>
                         <form id="form-weekly">
                             <label for="w-email">E-Mail-Adresse</label>
                             <input type="email" id="w-email" placeholder="ihre_adresse@example.com" required>
@@ -205,6 +205,15 @@
   function save() { try { localStorage.setItem('bsf_subs_v1', JSON.stringify(state)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
+  // Runtime messages (localized per language)
+  var STR = {
+    subscribing: 'Abonnieren…',
+    failed: 'Das Abonnement ist fehlgeschlagen.',
+    inbox: 'Überprüfen Sie zur Bestätigung Ihren Posteingang.',
+    unavailable: 'Der Dienst ist vorübergehend nicht verfügbar.',
+    region: 'Bitte wählen Sie Ihre Region aus.'
+  };
+
   function render() {
     var both = state.monthly && state.weekly;
     document.getElementById('done-both').hidden = !both;
@@ -275,20 +284,22 @@
     var email = document.getElementById('m-email').value.trim();
     var btn = e.currentTarget.querySelector('button');
     btn.disabled = true;
-    msg('m-msg', 'Subscribing…');
+    msg('m-msg', STR.subscribing);
     var body = new URLSearchParams({
       email: email,
       state: document.getElementById('m-state').value,
       consent: 'yes',
-      source: 'subscribe-page'
+      source: 'subscribe-page',
+      lang: (document.documentElement.lang || 'en').slice(0, 2)
     });
     fetch('/api/newsletter.php', { method: 'POST', body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) throw new Error(j.error || 'Subscription failed.');
+        if (!j.ok) throw new Error(j.error || STR.failed);
+        if (j.data && j.data.status === 'pending') { msg('m-msg', j.data.message || STR.inbox); return; }
         done('monthly', email);
       })
-      .catch(function (err) { msg('m-msg', err.message || 'Service temporarily unavailable.', true); })
+      .catch(function (err) { msg('m-msg', err.message || STR.unavailable, true); })
       .finally(function () { btn.disabled = false; });
   });
 
@@ -296,24 +307,26 @@
     e.preventDefault();
     var email = document.getElementById('w-email').value.trim();
     var region = document.getElementById('w-region').value;
-    if (!region) { msg('w-msg', 'Please choose your region.', true); return; }
+    if (!region) { msg('w-msg', STR.region, true); return; }
     var btn = e.currentTarget.querySelector('button');
     btn.disabled = true;
-    msg('w-msg', 'Subscribing…');
+    msg('w-msg', STR.subscribing);
     var body = new URLSearchParams({
       action: 'subscribe',
       email: email,
       region: region,
       consent: 'yes',
-      source: 'subscribe-page'
+      source: 'subscribe-page',
+      lang: (document.documentElement.lang || 'en').slice(0, 2)
     });
     fetch('/api/brief-subscribe.php', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (!j.ok) throw new Error(j.error || 'Subscription failed.');
+        if (!j.ok) throw new Error(j.error || STR.failed);
+        if (j.data && j.data.status === 'pending') { msg('w-msg', j.data.message || STR.inbox); return; }
         done('weekly', email);
       })
-      .catch(function (err) { msg('w-msg', err.message || 'Service temporarily unavailable.', true); })
+      .catch(function (err) { msg('w-msg', err.message || STR.unavailable, true); })
       .finally(function () { btn.disabled = false; });
   });
 })();

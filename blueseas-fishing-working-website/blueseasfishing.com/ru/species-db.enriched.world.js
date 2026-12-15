@@ -462,7 +462,7 @@
 
 
 
-    {name:"LESHCH MORSKOI", slug: "gilthead-seabream", sci:"Sparus aurata", env:"Saltwater",
+    {name: "Золотистый спар", slug: "gilthead-seabream", sci:"Sparus aurata", env:"Saltwater",
 
      habitat:"Средиземноморские скалистые/песчаные бухты; гавани.",
 

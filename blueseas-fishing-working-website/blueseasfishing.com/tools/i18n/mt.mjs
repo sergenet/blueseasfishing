@@ -44,6 +44,20 @@ const GLOSSARY = [
   'Wikimedia Commons',
   'Piscifun',
   'TideWe',
+  // Partner brand and model names. Without these the MT engine treats
+  // "WILDGUARDER" as ordinary words: Spanish turned it into "SALVAJE"
+  // ("wild"), French into "GARDE-SAUVE", and the model numbers lost their
+  // prefix. A translated brand misrepresents the sponsor and breaks the
+  // product search it is meant to send people to.
+  'WILDGUARDER',
+  'Hawknite 1',
+  'Hawknite',
+  'OWLER1',
+  'WG9100 Pro',
+  'WG9801',
+  'WG9700',
+  'WG9600',
+  'WG5600',
 ];
 const GLOSSARY_RE = new RegExp('(' + GLOSSARY.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
 const TOKEN_RE = /<x>(\d+)<\/x>/g;
