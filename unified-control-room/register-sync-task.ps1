@@ -5,18 +5,19 @@ $LogDir = Join-Path $Dir "logs"
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $LogPath = Join-Path $LogDir "sync-ga4.log"
 
-# Task Scheduler does not inherit the interactive shell's PATH. The task was
-# registered as plain "python.exe", so every hourly run failed with 0x80070002
-# (ERROR_FILE_NOT_FOUND) before Python started and the dashboard stopped
-# updating. Pin the interpreter's absolute path at registration time instead.
+# Use pythonw.exe (GUI subsystem) + run-hidden.py so Task Scheduler never opens
+# or flashes a black Command Prompt window on the desktop, while still appending
+# stdout/stderr to sync-ga4.log and preserving the exit code.
 $Python = (Get-Command python.exe -ErrorAction SilentlyContinue).Source
 if (-not $Python) { throw "python.exe not found in PATH. Install Python or edit this script with its full path." }
 if (-not (Test-Path $Python)) { throw "Python not found at $Python" }
+$PythonW = Join-Path (Split-Path $Python -Parent) "pythonw.exe"
+if (-not (Test-Path $PythonW)) { throw "pythonw.exe not found at $PythonW" }
+$HiddenRunner = Join-Path $Dir "run-hidden.py"
+if (-not (Test-Path $HiddenRunner)) { throw "run-hidden.py not found at $HiddenRunner" }
 
-# cmd.exe performs the redirection, so each run appends its output to the log
-# and a future failure is visible instead of silent.
-$Action = New-ScheduledTaskAction -Execute "cmd.exe" `
-    -Argument "/c `"`"$Python`" `"$ScriptPath`" >> `"$LogPath`" 2>&1`"" `
+$Action = New-ScheduledTaskAction -Execute $PythonW `
+    -Argument "`"$HiddenRunner`" --cwd `"$Dir`" --log `"$LogPath`" -- `"$Python`" `"$ScriptPath`"" `
     -WorkingDirectory $Dir
 $Trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Hours 1)
 $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-25T17:06:23.229686+00:00",
+  "lastUpdated": "2026-12-15T16:06:23.403113+00:00",
   "syncStatus": "ok",
   "sites": {
     "blueseasfishing": {
@@ -49,9 +49,9 @@
   "metrics": {
     "today": {
       "totals": {
-        "visitors": 1,
-        "pageviews": 1,
-        "sessions": 1,
+        "visitors": 2,
+        "pageviews": 5,
+        "sessions": 2,
         "growth": "+Live GA4",
         "avgDuration": "2m 18s",
         "bounceRate": "42.1%"
@@ -120,20 +120,36 @@
       },
       "breakdown": {
         "blueseasfishing": {
-          "visitors": 1,
-          "pageviews": 1,
-          "sessions": 1,
+          "visitors": 2,
+          "pageviews": 5,
+          "sessions": 2,
           "growth": "+Live",
           "topPages": [
             {
-              "path": "/de/species/grey-mullet-thinlip.html",
+              "path": "/forum.html",
+              "views": 2
+            },
+            {
+              "path": "/",
+              "views": 1
+            },
+            {
+              "path": "/login.html",
+              "views": 1
+            },
+            {
+              "path": "/ru/guides/mediterranean-shore-fishing.html",
               "views": 1
             }
           ],
           "referrers": [
             {
+              "source": "Direct",
+              "share": 50
+            },
+            {
               "source": "Organic Search",
-              "share": 100
+              "share": 50
             }
           ],
           "devices": {
@@ -238,31 +254,31 @@
     },
     "week": {
       "totals": {
-        "visitors": 15,
-        "pageviews": 46,
-        "sessions": 19,
+        "visitors": 40,
+        "pageviews": 92,
+        "sessions": 58,
         "growth": "+Live GA4",
         "avgDuration": "2m 18s",
         "bounceRate": "42.1%"
       },
       "series": {
         "labels": [
+          "Wed",
           "Thu",
           "Fri",
           "Sat",
           "Sun",
           "Mon",
-          "Tue",
-          "Wed"
+          "Tue"
         ],
         "blueseasfishing": [
-          1,
-          3,
-          1,
+          4,
+          5,
           2,
-          1,
-          1,
-          1
+          11,
+          3,
+          6,
+          2
         ],
         "gardenwithserge": [
           0,
@@ -283,12 +299,12 @@
           0
         ],
         "nexuscut": [
-          0,
-          0,
+          3,
           1,
-          0,
-          0,
           1,
+          3,
+          1,
+          2,
           0
         ],
         "newgiftsandgadgets": [
@@ -297,52 +313,60 @@
           0,
           0,
           0,
-          1,
+          0,
           0
         ]
       },
       "breakdown": {
         "blueseasfishing": {
-          "visitors": 11,
-          "pageviews": 31,
-          "sessions": 12,
+          "visitors": 30,
+          "pageviews": 63,
+          "sessions": 43,
           "growth": "+Live",
           "topPages": [
             {
-              "path": "/de/fish-id-widget.html",
-              "views": 6
-            },
-            {
               "path": "/",
+              "views": 14
+            },
+            {
+              "path": "/de/gallery.html",
+              "views": 5
+            },
+            {
+              "path": "/fish-identification-guides.html",
+              "views": 4
+            },
+            {
+              "path": "/recommended-fishing-gear.html",
+              "views": 4
+            },
+            {
+              "path": "/gallery.html",
               "views": 3
-            },
-            {
-              "path": "/es/destinations/gulf-of-mexico.html",
-              "views": 3
-            },
-            {
-              "path": "/de/fish-id.html",
-              "views": 2
-            },
-            {
-              "path": "/es/destinations/louisiana-marshes.html",
-              "views": 2
             }
           ],
           "referrers": [
             {
-              "source": "Organic Search",
-              "share": 83
+              "source": "Direct",
+              "share": 44
             },
             {
-              "source": "Direct",
-              "share": 17
+              "source": "Organic Search",
+              "share": 33
+            },
+            {
+              "source": "Organic Social",
+              "share": 21
+            },
+            {
+              "source": "Unassigned",
+              "share": 2
             }
           ],
           "devices": {
-            "mobile": 45,
-            "desktop": 55,
-            "tablet": 0
+            "mobile": 60,
+            "desktop": 37,
+            "tablet": 3
           }
         },
         "gardenwithserge": {
@@ -392,71 +416,79 @@
           }
         },
         "nexuscut": {
-          "visitors": 3,
-          "pageviews": 13,
-          "sessions": 5,
+          "visitors": 10,
+          "pageviews": 29,
+          "sessions": 15,
           "growth": "+Live",
           "topPages": [
             {
               "path": "/",
-              "views": 5
+              "views": 13
             },
             {
               "path": "/editor",
-              "views": 3
+              "views": 12
             },
             {
-              "path": "/account",
+              "path": "/tools/youtube-shorts-maker",
               "views": 2
             },
             {
-              "path": "/blog/fix-bad-audio-shorts",
+              "path": "/account",
               "views": 1
             },
             {
-              "path": "/downloads",
+              "path": "/pricing",
               "views": 1
             }
           ],
           "referrers": [
             {
               "source": "Direct",
-              "share": 40
+              "share": 47
             },
             {
               "source": "Organic Search",
-              "share": 40
+              "share": 20
             },
             {
               "source": "Unassigned",
               "share": 20
+            },
+            {
+              "source": "Organic Social",
+              "share": 7
+            },
+            {
+              "source": "Referral",
+              "share": 7
             }
           ],
           "devices": {
-            "mobile": 67,
-            "desktop": 33,
+            "mobile": 20,
+            "desktop": 80,
             "tablet": 0
           }
         },
         "newgiftsandgadgets": {
-          "visitors": 1,
-          "pageviews": 2,
-          "sessions": 2,
+          "visitors": 0,
+          "pageviews": 0,
+          "sessions": 0,
           "growth": "+Live",
           "topPages": [
             {
-              "path": "/cold-plunge/",
-              "views": 2
+              "path": "/",
+              "views": 0
             }
           ],
           "referrers": [
             {
-              "source": "Paid Search",
+              "source": "Direct / Organic",
               "share": 100
             }
           ],
           "devices": {
-            "mobile": 100,
+            "mobile": 0,
             "desktop": 0,
             "tablet": 0
           }
@@ -465,9 +497,9 @@
     },
     "month": {
       "totals": {
-        "visitors": 167,
-        "pageviews": 321,
-        "sessions": 193,
+        "visitors": 120,
+        "pageviews": 297,
+        "sessions": 167,
         "growth": "+Live GA4",
         "avgDuration": "2m 18s",
         "bounceRate": "42.1%"
@@ -480,10 +512,10 @@
           "Week 4"
         ],
         "blueseasfishing": [
-          9,
-          12,
-          12,
-          14
+          16,
+          20,
+          20,
+          24
         ],
         "gardenwithserge": [
           0,
@@ -498,81 +530,93 @@
           0
         ],
         "nexuscut": [
-          7,
-          9,
-          9,
-          10
+          4,
+          5,
+          5,
+          6
         ],
         "newgiftsandgadgets": [
-          17,
-          21,
-          21,
-          25
+          4,
+          5,
+          5,
+          6
         ]
       },
       "breakdown": {
         "blueseasfishing": {
-          "visitors": 47,
-          "pageviews": 84,
-          "sessions": 50,
+          "visitors": 81,
+          "pageviews": 150,
+          "sessions": 99,
           "growth": "+Live",
           "topPages": [
             {
               "path": "/",
-              "views": 7
+              "views": 22
             },
             {
               "path": "/de/fish-id-widget.html",
               "views": 6
             },
             {
-              "path": "/es/destinations/gulf-of-mexico.html",
-              "views": 3
+              "path": "/de/gallery.html",
+              "views": 6
             },
             {
-              "path": "/de/fish-id.html",
-              "views": 2
+              "path": "/el/whats-biting/december.html",
+              "views": 5
             },
             {
-              "path": "/es/destinations/louisiana-marshes.html",
-              "views": 2
+              "path": "/fish-identification-guides.html",
+              "views": 4
             }
           ],
           "referrers": [
             {
               "source": "Organic Search",
-              "share": 82
+              "share": 63
             },
             {
               "source": "Direct",
-              "share": 18
+              "share": 26
+            },
+            {
+              "source": "Organic Social",
+              "share": 9
+            },
+            {
+              "source": "AI Assistant",
+              "share": 1
+            },
+            {
+              "source": "Unassigned",
+              "share": 1
             }
           ],
           "devices": {
-            "mobile": 64,
-            "desktop": 34,
-            "tablet": 2
+            "mobile": 67,
+            "desktop": 32,
+            "tablet": 1
           }
         },
         "gardenwithserge": {
-          "visitors": 1,
-          "pageviews": 1,
-          "sessions": 1,
+          "visitors": 0,
+          "pageviews": 0,
+          "sessions": 0,
           "growth": "+Live",
           "topPages": [
             {
-              "path": "/crabapple-tree-problems.html",
-              "views": 1
+              "path": "/",
+              "views": 0
             }
           ],
           "referrers": [
             {
-              "source": "Organic Search",
+              "source": "Direct / Organic",
               "share": 100
             }
           ],
           "devices": {
-            "mobile": 100,
+            "mobile": 0,
             "desktop": 0,
             "tablet": 0
           }
@@ -601,104 +645,104 @@
           }
         },
         "nexuscut": {
-          "visitors": 35,
-          "pageviews": 106,
-          "sessions": 50,
+          "visitors": 19,
+          "pageviews": 115,
+          "sessions": 46,
           "growth": "+Live",
           "topPages": [
             {
-              "path": "/",
-              "views": 38
-            },
-            {
               "path": "/editor",
-              "views": 25
+              "views": 65
             },
             {
-              "path": "/blog/edit-comedy-clips",
-              "views": 12
-            },
-            {
-              "path": "/downloads",
-              "views": 11
+              "path": "/",
+              "views": 29
             },
             {
               "path": "/account",
-              "views": 4
+              "views": 13
+            },
+            {
+              "path": "/pricing",
+              "views": 2
+            },
+            {
+              "path": "/tools/youtube-shorts-maker",
+              "views": 2
             }
           ],
           "referrers": [
             {
               "source": "Direct",
-              "share": 50
+              "share": 46
+            },
+            {
+              "source": "Unassigned",
+              "share": 37
             },
             {
               "source": "Organic Search",
-              "share": 28
-            },
-            {
-              "source": "Unassigned",
-              "share": 12
-            },
-            {
-              "source": "AI Assistant",
-              "share": 10
-            }
-          ],
-          "devices": {
-            "mobile": 28,
-            "desktop": 72,
-            "tablet": 0
-          }
-        },
-        "newgiftsandgadgets": {
-          "visitors": 84,
-          "pageviews": 130,
-          "sessions": 92,
-          "growth": "+Live",
-          "topPages": [
-            {
-              "path": "/",
-              "views": 21
-            },
-            {
-              "path": "/audio/best-noise-canceling-headphones-for-travel-and-focus/",
-              "views": 7
-            },
-            {
-              "path": "/product/aerolatte-handheld-milk-frother/",
-              "views": 7
-            },
-            {
-              "path": "/audio/best-wireless-earbuds-2026-noise-canceling-sound-quality-and-battery/",
-              "views": 6
-            },
-            {
-              "path": "/cold-plunge/",
-              "views": 6
-            }
-          ],
-          "referrers": [
-            {
-              "source": "Direct",
-              "share": 91
-            },
-            {
-              "source": "Paid Search",
-              "share": 3
-            },
-            {
-              "source": "Unassigned",
-              "share": 3
+              "share": 11
             },
             {
               "source": "Referral",
+              "share": 4
+            },
+            {
+              "source": "Organic Social",
               "share": 2
             }
           ],
           "devices": {
-            "mobile": 2,
-            "desktop": 98,
+            "mobile": 21,
+            "desktop": 79,
+            "tablet": 0
+          }
+        },
+        "newgiftsandgadgets": {
+          "visitors": 20,
+          "pageviews": 32,
+          "sessions": 22,
+          "growth": "+Live",
+          "topPages": [
+            {
+              "path": "/cold-plunge/",
+              "views": 16
+            },
+            {
+              "path": "/",
+              "views": 8
+            },
+            {
+              "path": "/shop/all/",
+              "views": 4
+            },
+            {
+              "path": "/black-friday/",
+              "views": 3
+            },
+            {
+              "path": "/shop/health-and-wellness/",
+              "views": 1
+            }
+          ],
+          "referrers": [
+            {
+              "source": "Paid Search",
+              "share": 73
+            },
+            {
+              "source": "Cross-network",
+              "share": 18
+            },
+            {
+              "source": "Direct",
+              "share": 9
+            }
+          ],
+          "devices": {
+            "mobile": 85,
+            "desktop": 15,
             "tablet": 0
           }
         }
@@ -706,9 +750,9 @@
     },
     "total": {
       "totals": {
-        "visitors": 6538,
-        "pageviews": 11752,
-        "sessions": 8381,
+        "visitors": 6632,
+        "pageviews": 11996,
+        "sessions": 8525,
         "growth": "+Live GA4",
         "avgDuration": "2m 18s",
         "bounceRate": "42.1%"
@@ -736,7 +780,8 @@
           "Aug 26",
           "Sep 26",
           "Oct 26",
-          "Nov 26"
+          "Nov 26",
+          "Dec 26"
         ],
         "blueseasfishing": [
           0,
@@ -760,7 +805,8 @@
           0,
           14,
           37,
-          42
+          54,
+          52
         ],
         "gardenwithserge": [
           9,
@@ -784,7 +830,8 @@
           19,
           0,
           0,
-          1
+          1,
+          0
         ],
         "timerhaven": [
           0,
@@ -800,6 +847,7 @@
           2,
           13,
           8,
+          0,
           0,
           0,
           0,
@@ -832,7 +880,8 @@
           33,
           52,
           84,
-          26
+          29,
+          15
         ],
         "newgiftsandgadgets": [
           0,
@@ -856,27 +905,28 @@
           48,
           68,
           92,
-          60
+          78,
+          1
         ]
       },
       "breakdown": {
         "blueseasfishing": {
-          "visitors": 85,
-          "pageviews": 587,
-          "sessions": 238,
+          "visitors": 146,
+          "pageviews": 699,
+          "sessions": 318,
           "growth": "+Live",
           "topPages": [
             {
               "path": "/",
-              "views": 218
+              "views": 236
             },
             {
               "path": "/fish-id.html",
-              "views": 65
+              "views": 67
             },
             {
               "path": "/gallery.html",
-              "views": 52
+              "views": 55
             },
             {
               "path": "/community.html",
@@ -884,26 +934,34 @@
             },
             {
               "path": "/login.html",
-              "views": 14
+              "views": 16
             }
           ],
           "referrers": [
             {
               "source": "Direct",
-              "share": 75
+              "share": 63
             },
             {
               "source": "Organic Search",
-              "share": 22
+              "share": 31
+            },
+            {
+              "source": "Organic Social",
+              "share": 3
             },
             {
               "source": "Unassigned",
               "share": 3
+            },
+            {
+              "source": "AI Assistant",
+              "share": 0
             }
           ],
           "devices": {
-            "mobile": 65,
-            "desktop": 34,
+            "mobile": 66,
+            "desktop": 32,
             "tablet": 1
           }
         },
@@ -1018,18 +1076,18 @@
           }
         },
         "nexuscut": {
-          "visitors": 253,
-          "pageviews": 592,
-          "sessions": 310,
+          "visitors": 267,
+          "pageviews": 694,
+          "sessions": 351,
           "growth": "+Live",
           "topPages": [
             {
-              "path": "/",
-              "views": 185
+              "path": "/editor",
+              "views": 234
             },
             {
-              "path": "/editor",
-              "views": 172
+              "path": "/",
+              "views": 209
             },
             {
               "path": "/downloads",
@@ -1037,50 +1095,50 @@
             },
             {
               "path": "/pricing",
-              "views": 22
+              "views": 24
             },
             {
-              "path": "/admin",
-              "views": 13
+              "path": "/account",
+              "views": 20
             }
           ],
           "referrers": [
             {
               "source": "Direct",
-              "share": 74
+              "share": 71
             },
             {
               "source": "Organic Search",
-              "share": 17
+              "share": 15
             },
             {
               "source": "Unassigned",
-              "share": 6
-            },
-            {
-              "source": "AI Assistant",
-              "share": 2
+              "share": 9
             },
             {
               "source": "Referral",
+              "share": 2
+            },
+            {
+              "source": "AI Assistant",
               "share": 2
             }
           ],
           "devices": {
             "mobile": 19,
-            "desktop": 80,
+            "desktop": 81,
             "tablet": 0
           }
         },
         "newgiftsandgadgets": {
-          "visitors": 5105,
-          "pageviews": 8669,
-          "sessions": 6513,
+          "visitors": 5124,
+          "pageviews": 8699,
+          "sessions": 6536,
           "growth": "+Live",
           "topPages": [
             {
               "path": "/",
-              "views": 3000
+              "views": 3008
             },
             {
               "path": "/home-office/best-standing-desks/",
@@ -1110,7 +1168,7 @@
             },
             {
               "source": "Paid Search",
-              "share": 0
+              "share": 1
             },
             {
               "source": "Referral",
@@ -1132,21 +1190,21 @@
   },
   "alerts": [],
   "newsletter": {
-    "fetchedAt": "2026-11-25T17:08:46.209269+00:00",
+    "fetchedAt": "2026-12-15T16:08:03.295765+00:00",
     "monthly": {
       "active": 185,
-      "sendable": 125,
-      "suppressed": 86,
-      "unconfirmed": 0,
-      "pendingOldestDays": null,
+      "sendable": 124,
+      "suppressed": 87,
+      "unconfirmed": 3,
+      "pendingOldestDays": 13,
       "retired30d": 0
     },
     "brief": {
       "active": 80,
-      "sendable": 5,
+      "sendable": 4,
       "suppressed": null,
-      "unconfirmed": 0,
-      "pendingOldestDays": null,
+      "unconfirmed": 1,
+      "pendingOldestDays": 11,
       "retired30d": null
     }
   }

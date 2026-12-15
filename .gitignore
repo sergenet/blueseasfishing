@@ -63,3 +63,17 @@ Thumbs.db
 # Daily digest task output
 unified-control-room/digest.log
 unified-control-room/weekly-digest.log
+
+# --- added 2026-12-15: keep deployment scratch, backups and private exports out of the public repo ---
+# (per-batch backups, live copies, probe scripts and manifests - large, not published)
+_deploy_build/
+_deploy/
+_analytics/
+sitemap-backup/
+# scratch backups of caches / schedules
+*.bak_*
+*.bak-*
+*.backup-*
+# PHP / server error logs
+error_log
+**/error_log

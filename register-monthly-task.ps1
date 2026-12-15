@@ -1,4 +1,4 @@
-# register-monthly-task.ps1 — (re)registers the Blue Seas monthly pipeline task
+﻿# register-monthly-task.ps1 — (re)registers the Blue Seas monthly pipeline task
 # with catch-up-if-missed enabled. Uses schtasks XML round-trip (works on all
 # Windows builds; no dependency on newer PowerShell trigger cmdlets).
 #
@@ -8,8 +8,12 @@ $ErrorActionPreference = 'Stop'
 $taskName = 'BlueSeas Monthly Pipeline'
 $taskXml = Join-Path $env:TEMP 'bsf-monthly-task.xml'
 
-# 1) Base task: monthly on the 1st at 06:00.
-schtasks /Create /TN $taskName /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\blueseasfishing\run-monthly.ps1" /SC MONTHLY /D 1 /ST 06:00 /F | Out-Null
+# 1) Base task: monthly on the 1st at 06:00 (windowless via pythonw.exe + run-hidden.py).
+$pyw = (Get-Command pythonw.exe -ErrorAction SilentlyContinue).Source
+if (-not $pyw) { $pyw = 'C:\Users\Serge\AppData\Local\Programs\Python\Python311\pythonw.exe' }
+$runner = 'C:\Projects\BlueSeasFishing-Website\blueseasfishing\unified-control-room\run-hidden.py'
+$tr = "`"$pyw`" `"$runner`" -- powershell.exe -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File `"C:\blueseasfishing\run-monthly.ps1`""
+schtasks /Create /TN $taskName /TR $tr /SC MONTHLY /D 1 /ST 06:00 /F | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "schtasks create failed" }
 
 # 2) Export the task XML, enable StartWhenAvailable (run ASAP if the machine
