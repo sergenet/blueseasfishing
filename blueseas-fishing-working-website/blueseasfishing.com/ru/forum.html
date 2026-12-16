@@ -364,7 +364,7 @@
 
   function api(action, params, method) {
     var url = API + '?action=' + encodeURIComponent(action);
-    var opts = { credentials: 'include', method: method || 'GET' };
+    var opts = { credentials: 'include', cache: 'no-store', method: method || 'GET' };
     if (method === 'POST') {
       var fd = new FormData();
       for (var k in params) fd.append(k, params[k]);

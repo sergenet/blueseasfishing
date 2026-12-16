@@ -20,7 +20,7 @@
 
      season:"Eiszeit tief; Frühling flach; Sommerthermokline",
 
-     regions:["Große Seen (MI/ON)", "Flaming Gorge (UT/WY)", "Seen des Ontario-Schildes", "Tahoesee, CA/NVComment"]},
+     regions:["Große Seen (MI/ON)", "Flaming Gorge (UT/WY)", "Seen des Ontario-Schildes", "Lake Tahoe (Kalifornien/Nevada)"]},
 
 
 
@@ -56,7 +56,7 @@
 
      season:"Sommerläufe in ungeraden Jahren (viele Gebiete)",
 
-     regions:["Puget Sound (WA)", "Alaska", "BC Küstenflüsse"]},
+     regions:["Puget Sound (WA)", "Südost-Alaska", "Küstenflüsse von British Columbia"]},
 
 
 
@@ -68,7 +68,7 @@
 
      season:"Spätherbst",
 
-     regions:["Alaska", "Puget Sound (WA)", "Flüsse in British Columbia"]},
+     regions:["Südost-Alaska", "Puget Sound (WA)", "Flüsse in British Columbia"]},
 
 
 
@@ -104,7 +104,7 @@
 
      season:"Vorlaichzeit im Spätwinter; Frühlingslaich; Herbstschwärme",
 
-     regions:["Mississippi reservoirs", "Oklahoma lakes", "Kentucky"]},
+     regions:["Mississippi-Stauseen", "Oklahoma-Seen", "Kentucky-See"]},
 
 
 
@@ -152,7 +152,7 @@
 
      season:"Warme Monate",
 
-     regions:["Trinity River (TX)", "Coastal TX/LA Bayous"]},
+     regions:["Trinity River (TX)", "Küstennahe Bayous in Texas und Louisiana"]},
 
 
 
@@ -176,7 +176,7 @@
 
      baits:"Krabben, Garnelen, Fetzenköder; Jigs",
 
-     season:"Ganzjährig; große Trommelläufe im Frühling",
+     season:"Ganzjährig; im Frühling Laichzüge großer Trommler",
 
      regions:["Laguna Madre (TX)", "Louisiana-Sümpfe", "Mosquito Lagoon (FL)", "Äußere Banken (NC)"]},
 
@@ -190,7 +190,7 @@
 
      season:"Spätwinter-Frühlingsgipfel",
 
-     regions:["FL-Brücken/-einlässe", "Louisiana-Sümpfe", "TX-Anlegestellen"]},
+     regions:["FL-Brücken/-einlässe", "Louisiana-Sümpfe", "TX-Mole"]},
 
 
 
@@ -214,7 +214,7 @@
 
      season:"Frühling & Spätherbst",
 
-     regions:["RI/CT/NY Wracks/Riffe", "NJ Anlegestellen"]},
+     regions:["RI/CT/NY Wracks/Riffe", "NJ-Mole"]},
 
 
 
@@ -224,7 +224,7 @@
 
      baits:"Metalle, Oberflächenköder, Schwimmköder; Fetzenköder",
 
-     season:"Frühling–Herbst-Migrationen",
+     season:"Migrationen im Frühling und Herbst",
 
      regions:["NY–MA Surf", "NJ Rips", "Äußere Banken (NC)"]},
 
@@ -274,7 +274,7 @@
 
      season:"Spätfrühling–Herbst",
 
-     regions:["Catalina/Palos Verdes (CA)", "La Jolla Seetang (CA)"]},
+     regions:["Catalina/Palos Verdes (CA)", "La Jolla Tangwälder (CA)"]},
 
 
 
@@ -312,7 +312,7 @@
 
      season:"Warmwassermonate; saisonale Wanderungen",
 
-     regions:["Südkalifornisches/Baja California Offshore-Gebiet", "Florida Golfstrom", "Kanarische Inseln.", "Ufer des Indischen Ozeans"]},
+     regions:["Südkalifornisches/Baja California Offshore-Gebiet", "Florida-Golfstrom", "Kanarische Inseln", "Bänke im Indischen Ozean"]},
 
 
 
@@ -336,7 +336,7 @@
 
      season:"Warme Jahreszeiten; Mondgezeiten",
 
-     regions:["Straße von Bahamas/Florida", "Baja peninsula", "Hawaii ledges"]},
+     regions:["Bahamas/Floridastraße", "Halbinsel Baja California", "Hawaii-Felsvorsprünge"]},
 
 
 
@@ -348,7 +348,7 @@
 
      season:"Tropische/subtropische warme Jahreszeiten",
 
-     regions:["Azoren", "Madeira,", "Golfstrom Bahamas", "Cabo San Lucas (Mexiko)"]},
+     regions:["Azoren", "Madeira", "Golfstrom Bahamas", "Cabo San Lucas (Mexiko)"]},
 
 
 
@@ -372,7 +372,7 @@
 
      season:"Nachtsommer; Tag ganzjährig in einigen Bereichen tief fallen",
 
-     regions:["Florida Keys", "SoCal-Schluchten", "Med canyons"]},
+     regions:["Florida Keys", "Schluchten in Südkalifornien", "Mittelmeer-Schluchten"]},
 
 
 
@@ -482,7 +482,7 @@
 
      season:"Winterfrühling in vielen Bereichen",
 
-     regions:["Norwegens Fjorde", "Island", "UK Nordsee Wracks"]},
+     regions:["Norwegens Fjorde", "Island", "Wracks in der britischen Nordsee"]},
 
 
 
@@ -604,7 +604,7 @@
 
      season:"Warme Monate",
 
-     regions:["QLD/Nord-AU", "PNG/Indonesien"]},
+     regions:["Queensland/Nordaustralien", "PNG/Indonesien"]},
 
 
 
@@ -828,7 +828,7 @@
 
     const isEmpty = v => v==null || (typeof v==="String" && !v.trim()) || (Array.isArray(v)&&!v.length);
 
-    const keys = ["ENV","Habitat","Koeder","Saison","tufe","Alias","Bild","Regionen"];
+    const keys = ["env","habitat","baits","season","depth","alias","img","regions"];
 
 
 

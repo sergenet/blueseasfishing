@@ -376,7 +376,7 @@
 
         // fill only if missing/empty
 
-        ["ENV","Habitat","Koeder","Saison","tufe","Alias","Bild"].forEach(k=>{
+        ["env","habitat","baits","season","depth","alias","img"].forEach(k=>{
 
           if (rec[k] && (!m[k] || (Array.isArray(m[k]) && !m[k].length))) m[k] = rec[k];
 
