@@ -596,15 +596,7 @@
 
 
 
-    {name:"Испанская скумбрия", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
-
-     habitat:"Мысы, рифовые точки, школы приманок.",
-
-     baits:"Троллинговые пески, металлические ломтики, живые приманки",
-
-     season:"Warm months",
-
-     regions:["Квинсленд/Северная Австралия", "PNG/Индонезия"]},
+    
 
 
 

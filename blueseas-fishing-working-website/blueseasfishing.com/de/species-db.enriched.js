@@ -140,7 +140,7 @@
 
       baits:"Schwimmköder, Bucktails, lebende Maifische, Topwater-Spooks",
 
-      season:"Frühlingsläufe; Sommernachtbiss; Herbstblitz",
+      season:"Laichzüge; Nachtbiss im Sommer; im Herbst Jagd auf Schwärme",
 
       regions:["Sacramento-San Joaquin Delta (Kalifornien)","Lake Texoma (OK/TX)","Hudson River (NY)","Zuflüsse der Chesapeake Bay"]},
 
@@ -224,7 +224,7 @@
 
       baits:"Goldlöffel, Paddelschwänze + Jigs, Popping Cork + Garnelen, geschnittene Meeräsche",
 
-      season:"Ganzjährig; im Herbst große Fische; im Winter Binnenbuchten",
+      season:"Ganzjährig; im Herbst große Fische; im Winter ruhige Lagunen",
 
       regions:["Louisiana-Sümpfe","Laguna Madre (TX)","Mosquito/Indian River (FL)","Charleston Creeks (SC)"]},
 
@@ -264,7 +264,7 @@
 
       baits:"Paddelschwänze + Jigs, Schlammminnows, Garnelen",
 
-      season:"Herbstwanderung zu den Durchgängen; Sumpfabflüsse im Frühling",
+      season:"Herbstwanderung zu den Einlässen; Sumpfabflüsse im Frühling",
 
       regions:["Galveston + Sabine (TX)","Mobile Bay (AL)","Pamlico Sound (NC)","Charleston-Gebiet (SC)"]},
 
@@ -274,7 +274,7 @@
 
       baits:"Sardinen-/Sardellendrift, Schwimmköder, Bucktails",
 
-      season:"Spätfrühling–Sommer in Küstennähe; Winterhäfen",
+      season:"Spätfrühling–Sommer in Küstennähe; im Winter in Häfen",
 
       regions:["Santa Monica Bay (Kalifornien)","San Diego Bay (Kalifornien)","Monterey Bay (Kalifornien)","Hongkong"]},
 

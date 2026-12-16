@@ -188,7 +188,7 @@
 
      baits:"Geigerkrebse, Garnelen, Seepocken",
 
-     season:"Spätwinter-Frühlingsgipfel",
+     season:"Höhepunkt im Spätwinter und Frühling",
 
      regions:["FL-Brücken/-einlässe", "Louisiana-Sümpfe", "TX-Mole"]},
 
@@ -200,7 +200,7 @@
 
      baits:"Montagen, Tintenfischstreifen, Muscheln",
 
-     season:"Frühling–Herbst (Tiefenverschiebungen mit der Temperatur)",
+     season:"Frühling–Herbst (Tiefe je nach Wassertemperatur)",
 
      regions:["NJ–MA Riffe", "Chesapeake/Virginia Wracks"]},
 
@@ -212,7 +212,7 @@
 
      baits:"Grüne Krabben, Asiatische Krabben auf Jigs",
 
-     season:"Frühling & Spätherbst",
+     season:"Frühling und Spätherbst am besten",
 
      regions:["RI/CT/NY Wracks/Riffe", "NJ-Mole"]},
 
@@ -596,7 +596,7 @@
 
 
 
-    {name:"Spanische Makrele", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
+    {name:"Torpedo-Makrele", slug: "narrow-barred-spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
 
      habitat:"Landzungen, Riffpunkte, Köderschulen.",
 

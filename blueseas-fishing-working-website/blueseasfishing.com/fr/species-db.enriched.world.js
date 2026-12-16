@@ -596,15 +596,7 @@
 
 
 
-    {name:"Maquereau espagnol", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
-
-     habitat:"Caps, pointes de récifs, bancs d'appâts.",
-
-     baits:"Vairons à la traîne, tranches de métal, appâts vivants",
-
-     season:"Warm months",
-
-     regions:["Queensland/Australie du Nord", "PNG/Indonésie"]},
+    
 
 
 

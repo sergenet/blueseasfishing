@@ -596,15 +596,7 @@
 
 
 
-    {name:"Caballa Española", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
-
-     habitat:"Promontorios, puntas de arrecifes, escuelas de cebo.",
-
-     baits:"Pececillos trollados, rodajas de metal, cebos vivos.",
-
-     season:"Warm months",
-
-     regions:["Queensland/Norte de Australia", "PNG/Indonesia"]},
+    
 
 
 

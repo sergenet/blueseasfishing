@@ -596,7 +596,7 @@
 
 
 
-    {name:"Spanish Mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
+    {name:"Narrow-barred Spanish Mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
 
      habitat:"Headlands, reef points, bait schools.",
 

@@ -596,15 +596,7 @@
 
 
 
-    {name:"الماكريل الاسباني", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
-
-     habitat:"الرؤوس، نقاط الشعاب المرجانية، مدارس الطُعم.",
-
-     baits:"سمك المنوة المصطاد، شرائح معدنية، طعوم حية",
-
-     season:"Warm months",
-
-     regions:["كوينزلاند/شمال أستراليا", "بابوا غينيا الجديدة/إندونيسيا"]},
+    
 
 
 

@@ -458,7 +458,7 @@
   { name: "Ziege (Sabre Carp)", regions: ["Danube backwaters (HU)","Volga delta (RU)"] },
   { name: "Zope", regions: ["Danube backwaters (HU)","Dnieper (UA)"] },
     { name: "Dogtooth Tuna", regions: ["Red Sea","IWP reefs","Indo-Pacific reefs"] },
-  { name: "Narrow-barred Spanish Mackerel", regions: ["IWP reefs","Red Sea","Indo-Pacific reefs","Great Barrier Reef (AU)"] },
+  { name: "Narrow-barred Spanish Mackerel", regions: ["IWP reefs","Red Sea","Indo-Pacific reefs","Great Barrier Reef (AU)"], replace: true },
   { name: "Bighead Carp", regions: ["Native tropical rivers (Amazon/Africa/Asia)","European lowland rivers"] },
   { name: "Common Whitefish", regions: ["European stillwaters","Baltic (DK/SE)"] },
   { name: "European Smelt", regions: ["North Sea (EU)","Baltic (DK/SE)","Atlantic Europe"] },

@@ -458,7 +458,7 @@
   { name: "Ziege (Säbelkarpfen)", slug: "ziege-sabre-carp", regions: ["Donau-Altwasser (HU)","Wolgadelta (RU)"] },
   { name: "Zope", slug: "zope", regions: ["Donau-Altwasser (HU)","Dnepr (UA)"] },
     { name: "Einfarben-Thun", slug: "dogtooth-tuna", regions: ["Rotes Meer","IWP-Riffe","Indopazifische Riffe"] },
-  { name: "Torpedo-Makrele", slug: "narrow-barred-spanish-mackerel", regions: ["IWP-Riffe","Rotes Meer","Indopazifische Riffe","Great Barrier Reef (AU)"] },
+  { name: "Torpedo-Makrele", slug: "narrow-barred-spanish-mackerel", regions: ["IWP-Riffe","Rotes Meer","Indopazifische Riffe","Great Barrier Reef (AU)"], replace: true },
   { name: "Marmorkarpfen", slug: "bighead-carp", regions: ["Einheimische tropische Flüsse (Amazonas/Afrika/Asien)","Europäische Tieflandflüsse"] },
   { name: "Lavaret", slug: "common-whitefish", regions: ["Europäische Stillgewässer","Baltikum (DK/SE)"] },
   { name: "Stint", slug: "european-smelt", regions: ["Nordsee (EU)","Baltikum (DK/SE)","Atlantisches Europa"] },

@@ -596,15 +596,7 @@
 
 
 
-    {name:"Cavala da espécie", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
-
-     habitat:"Cabos, pontos de recife, escolas de isca.",
-
-     baits:"Peixinhos enrolados, fatias de metal, iscos vivos",
-
-     season:"Warm months",
-
-     regions:["Queensland/Norte da Austrália", "PNG/Indonésia"]},
+    
 
 
 

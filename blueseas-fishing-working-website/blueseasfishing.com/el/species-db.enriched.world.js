@@ -596,15 +596,7 @@
 
 
 
-    {name:"Ισπανικό σκουμπρί", slug: "spanish-mackerel", sci:"Scomberomorus commerson", env:"Saltwater",
-
-     habitat:"Ακρωφόρα, σημεία υφάλων, σχολεία δολωμάτων.",
-
-     baits:"Τρολαρισμένα minnows, μεταλλικές φέτες, ζωντανά δολώματα",
-
-     season:"Warm months",
-
-     regions:["Κουίνσλαντ/Βόρεια Αυστραλία", "PNG/Ινδονησία"]},
+    
 
 
 
