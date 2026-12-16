@@ -19,7 +19,7 @@ import imaplib
 import argparse
 import datetime
 from email.header import decode_header
-from email.mime.text import MIMEText
+from email.message import EmailMessage
 from email.utils import formatdate, make_msgid, parseaddr
 from pathlib import Path
 
@@ -139,15 +139,17 @@ def collect_targets(sent_date: str):
 
 
 def render(msg, mail_user):
-    m = MIMEText(msg["body"], "plain", "utf-8")
+    m = EmailMessage()
+    domain = mail_user.split("@")[-1] if "@" in mail_user else "blueseasfishing.com"
     m["Subject"] = msg["subject"]
     m["From"] = mail_user
     m["To"] = msg["to"]
     m["Date"] = formatdate(localtime=True)
-    m["Message-ID"] = make_msgid()
+    m["Message-ID"] = make_msgid(domain=domain)
     if msg.get("in_reply_to"):
         m["In-Reply-To"] = msg["in_reply_to"]
         m["References"] = msg["in_reply_to"]
+    m.set_content(msg["body"], subtype="plain", charset="utf-8")
     return m
 
 

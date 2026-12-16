@@ -8,7 +8,7 @@ path the newsletter uses) so the note also lands in the Sent folder.
 """
 
 import smtplib
-from email.mime.text import MIMEText
+from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 
 import mail_creds as mc
@@ -17,12 +17,14 @@ import mail_creds as mc
 def send_mail(subject: str, body: str, to: str = "") -> tuple[bool, str]:
     """Send one plain-text message. Returns (ok, detail)."""
     recipient = (to or mc.MAIL_USER).strip()
-    msg = MIMEText(body, "plain", "utf-8")
+    domain = mc.MAIL_USER.split("@")[-1] if "@" in mc.MAIL_USER else "blueseasfishing.com"
+    msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = mc.MAIL_USER
     msg["To"] = recipient
     msg["Date"] = formatdate(localtime=True)
-    msg["Message-ID"] = make_msgid()
+    msg["Message-ID"] = make_msgid(domain=domain)
+    msg.set_content(body, subtype="plain", charset="utf-8")
     try:
         if mc.MAIL_USE_SSL:
             with smtplib.SMTP_SSL(mc.MAIL_HOST, mc.MAIL_PORT, timeout=30) as s:

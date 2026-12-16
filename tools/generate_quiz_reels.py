@@ -608,7 +608,7 @@ def update_schedule(generated_paths: dict[int, Path]):
             f"🎣 FISH ID CHALLENGE: Which one is the {target_species} — A or B?\n"
             f"Comment your guess BEFORE the reveal! 👇\n\n"
             f"Most anglers mix up {target_species} and {other_species} on the water.\n"
-            f"Full side-by-side ID guide + Free AI Fish ID tool:\n"
+            f"Full side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n"
             f"👉 {fb_url}\n\n"
             f"{hashtags}"
         )
@@ -617,7 +617,7 @@ def update_schedule(generated_paths: dict[int, Path]):
             f"🎣 FISH ID QUIZ: Which one is the {target_species} — A or B?\n"
             f"Drop A or B in the comments before the timer hits 0! 👇⏳\n\n"
             f"Did you get it right? Save this for your next trip so you never confuse {target_species} vs {other_species} again.\n\n"
-            f"📲 Free AI Fish ID Tool (snap any catch for instant ID) — link in bio!\n\n"
+            f"📲 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) — link in bio!\n\n"
             f"{hashtags}"
         )
 
@@ -727,7 +727,15 @@ def main():
     parser.add_argument("--only-day", type=int, help="Render only a single day (e.g., 11) + preview PNGs")
     parser.add_argument("--preview-dir", type=str, help="Save hook/reveal/cta preview PNGs here")
     parser.add_argument("--update-schedule", action="store_true", help="Write 30-day schedule after generating all 30")
+    parser.add_argument("--schedule-only", action="store_true", help="Refresh schedule JSON & control room using existing MP4s")
     args = parser.parse_args()
+
+    if args.schedule_only:
+        generated = {item[0]: OUT_DIR / f"quiz-d{item[0]:02d}-{item[1]}.mp4" for item in QUIZ_DAYS}
+        missing = [str(p) for p in generated.values() if not p.exists()]
+        assert not missing, f"Missing MP4 files: {missing[:3]}"
+        update_schedule(generated)
+        return
 
     bg = make_ocean_bg()
     preview_dir = Path(args.preview_dir) if args.preview_dir else None
