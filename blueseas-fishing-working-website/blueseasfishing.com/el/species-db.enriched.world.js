@@ -60,7 +60,7 @@
 
 
 
-    {name:"Chum Salmon", slug: "chum-salmon", sci:"Oncorhynchus keta", env:"Freshwater",
+    {name:"Σολομός Τσαμ", slug: "chum-salmon", sci:"Oncorhynchus keta", env:"Freshwater",
 
      habitat:"Χαμηλότερα ποτάμια, νεροτσουλήθρες.",
 
@@ -96,7 +96,7 @@
 
 
 
-    {name:"White Crappie", slug: "white-crappie", sci:"Pomoxis annularis", env:"Freshwater",
+    {name:"Λευκό Κράπι", slug: "white-crappie", sci:"Pomoxis annularis", env:"Freshwater",
 
      habitat:"Βούρτσα/όρθια ξυλεία, λεκιασμένες δεξαμενές.",
 
@@ -290,7 +290,7 @@
 
 
 
-    {name:"Cabezon", slug: "cabezon", sci:"Scorpaenichthys marmoratus", env:"Saltwater",
+    {name:"Καμπεζόν", slug: "cabezon", sci:"Scorpaenichthys marmoratus", env:"Saltwater",
 
      habitat:"Ρηχοί βραχώδεις ύφαλοι, τσέπες από φύκια.",
 
@@ -524,7 +524,7 @@
 
 
 
-    {name:"Murray Cod", slug: "murray-cod", sci:"Maccullochella peelii", env:"Freshwater",
+    {name:"Μάρεϊ Κοντ", slug: "murray-cod", sci:"Maccullochella peelii", env:"Freshwater",
 
      habitat:"Μεγάλες εμπλοκές στο ποτάμι, βραχώδεις φραγμοί· ενέδρες.",
 
@@ -548,7 +548,7 @@
 
 
 
-    {name:"Dusky Flathead", slug: "dusky-flathead", sci:"Platycephalus fuscus", env:"Saltwater",
+    {name:"Σκοτεινός πλατυκέφαλος", slug: "dusky-flathead", sci:"Platycephalus fuscus", env:"Saltwater",
 
      habitat:"Αμμώδεις εκβολές ποταμών, αποχετεύσεις, σημεία απόρριψης· ενέδρα.",
 
@@ -626,7 +626,7 @@
 
 
 
-    {name:"Rohu", slug: "rohu", sci:"Labeo rohita", env:"Freshwater",
+    {name:"Ρόχου", slug: "rohu", sci:"Labeo rohita", env:"Freshwater",
 
      habitat:"Μεγάλα ποτάμια, λίμνες, δεξαμενές.",
 
@@ -664,7 +664,7 @@
 
     // ===== Africa =====
 
-    {name:"Nile Perch", slug: "nile-perch", sci:"Lates niloticus", env:"Freshwater",
+    {name:"Πέρκα του Νείλου", slug: "nile-perch", sci:"Lates niloticus", env:"Freshwater",
 
      habitat:"Δομή λίμνης/ποτάμου, σημεία απόρριψης· ενέδρα.",
 
@@ -676,7 +676,7 @@
 
 
 
-    {name:"Tigerfish", slug: "tigerfish", sci:"Hydrocynus vittatus", env:"Freshwater",
+    {name:"Ψάρι-τίγρης", slug: "tigerfish", sci:"Hydrocynus vittatus", env:"Freshwater",
 
      habitat:"Γρήγορα ποτάμια. Αμμόλοφοι/δίνες. Καθαρά ρεύματα.",
 
@@ -700,7 +700,7 @@
 
 
 
-    {name:"Galjoen", slug: "galjoen", sci:"Dichistius capensis", env:"Saltwater",
+    {name:"Γκαλτζόεν", slug: "galjoen", sci:"Dichistius capensis", env:"Saltwater",
 
      habitat:"Νοτιοαφρικανικά βράχια με κυματισμό· καταγάλανα νερά.",
 
@@ -738,7 +738,7 @@
 
 
 
-    {name:"Golden Dorado", slug: "golden-dorado", sci:"Salminus brasiliensis", env:"Freshwater",
+    {name:"Χρυσό Ντοράντο", slug: "golden-dorado", sci:"Salminus brasiliensis", env:"Freshwater",
 
      habitat:"Γρήγορες διαδρομές, ραφές από βράχους· βαριά δομή.",
 
@@ -750,7 +750,7 @@
 
 
 
-    {name:"Pacu", slug: "pacu", sci:"Κολοσόσμα/Piaractus spp.", env:"Freshwater",
+    {name:"Πακού", slug: "pacu", sci:"Κολοσόσμα/Piaractus spp.", env:"Freshwater",
 
      habitat:"Αργά ποτάμια, πλημμυρισμένα δάση.",
 
@@ -762,7 +762,7 @@
 
 
 
-    {name:"Piraíba (Lau Lau)", slug: "pira-ba-lau-lau", sci:"Brachyplatystoma filamentosum", env:"Freshwater",
+    {name:"Πιραΐμπα (Λάου Λάου)", slug: "pira-ba-lau-lau", sci:"Brachyplatystoma filamentosum", env:"Freshwater",
 
      habitat:"Deep κανάλια Amazon. συρροές.",
 

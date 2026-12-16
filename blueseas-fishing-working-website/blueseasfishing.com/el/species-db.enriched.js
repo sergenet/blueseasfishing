@@ -44,7 +44,7 @@
 
       ]},
 
-    { name:"Brook Trout", slug: "brook-trout", sci:"Salvelinus fontinalis", env:"Freshwater",
+    { name:"Πέστροφα Μπρουκ", slug: "brook-trout", sci:"Salvelinus fontinalis", env:"Freshwater",
 
       habitat:"Μικρά κρύα νερά. λίμνες κάστορα? σκιασμένα τουφέκια.",
 
@@ -114,7 +114,7 @@
 
     // ===== Freshwater — Warm/Coolwater =====
 
-    { name:"Largemouth Bass", slug: "largemouth-bass", sci:"Micropterus salmoides", env:"Freshwater",
+    { name:"Λαβράκι με μεγάλο στόμα", slug: "largemouth-bass", sci:"Micropterus salmoides", env:"Freshwater",
 
       habitat:"Ζιζάνια, ξύλο, αποβάθρες, κανάλια κολπίσκων. ρηχά την άνοιξη.",
 
@@ -124,7 +124,7 @@
 
       regions:["Λίμνη Οκιτσόμπι (Φλόριντα)","Λέικ Φορκ (Τέξας)","Γκάντερσβιλ (Αλαμπάμα)","Κλίαρ Λέικ (Καλιφόρνια)","Σαμ Ρέιμπερν (Τέξας)"]},
 
-    { name:"Smallmouth Bass", slug: "smallmouth-bass", sci:"Micropterus dolomieu", env:"Freshwater",
+    { name:"Μικρόστομο λαβράκι", slug: "smallmouth-bass", sci:"Micropterus dolomieu", env:"Freshwater",
 
       habitat:"Βραχώδη ποτάμια/λίμνες; τρέχουσες ραφές? χαλίκια σημεία.",
 
@@ -144,7 +144,7 @@
 
       regions:["Σακ-Σαν Χοακίν Δέλτα (ΚΑ)","Λίμνη Τέξομα (ΟΚ/Τέξας)","Hudson River (NY)","Chesapeake tributaries"]},
 
-    { name:"Walleye", slug: "walleye", sci:"Sander vitreus", env:"Freshwater",
+    { name:"Γουόλεϊ", slug: "walleye", sci:"Sander vitreus", env:"Freshwater",
 
       habitat:"Βραχώδη σημεία, διαχωριστικές γραμμές, άκρες ζιζανίων. τροφοδότες χαμηλού φωτισμού.",
 
@@ -174,7 +174,7 @@
 
       regions:["Λίμνη Σεντ Κλερ (Μίσιγκαν/ΟΝ)","Γκριν Μπέι (Ουισκόνσιν)","Άγιος Λαυρέντιος (Νέα Υόρκη/Οντάριο)","Λίμνη Ιγκλ (ΟΝ)"]},
 
-    { name:"Bluegill", slug: "bluegill", sci:"Lepomis macrochirus", env:"Freshwater",
+    { name:"Μπλεβίγλια", slug: "bluegill", sci:"Lepomis macrochirus", env:"Freshwater",
 
       habitat:"Άκρες ζιζανίων, ρηχοί όρμοι, αποβάθρες. κλινοσκεπάσματα ελατήριο.",
 
@@ -184,7 +184,7 @@
 
       regions:["Λίμνες/λίμνες σε εθνικό επίπεδο (ΗΠΑ)","Γραμμές ζιζανίων σε φυσικές λίμνες","Λίμνες αγροκτημάτων (ΝΑ/ΜΔ)"]},
 
-    { name:"Black Crappie", slug: "black-crappie", sci:"Pomoxis nigromaculatus", env:"Freshwater",
+    { name:"Μαύρο Κράπι", slug: "black-crappie", sci:"Pomoxis nigromaculatus", env:"Freshwater",
 
       habitat:"Σωροί βούρτσας, όρθια ξυλεία, αποβάθρες. σχολεία σε αναστολή.",
 
@@ -228,7 +228,7 @@
 
       regions:["Louisiana marshes","Laguna Madre (TX)","Mosquito/Indian River (Φλόριντα)","Ρυάκια Τσάρλεστον (SC)"]},
 
-    { name:"Spotted Seatrout", slug: "spotted-seatrout", sci:"Cynoscion nebulosus", env:"Saltwater",
+    { name:"Πέστροφα με κηλίδες", slug: "spotted-seatrout", sci:"Cynoscion nebulosus", env:"Saltwater",
 
       habitat:"Χλοοτάπητες, λακκούβες, γούρνες, φώτα αποβάθρας.",
 
@@ -258,7 +258,7 @@
 
       regions:["Μπόκα Γκράντε (Φλόριντα)","Ισλαμοράδα (Φλόριντα Κις)","Νότια ακτή του Πουέρτο Ρίκο","Γιουκατάν (Μεξικό)"]},
 
-    { name:"Southern Flounder", slug: "southern-flounder", sci:"Paralichthys lethostigma", env:"Saltwater",
+    { name:"Νότιο Χαλινάρι", slug: "southern-flounder", sci:"Paralichthys lethostigma", env:"Saltwater",
 
       habitat:"Άκρες καναλιών, αποχετεύσεις, σημεία. ενέδρα στο κάτω μέρος.",
 
@@ -278,7 +278,7 @@
 
       regions:["Σάντα Μόνικα Μπέι (Καλιφόρνια)","Κόλπος Σαν Ντιέγκο (ΚΑ)","Μοντερέι Μπέι (Καλιφόρνια)","Νησιά της Μάγχης (CA)"]},
 
-    { name:"Yellowtail Amberjack", slug: "yellowtail-amberjack", sci:"Seriola lalandi dorsalis", env:"Saltwater",
+    { name:"Μαγιάτικο γαλαζοπράσινο", slug: "yellowtail-amberjack", sci:"Seriola lalandi dorsalis", env:"Saltwater",
 
       habitat:"Άκρες φυκιών, ανοιχτοί ορυζώνες, βραχώδεις ψηλές περιοχές.",
 
@@ -308,7 +308,7 @@
 
       regions:["Καλαμάρια Catalina (Καλιφόρνια)","Σάντα Μπάρμπαρα Κανάλι (Καλιφόρνια)","Νήσος Σαν Κλεμέντε (ΚΑ)"]},
 
-    { name:"Lingcod", slug: "lingcod", sci:"Ophiodon elongatus", env:"Saltwater",
+    { name:"Λινγκκόντ", slug: "lingcod", sci:"Ophiodon elongatus", env:"Saltwater",
 
       habitat:"Βράχοι, προεξοχές, ύφαλοι. ισχυρή συγγένεια δομής.",
 
