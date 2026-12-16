@@ -29,7 +29,7 @@ import sys
 import time
 import smtplib
 import datetime
-from email.mime.text import MIMEText
+from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from pathlib import Path
 
@@ -257,12 +257,14 @@ def already_sent_emails():
 
 
 def render(msg):
-    m = MIMEText(msg["body"], "plain", "utf-8")
+    m = EmailMessage()
+    domain = MAIL_USER.split("@")[-1] if "@" in MAIL_USER else "blueseasfishing.com"
     m["Subject"] = msg["subject"]
     m["From"] = MAIL_USER
     m["To"] = msg["to"]
     m["Date"] = formatdate(localtime=True)
-    m["Message-ID"] = make_msgid()
+    m["Message-ID"] = make_msgid(domain=domain)
+    m.set_content(msg["body"], subtype="plain", charset="utf-8")
     return m
 
 

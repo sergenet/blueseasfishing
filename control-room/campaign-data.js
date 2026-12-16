@@ -18,7 +18,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/largemouth-bass-vs-spotted-bass-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Largemouth Bass \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Largemouth Bass and Spotted Bass on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/largemouth-bass-vs-spotted-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d01_quiz_largemouth_vs_spotted_bass\n\n#BassFishing #LargemouthBass #SpottedBass #FishID #FishingQuiz #Angler #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Largemouth Bass \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Largemouth Bass and Spotted Bass on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/largemouth-bass-vs-spotted-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d01_quiz_largemouth_vs_spotted_bass\n\n#BassFishing #LargemouthBass #SpottedBass #FishID #FishingQuiz #Angler #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/largemouth-bass-vs-spotted-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d01_quiz_largemouth_vs_spotted_bass",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -28,7 +28,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Largemouth Bass \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Largemouth Bass vs Spotted Bass again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#BassFishing #LargemouthBass #SpottedBass #FishID #FishingQuiz #Angler #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Largemouth Bass \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Largemouth Bass vs Spotted Bass again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#BassFishing #LargemouthBass #SpottedBass #FishID #FishingQuiz #Angler #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/largemouth-bass-vs-spotted-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d01_quiz_largemouth_vs_spotted_bass",
           "link_in_bio_url": "https://www.blueseasfishing.com/largemouth-bass-vs-spotted-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d01_quiz_largemouth_vs_spotted_bass",
           "story_sticker_url": "https://www.blueseasfishing.com/largemouth-bass-vs-spotted-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d01_quiz_largemouth_vs_spotted_bass",
@@ -83,7 +83,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/northern-pike-vs-muskellunge-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Muskellunge \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Muskellunge and Northern Pike on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/northern-pike-vs-muskellunge-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d02_quiz_northern_pike_vs_muskie\n\n#MuskieFishing #NorthernPike #PikeFishing #FishID #FishingChallenge #FreshwaterFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Muskellunge \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Muskellunge and Northern Pike on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/northern-pike-vs-muskellunge-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d02_quiz_northern_pike_vs_muskie\n\n#MuskieFishing #NorthernPike #PikeFishing #FishID #FishingChallenge #FreshwaterFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/northern-pike-vs-muskellunge-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d02_quiz_northern_pike_vs_muskie",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -93,7 +93,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Muskellunge \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Muskellunge vs Northern Pike again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#MuskieFishing #NorthernPike #PikeFishing #FishID #FishingChallenge #FreshwaterFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Muskellunge \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Muskellunge vs Northern Pike again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#MuskieFishing #NorthernPike #PikeFishing #FishID #FishingChallenge #FreshwaterFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/northern-pike-vs-muskellunge-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d02_quiz_northern_pike_vs_muskie",
           "link_in_bio_url": "https://www.blueseasfishing.com/northern-pike-vs-muskellunge-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d02_quiz_northern_pike_vs_muskie",
           "story_sticker_url": "https://www.blueseasfishing.com/northern-pike-vs-muskellunge-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d02_quiz_northern_pike_vs_muskie",
@@ -148,7 +148,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/walleye-vs-sauger-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Walleye \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Walleye and Sauger on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/walleye-vs-sauger-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d03_quiz_walleye_vs_sauger\n\n#WalleyeFishing #Walleye #Sauger #GreatLakesFishing #FishID #FishingTips #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Walleye \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Walleye and Sauger on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/walleye-vs-sauger-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d03_quiz_walleye_vs_sauger\n\n#WalleyeFishing #Walleye #Sauger #GreatLakesFishing #FishID #FishingTips #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/walleye-vs-sauger-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d03_quiz_walleye_vs_sauger",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -158,7 +158,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Walleye \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Walleye vs Sauger again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#WalleyeFishing #Walleye #Sauger #GreatLakesFishing #FishID #FishingTips #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Walleye \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Walleye vs Sauger again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#WalleyeFishing #Walleye #Sauger #GreatLakesFishing #FishID #FishingTips #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/walleye-vs-sauger-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d03_quiz_walleye_vs_sauger",
           "link_in_bio_url": "https://www.blueseasfishing.com/walleye-vs-sauger-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d03_quiz_walleye_vs_sauger",
           "story_sticker_url": "https://www.blueseasfishing.com/walleye-vs-sauger-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d03_quiz_walleye_vs_sauger",
@@ -213,7 +213,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/chinook-salmon-vs-coho-salmon-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Chinook Salmon \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Chinook Salmon and Coho Salmon on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/chinook-salmon-vs-coho-salmon-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d04_quiz_chinook_vs_coho_salmon\n\n#SalmonFishing #ChinookSalmon #CohoSalmon #KingSalmon #FishID #PNWFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Chinook Salmon \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Chinook Salmon and Coho Salmon on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/chinook-salmon-vs-coho-salmon-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d04_quiz_chinook_vs_coho_salmon\n\n#SalmonFishing #ChinookSalmon #CohoSalmon #KingSalmon #FishID #PNWFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/chinook-salmon-vs-coho-salmon-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d04_quiz_chinook_vs_coho_salmon",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -223,7 +223,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Chinook Salmon \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Chinook Salmon vs Coho Salmon again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#SalmonFishing #ChinookSalmon #CohoSalmon #KingSalmon #FishID #PNWFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Chinook Salmon \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Chinook Salmon vs Coho Salmon again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#SalmonFishing #ChinookSalmon #CohoSalmon #KingSalmon #FishID #PNWFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/chinook-salmon-vs-coho-salmon-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d04_quiz_chinook_vs_coho_salmon",
           "link_in_bio_url": "https://www.blueseasfishing.com/chinook-salmon-vs-coho-salmon-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d04_quiz_chinook_vs_coho_salmon",
           "story_sticker_url": "https://www.blueseasfishing.com/chinook-salmon-vs-coho-salmon-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d04_quiz_chinook_vs_coho_salmon",
@@ -278,7 +278,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/king-mackerel-vs-spanish-mackerel-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the King Mackerel \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up King Mackerel and Spanish Mackerel on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/king-mackerel-vs-spanish-mackerel-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d05_quiz_king_vs_spanish_mackerel\n\n#SaltwaterFishing #KingMackerel #SpanishMackerel #OffshoreFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the King Mackerel \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up King Mackerel and Spanish Mackerel on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/king-mackerel-vs-spanish-mackerel-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d05_quiz_king_vs_spanish_mackerel\n\n#SaltwaterFishing #KingMackerel #SpanishMackerel #OffshoreFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/king-mackerel-vs-spanish-mackerel-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d05_quiz_king_vs_spanish_mackerel",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -288,7 +288,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the King Mackerel \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse King Mackerel vs Spanish Mackerel again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#SaltwaterFishing #KingMackerel #SpanishMackerel #OffshoreFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the King Mackerel \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse King Mackerel vs Spanish Mackerel again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#SaltwaterFishing #KingMackerel #SpanishMackerel #OffshoreFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/king-mackerel-vs-spanish-mackerel-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d05_quiz_king_vs_spanish_mackerel",
           "link_in_bio_url": "https://www.blueseasfishing.com/king-mackerel-vs-spanish-mackerel-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d05_quiz_king_vs_spanish_mackerel",
           "story_sticker_url": "https://www.blueseasfishing.com/king-mackerel-vs-spanish-mackerel-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d05_quiz_king_vs_spanish_mackerel",
@@ -343,7 +343,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/pompano-vs-permit-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Florida Pompano \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Florida Pompano and Permit on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/pompano-vs-permit-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d06_quiz_pompano_vs_permit\n\n#SurfFishing #Pompano #PermitFishing #FlatsFishing #SaltwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Florida Pompano \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Florida Pompano and Permit on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/pompano-vs-permit-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d06_quiz_pompano_vs_permit\n\n#SurfFishing #Pompano #PermitFishing #FlatsFishing #SaltwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/pompano-vs-permit-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d06_quiz_pompano_vs_permit",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -353,7 +353,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Florida Pompano \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Florida Pompano vs Permit again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#SurfFishing #Pompano #PermitFishing #FlatsFishing #SaltwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Florida Pompano \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Florida Pompano vs Permit again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#SurfFishing #Pompano #PermitFishing #FlatsFishing #SaltwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/pompano-vs-permit-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d06_quiz_pompano_vs_permit",
           "link_in_bio_url": "https://www.blueseasfishing.com/pompano-vs-permit-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d06_quiz_pompano_vs_permit",
           "story_sticker_url": "https://www.blueseasfishing.com/pompano-vs-permit-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d06_quiz_pompano_vs_permit",
@@ -408,7 +408,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/gag-grouper-vs-black-grouper-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Gag Grouper \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Gag Grouper and Black Grouper on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/gag-grouper-vs-black-grouper-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d07_quiz_gag_vs_black_grouper\n\n#GrouperFishing #GagGrouper #BlackGrouper #BottomFishing #SaltwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Gag Grouper \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Gag Grouper and Black Grouper on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/gag-grouper-vs-black-grouper-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d07_quiz_gag_vs_black_grouper\n\n#GrouperFishing #GagGrouper #BlackGrouper #BottomFishing #SaltwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/gag-grouper-vs-black-grouper-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d07_quiz_gag_vs_black_grouper",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -418,7 +418,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Gag Grouper \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Gag Grouper vs Black Grouper again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#GrouperFishing #GagGrouper #BlackGrouper #BottomFishing #SaltwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Gag Grouper \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Gag Grouper vs Black Grouper again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#GrouperFishing #GagGrouper #BlackGrouper #BottomFishing #SaltwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/gag-grouper-vs-black-grouper-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d07_quiz_gag_vs_black_grouper",
           "link_in_bio_url": "https://www.blueseasfishing.com/gag-grouper-vs-black-grouper-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d07_quiz_gag_vs_black_grouper",
           "story_sticker_url": "https://www.blueseasfishing.com/gag-grouper-vs-black-grouper-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d07_quiz_gag_vs_black_grouper",
@@ -473,7 +473,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/yellowfin-tuna-vs-bluefin-tuna-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Yellowfin Tuna \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Yellowfin Tuna and Bluefin Tuna on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/yellowfin-tuna-vs-bluefin-tuna-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d08_quiz_yellowfin_vs_bluefin_tuna\n\n#TunaFishing #YellowfinTuna #BluefinTuna #OffshoreFishing #DeepSeaFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Yellowfin Tuna \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Yellowfin Tuna and Bluefin Tuna on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/yellowfin-tuna-vs-bluefin-tuna-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d08_quiz_yellowfin_vs_bluefin_tuna\n\n#TunaFishing #YellowfinTuna #BluefinTuna #OffshoreFishing #DeepSeaFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/yellowfin-tuna-vs-bluefin-tuna-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d08_quiz_yellowfin_vs_bluefin_tuna",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -483,7 +483,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Yellowfin Tuna \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Yellowfin Tuna vs Bluefin Tuna again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#TunaFishing #YellowfinTuna #BluefinTuna #OffshoreFishing #DeepSeaFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Yellowfin Tuna \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Yellowfin Tuna vs Bluefin Tuna again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#TunaFishing #YellowfinTuna #BluefinTuna #OffshoreFishing #DeepSeaFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/yellowfin-tuna-vs-bluefin-tuna-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d08_quiz_yellowfin_vs_bluefin_tuna",
           "link_in_bio_url": "https://www.blueseasfishing.com/yellowfin-tuna-vs-bluefin-tuna-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d08_quiz_yellowfin_vs_bluefin_tuna",
           "story_sticker_url": "https://www.blueseasfishing.com/yellowfin-tuna-vs-bluefin-tuna-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d08_quiz_yellowfin_vs_bluefin_tuna",
@@ -538,7 +538,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/black-crappie-vs-white-crappie-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Black Crappie \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Black Crappie and White Crappie on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/black-crappie-vs-white-crappie-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d09_quiz_black_vs_white_crappie\n\n#CrappieFishing #BlackCrappie #WhiteCrappie #Panfish #FishID #FishingTips #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Black Crappie \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Black Crappie and White Crappie on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/black-crappie-vs-white-crappie-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d09_quiz_black_vs_white_crappie\n\n#CrappieFishing #BlackCrappie #WhiteCrappie #Panfish #FishID #FishingTips #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/black-crappie-vs-white-crappie-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d09_quiz_black_vs_white_crappie",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -548,7 +548,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Black Crappie \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Black Crappie vs White Crappie again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#CrappieFishing #BlackCrappie #WhiteCrappie #Panfish #FishID #FishingTips #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Black Crappie \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Black Crappie vs White Crappie again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#CrappieFishing #BlackCrappie #WhiteCrappie #Panfish #FishID #FishingTips #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/black-crappie-vs-white-crappie-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d09_quiz_black_vs_white_crappie",
           "link_in_bio_url": "https://www.blueseasfishing.com/black-crappie-vs-white-crappie-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d09_quiz_black_vs_white_crappie",
           "story_sticker_url": "https://www.blueseasfishing.com/black-crappie-vs-white-crappie-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d09_quiz_black_vs_white_crappie",
@@ -603,7 +603,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/blue-catfish-vs-channel-catfish-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Blue Catfish \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Blue Catfish and Channel Catfish on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/blue-catfish-vs-channel-catfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d10_quiz_blue_vs_channel_catfish\n\n#CatfishFishing #BlueCatfish #ChannelCatfish #Catfishing #FishID #FreshwaterFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Blue Catfish \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Blue Catfish and Channel Catfish on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/blue-catfish-vs-channel-catfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d10_quiz_blue_vs_channel_catfish\n\n#CatfishFishing #BlueCatfish #ChannelCatfish #Catfishing #FishID #FreshwaterFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/blue-catfish-vs-channel-catfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d10_quiz_blue_vs_channel_catfish",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -613,7 +613,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Blue Catfish \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Blue Catfish vs Channel Catfish again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#CatfishFishing #BlueCatfish #ChannelCatfish #Catfishing #FishID #FreshwaterFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Blue Catfish \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Blue Catfish vs Channel Catfish again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#CatfishFishing #BlueCatfish #ChannelCatfish #Catfishing #FishID #FreshwaterFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/blue-catfish-vs-channel-catfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d10_quiz_blue_vs_channel_catfish",
           "link_in_bio_url": "https://www.blueseasfishing.com/blue-catfish-vs-channel-catfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d10_quiz_blue_vs_channel_catfish",
           "story_sticker_url": "https://www.blueseasfishing.com/blue-catfish-vs-channel-catfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d10_quiz_blue_vs_channel_catfish",
@@ -668,7 +668,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/red-snapper-vs-vermilion-snapper-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Red Snapper \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Red Snapper and Vermilion Snapper on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/red-snapper-vs-vermilion-snapper-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d11_quiz_red_vs_vermilion_snapper\n\n#RedSnapper #SnapperFishing #SaltwaterFishing #GulfFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Red Snapper \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Red Snapper and Vermilion Snapper on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/red-snapper-vs-vermilion-snapper-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d11_quiz_red_vs_vermilion_snapper\n\n#RedSnapper #SnapperFishing #SaltwaterFishing #GulfFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/red-snapper-vs-vermilion-snapper-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d11_quiz_red_vs_vermilion_snapper",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -678,7 +678,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Red Snapper \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Red Snapper vs Vermilion Snapper again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#RedSnapper #SnapperFishing #SaltwaterFishing #GulfFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Red Snapper \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Red Snapper vs Vermilion Snapper again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#RedSnapper #SnapperFishing #SaltwaterFishing #GulfFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/red-snapper-vs-vermilion-snapper-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d11_quiz_red_vs_vermilion_snapper",
           "link_in_bio_url": "https://www.blueseasfishing.com/red-snapper-vs-vermilion-snapper-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d11_quiz_red_vs_vermilion_snapper",
           "story_sticker_url": "https://www.blueseasfishing.com/red-snapper-vs-vermilion-snapper-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d11_quiz_red_vs_vermilion_snapper",
@@ -733,7 +733,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/brook-trout-vs-brown-trout-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Brook Trout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Brook Trout and Brown Trout on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/brook-trout-vs-brown-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d12_quiz_brook_vs_brown_trout\n\n#TroutFishing #BrookTrout #BrownTrout #FlyFishing #FishID #StreamFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Brook Trout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Brook Trout and Brown Trout on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/brook-trout-vs-brown-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d12_quiz_brook_vs_brown_trout\n\n#TroutFishing #BrookTrout #BrownTrout #FlyFishing #FishID #StreamFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/brook-trout-vs-brown-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d12_quiz_brook_vs_brown_trout",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -743,7 +743,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Brook Trout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Brook Trout vs Brown Trout again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#TroutFishing #BrookTrout #BrownTrout #FlyFishing #FishID #StreamFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Brook Trout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Brook Trout vs Brown Trout again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#TroutFishing #BrookTrout #BrownTrout #FlyFishing #FishID #StreamFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/brook-trout-vs-brown-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d12_quiz_brook_vs_brown_trout",
           "link_in_bio_url": "https://www.blueseasfishing.com/brook-trout-vs-brown-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d12_quiz_brook_vs_brown_trout",
           "story_sticker_url": "https://www.blueseasfishing.com/brook-trout-vs-brown-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d12_quiz_brook_vs_brown_trout",
@@ -798,7 +798,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/red-drum-vs-black-drum-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Red Drum (Redfish) \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Red Drum (Redfish) and Black Drum on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/red-drum-vs-black-drum-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d13_quiz_red_drum_vs_black_drum\n\n#Redfish #RedDrum #BlackDrum #InshoreFishing #SaltwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Red Drum (Redfish) \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Red Drum (Redfish) and Black Drum on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/red-drum-vs-black-drum-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d13_quiz_red_drum_vs_black_drum\n\n#Redfish #RedDrum #BlackDrum #InshoreFishing #SaltwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/red-drum-vs-black-drum-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d13_quiz_red_drum_vs_black_drum",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -808,7 +808,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Red Drum (Redfish) \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Red Drum (Redfish) vs Black Drum again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#Redfish #RedDrum #BlackDrum #InshoreFishing #SaltwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Red Drum (Redfish) \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Red Drum (Redfish) vs Black Drum again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#Redfish #RedDrum #BlackDrum #InshoreFishing #SaltwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/red-drum-vs-black-drum-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d13_quiz_red_drum_vs_black_drum",
           "link_in_bio_url": "https://www.blueseasfishing.com/red-drum-vs-black-drum-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d13_quiz_red_drum_vs_black_drum",
           "story_sticker_url": "https://www.blueseasfishing.com/red-drum-vs-black-drum-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d13_quiz_red_drum_vs_black_drum",
@@ -863,7 +863,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/spotted-seatrout-vs-weakfish-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Spotted Seatrout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Spotted Seatrout and Weakfish on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/spotted-seatrout-vs-weakfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d14_quiz_spotted_seatrout_vs_weakfish\n\n#SpeckledTrout #SpottedSeatrout #Weakfish #InshoreFishing #SaltwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Spotted Seatrout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Spotted Seatrout and Weakfish on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/spotted-seatrout-vs-weakfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d14_quiz_spotted_seatrout_vs_weakfish\n\n#SpeckledTrout #SpottedSeatrout #Weakfish #InshoreFishing #SaltwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/spotted-seatrout-vs-weakfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d14_quiz_spotted_seatrout_vs_weakfish",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -873,7 +873,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Spotted Seatrout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Spotted Seatrout vs Weakfish again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#SpeckledTrout #SpottedSeatrout #Weakfish #InshoreFishing #SaltwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Spotted Seatrout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Spotted Seatrout vs Weakfish again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#SpeckledTrout #SpottedSeatrout #Weakfish #InshoreFishing #SaltwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/spotted-seatrout-vs-weakfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d14_quiz_spotted_seatrout_vs_weakfish",
           "link_in_bio_url": "https://www.blueseasfishing.com/spotted-seatrout-vs-weakfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d14_quiz_spotted_seatrout_vs_weakfish",
           "story_sticker_url": "https://www.blueseasfishing.com/spotted-seatrout-vs-weakfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d14_quiz_spotted_seatrout_vs_weakfish",
@@ -928,7 +928,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/striped-bass-vs-white-bass-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Striped Bass \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Striped Bass and White Bass on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/striped-bass-vs-white-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d15_quiz_striped_vs_white_bass\n\n#StripedBass #StriperFishing #WhiteBass #BassFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Striped Bass \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Striped Bass and White Bass on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/striped-bass-vs-white-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d15_quiz_striped_vs_white_bass\n\n#StripedBass #StriperFishing #WhiteBass #BassFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/striped-bass-vs-white-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d15_quiz_striped_vs_white_bass",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -938,7 +938,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Striped Bass \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Striped Bass vs White Bass again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#StripedBass #StriperFishing #WhiteBass #BassFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Striped Bass \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Striped Bass vs White Bass again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#StripedBass #StriperFishing #WhiteBass #BassFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/striped-bass-vs-white-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d15_quiz_striped_vs_white_bass",
           "link_in_bio_url": "https://www.blueseasfishing.com/striped-bass-vs-white-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d15_quiz_striped_vs_white_bass",
           "story_sticker_url": "https://www.blueseasfishing.com/striped-bass-vs-white-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d15_quiz_striped_vs_white_bass",
@@ -993,7 +993,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/dolly-varden-vs-bull-trout-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Bull Trout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Bull Trout and Dolly Varden on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/dolly-varden-vs-bull-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d16_quiz_dolly_varden_vs_bull_trout\n\n#BullTrout #DollyVarden #TroutFishing #FlyFishing #AlaskaFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Bull Trout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Bull Trout and Dolly Varden on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/dolly-varden-vs-bull-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d16_quiz_dolly_varden_vs_bull_trout\n\n#BullTrout #DollyVarden #TroutFishing #FlyFishing #AlaskaFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/dolly-varden-vs-bull-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d16_quiz_dolly_varden_vs_bull_trout",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1003,7 +1003,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Bull Trout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Bull Trout vs Dolly Varden again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#BullTrout #DollyVarden #TroutFishing #FlyFishing #AlaskaFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Bull Trout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Bull Trout vs Dolly Varden again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#BullTrout #DollyVarden #TroutFishing #FlyFishing #AlaskaFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/dolly-varden-vs-bull-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d16_quiz_dolly_varden_vs_bull_trout",
           "link_in_bio_url": "https://www.blueseasfishing.com/dolly-varden-vs-bull-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d16_quiz_dolly_varden_vs_bull_trout",
           "story_sticker_url": "https://www.blueseasfishing.com/dolly-varden-vs-bull-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d16_quiz_dolly_varden_vs_bull_trout",
@@ -1058,7 +1058,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/atlantic-cod-vs-haddock-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Atlantic Cod \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Atlantic Cod and Haddock on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/atlantic-cod-vs-haddock-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d17_quiz_atlantic_cod_vs_haddock\n\n#CodFishing #AtlanticCod #Haddock #SaltwaterFishing #DeepSeaFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Atlantic Cod \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Atlantic Cod and Haddock on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/atlantic-cod-vs-haddock-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d17_quiz_atlantic_cod_vs_haddock\n\n#CodFishing #AtlanticCod #Haddock #SaltwaterFishing #DeepSeaFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/atlantic-cod-vs-haddock-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d17_quiz_atlantic_cod_vs_haddock",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1068,7 +1068,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Atlantic Cod \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Atlantic Cod vs Haddock again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#CodFishing #AtlanticCod #Haddock #SaltwaterFishing #DeepSeaFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Atlantic Cod \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Atlantic Cod vs Haddock again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#CodFishing #AtlanticCod #Haddock #SaltwaterFishing #DeepSeaFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/atlantic-cod-vs-haddock-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d17_quiz_atlantic_cod_vs_haddock",
           "link_in_bio_url": "https://www.blueseasfishing.com/atlantic-cod-vs-haddock-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d17_quiz_atlantic_cod_vs_haddock",
           "story_sticker_url": "https://www.blueseasfishing.com/atlantic-cod-vs-haddock-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d17_quiz_atlantic_cod_vs_haddock",
@@ -1123,7 +1123,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/largemouth-bass-vs-smallmouth-bass-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Smallmouth Bass \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Smallmouth Bass and Largemouth Bass on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/largemouth-bass-vs-smallmouth-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d18_quiz_largemouth_vs_smallmouth_bass\n\n#SmallmouthBass #LargemouthBass #BassFishing #FishingQuiz #FishID #FreshwaterFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Smallmouth Bass \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Smallmouth Bass and Largemouth Bass on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/largemouth-bass-vs-smallmouth-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d18_quiz_largemouth_vs_smallmouth_bass\n\n#SmallmouthBass #LargemouthBass #BassFishing #FishingQuiz #FishID #FreshwaterFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/largemouth-bass-vs-smallmouth-bass-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d18_quiz_largemouth_vs_smallmouth_bass",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1133,7 +1133,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Smallmouth Bass \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Smallmouth Bass vs Largemouth Bass again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#SmallmouthBass #LargemouthBass #BassFishing #FishingQuiz #FishID #FreshwaterFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Smallmouth Bass \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Smallmouth Bass vs Largemouth Bass again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#SmallmouthBass #LargemouthBass #BassFishing #FishingQuiz #FishID #FreshwaterFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/largemouth-bass-vs-smallmouth-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d18_quiz_largemouth_vs_smallmouth_bass",
           "link_in_bio_url": "https://www.blueseasfishing.com/largemouth-bass-vs-smallmouth-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d18_quiz_largemouth_vs_smallmouth_bass",
           "story_sticker_url": "https://www.blueseasfishing.com/largemouth-bass-vs-smallmouth-bass-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d18_quiz_largemouth_vs_smallmouth_bass",
@@ -1188,7 +1188,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/rainbow-trout-vs-cutthroat-trout-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Cutthroat Trout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Cutthroat Trout and Rainbow Trout on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/rainbow-trout-vs-cutthroat-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d19_quiz_rainbow_vs_cutthroat_trout\n\n#CutthroatTrout #RainbowTrout #TroutFishing #FlyFishing #FishID #MountainFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Cutthroat Trout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Cutthroat Trout and Rainbow Trout on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/rainbow-trout-vs-cutthroat-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d19_quiz_rainbow_vs_cutthroat_trout\n\n#CutthroatTrout #RainbowTrout #TroutFishing #FlyFishing #FishID #MountainFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/rainbow-trout-vs-cutthroat-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d19_quiz_rainbow_vs_cutthroat_trout",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1198,7 +1198,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Cutthroat Trout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Cutthroat Trout vs Rainbow Trout again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#CutthroatTrout #RainbowTrout #TroutFishing #FlyFishing #FishID #MountainFishing #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Cutthroat Trout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Cutthroat Trout vs Rainbow Trout again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#CutthroatTrout #RainbowTrout #TroutFishing #FlyFishing #FishID #MountainFishing #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/rainbow-trout-vs-cutthroat-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d19_quiz_rainbow_vs_cutthroat_trout",
           "link_in_bio_url": "https://www.blueseasfishing.com/rainbow-trout-vs-cutthroat-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d19_quiz_rainbow_vs_cutthroat_trout",
           "story_sticker_url": "https://www.blueseasfishing.com/rainbow-trout-vs-cutthroat-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d19_quiz_rainbow_vs_cutthroat_trout",
@@ -1253,7 +1253,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/southern-flounder-vs-summer-flounder-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Summer Flounder (Fluke) \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Summer Flounder (Fluke) and Southern Flounder on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/southern-flounder-vs-summer-flounder-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d20_quiz_southern_vs_summer_flounder\n\n#FlounderFishing #FlukeFishing #InshoreFishing #SaltwaterFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Summer Flounder (Fluke) \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Summer Flounder (Fluke) and Southern Flounder on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/southern-flounder-vs-summer-flounder-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d20_quiz_southern_vs_summer_flounder\n\n#FlounderFishing #FlukeFishing #InshoreFishing #SaltwaterFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/southern-flounder-vs-summer-flounder-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d20_quiz_southern_vs_summer_flounder",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1263,7 +1263,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Summer Flounder (Fluke) \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Summer Flounder (Fluke) vs Southern Flounder again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#FlounderFishing #FlukeFishing #InshoreFishing #SaltwaterFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Summer Flounder (Fluke) \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Summer Flounder (Fluke) vs Southern Flounder again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#FlounderFishing #FlukeFishing #InshoreFishing #SaltwaterFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/southern-flounder-vs-summer-flounder-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d20_quiz_southern_vs_summer_flounder",
           "link_in_bio_url": "https://www.blueseasfishing.com/southern-flounder-vs-summer-flounder-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d20_quiz_southern_vs_summer_flounder",
           "story_sticker_url": "https://www.blueseasfishing.com/southern-flounder-vs-summer-flounder-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d20_quiz_southern_vs_summer_flounder",
@@ -1318,7 +1318,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/channel-catfish-vs-flathead-catfish-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Flathead Catfish \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Flathead Catfish and Channel Catfish on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/channel-catfish-vs-flathead-catfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d21_quiz_channel_vs_flathead_catfish\n\n#FlatheadCatfish #ChannelCatfish #CatfishFishing #RiverFishing #FishID #FishingTips #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Flathead Catfish \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Flathead Catfish and Channel Catfish on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/channel-catfish-vs-flathead-catfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d21_quiz_channel_vs_flathead_catfish\n\n#FlatheadCatfish #ChannelCatfish #CatfishFishing #RiverFishing #FishID #FishingTips #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/channel-catfish-vs-flathead-catfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d21_quiz_channel_vs_flathead_catfish",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1328,7 +1328,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Flathead Catfish \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Flathead Catfish vs Channel Catfish again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#FlatheadCatfish #ChannelCatfish #CatfishFishing #RiverFishing #FishID #FishingTips #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Flathead Catfish \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Flathead Catfish vs Channel Catfish again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#FlatheadCatfish #ChannelCatfish #CatfishFishing #RiverFishing #FishID #FishingTips #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/channel-catfish-vs-flathead-catfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d21_quiz_channel_vs_flathead_catfish",
           "link_in_bio_url": "https://www.blueseasfishing.com/channel-catfish-vs-flathead-catfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d21_quiz_channel_vs_flathead_catfish",
           "story_sticker_url": "https://www.blueseasfishing.com/channel-catfish-vs-flathead-catfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d21_quiz_channel_vs_flathead_catfish",
@@ -1383,7 +1383,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/bluegill-vs-green-sunfish-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Bluegill \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Bluegill and Green Sunfish on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/bluegill-vs-green-sunfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d22_quiz_bluegill_vs_green_sunfish\n\n#Bluegill #Sunfish #Panfish #PondFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Bluegill \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Bluegill and Green Sunfish on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/bluegill-vs-green-sunfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d22_quiz_bluegill_vs_green_sunfish\n\n#Bluegill #Sunfish #Panfish #PondFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/bluegill-vs-green-sunfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d22_quiz_bluegill_vs_green_sunfish",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1393,7 +1393,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Bluegill \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Bluegill vs Green Sunfish again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#Bluegill #Sunfish #Panfish #PondFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Bluegill \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Bluegill vs Green Sunfish again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#Bluegill #Sunfish #Panfish #PondFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/bluegill-vs-green-sunfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d22_quiz_bluegill_vs_green_sunfish",
           "link_in_bio_url": "https://www.blueseasfishing.com/bluegill-vs-green-sunfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d22_quiz_bluegill_vs_green_sunfish",
           "story_sticker_url": "https://www.blueseasfishing.com/bluegill-vs-green-sunfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d22_quiz_bluegill_vs_green_sunfish",
@@ -1448,7 +1448,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/yellow-perch-vs-white-perch-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Yellow Perch \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Yellow Perch and White Perch on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/yellow-perch-vs-white-perch-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d23_quiz_yellow_vs_white_perch\n\n#PerchFishing #YellowPerch #WhitePerch #IceFishing #Panfish #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Yellow Perch \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Yellow Perch and White Perch on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/yellow-perch-vs-white-perch-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d23_quiz_yellow_vs_white_perch\n\n#PerchFishing #YellowPerch #WhitePerch #IceFishing #Panfish #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/yellow-perch-vs-white-perch-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d23_quiz_yellow_vs_white_perch",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1458,7 +1458,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Yellow Perch \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Yellow Perch vs White Perch again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#PerchFishing #YellowPerch #WhitePerch #IceFishing #Panfish #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Yellow Perch \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Yellow Perch vs White Perch again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#PerchFishing #YellowPerch #WhitePerch #IceFishing #Panfish #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/yellow-perch-vs-white-perch-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d23_quiz_yellow_vs_white_perch",
           "link_in_bio_url": "https://www.blueseasfishing.com/yellow-perch-vs-white-perch-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d23_quiz_yellow_vs_white_perch",
           "story_sticker_url": "https://www.blueseasfishing.com/yellow-perch-vs-white-perch-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d23_quiz_yellow_vs_white_perch",
@@ -1513,7 +1513,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/california-halibut-vs-pacific-halibut-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Pacific Halibut \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Pacific Halibut and California Halibut on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/california-halibut-vs-pacific-halibut-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d24_quiz_california_vs_pacific_halibut\n\n#HalibutFishing #PacificHalibut #CaliforniaHalibut #SaltwaterFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Pacific Halibut \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Pacific Halibut and California Halibut on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/california-halibut-vs-pacific-halibut-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d24_quiz_california_vs_pacific_halibut\n\n#HalibutFishing #PacificHalibut #CaliforniaHalibut #SaltwaterFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/california-halibut-vs-pacific-halibut-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d24_quiz_california_vs_pacific_halibut",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1523,7 +1523,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Pacific Halibut \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Pacific Halibut vs California Halibut again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#HalibutFishing #PacificHalibut #CaliforniaHalibut #SaltwaterFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Pacific Halibut \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Pacific Halibut vs California Halibut again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#HalibutFishing #PacificHalibut #CaliforniaHalibut #SaltwaterFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/california-halibut-vs-pacific-halibut-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d24_quiz_california_vs_pacific_halibut",
           "link_in_bio_url": "https://www.blueseasfishing.com/california-halibut-vs-pacific-halibut-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d24_quiz_california_vs_pacific_halibut",
           "story_sticker_url": "https://www.blueseasfishing.com/california-halibut-vs-pacific-halibut-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d24_quiz_california_vs_pacific_halibut",
@@ -1578,7 +1578,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/blue-marlin-vs-striped-marlin-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Blue Marlin \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Blue Marlin and Striped Marlin on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/blue-marlin-vs-striped-marlin-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d25_quiz_blue_vs_striped_marlin\n\n#MarlinFishing #BlueMarlin #StripedMarlin #BigGameFishing #OffshoreFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Blue Marlin \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Blue Marlin and Striped Marlin on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/blue-marlin-vs-striped-marlin-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d25_quiz_blue_vs_striped_marlin\n\n#MarlinFishing #BlueMarlin #StripedMarlin #BigGameFishing #OffshoreFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/blue-marlin-vs-striped-marlin-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d25_quiz_blue_vs_striped_marlin",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1588,7 +1588,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Blue Marlin \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Blue Marlin vs Striped Marlin again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#MarlinFishing #BlueMarlin #StripedMarlin #BigGameFishing #OffshoreFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Blue Marlin \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Blue Marlin vs Striped Marlin again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#MarlinFishing #BlueMarlin #StripedMarlin #BigGameFishing #OffshoreFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/blue-marlin-vs-striped-marlin-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d25_quiz_blue_vs_striped_marlin",
           "link_in_bio_url": "https://www.blueseasfishing.com/blue-marlin-vs-striped-marlin-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d25_quiz_blue_vs_striped_marlin",
           "story_sticker_url": "https://www.blueseasfishing.com/blue-marlin-vs-striped-marlin-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d25_quiz_blue_vs_striped_marlin",
@@ -1643,7 +1643,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/sailfish-vs-blue-marlin-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Sailfish \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Sailfish and Blue Marlin on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/sailfish-vs-blue-marlin-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d26_quiz_sailfish_vs_blue_marlin\n\n#Sailfish #BlueMarlin #OffshoreFishing #Billfish #SportFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Sailfish \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Sailfish and Blue Marlin on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/sailfish-vs-blue-marlin-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d26_quiz_sailfish_vs_blue_marlin\n\n#Sailfish #BlueMarlin #OffshoreFishing #Billfish #SportFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/sailfish-vs-blue-marlin-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d26_quiz_sailfish_vs_blue_marlin",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1653,7 +1653,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Sailfish \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Sailfish vs Blue Marlin again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#Sailfish #BlueMarlin #OffshoreFishing #Billfish #SportFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Sailfish \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Sailfish vs Blue Marlin again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#Sailfish #BlueMarlin #OffshoreFishing #Billfish #SportFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/sailfish-vs-blue-marlin-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d26_quiz_sailfish_vs_blue_marlin",
           "link_in_bio_url": "https://www.blueseasfishing.com/sailfish-vs-blue-marlin-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d26_quiz_sailfish_vs_blue_marlin",
           "story_sticker_url": "https://www.blueseasfishing.com/sailfish-vs-blue-marlin-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d26_quiz_sailfish_vs_blue_marlin",
@@ -1708,7 +1708,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/lake-trout-vs-bull-trout-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Lake Trout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Lake Trout and Bull Trout on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/lake-trout-vs-bull-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d27_quiz_lake_trout_vs_bull_trout\n\n#LakeTrout #BullTrout #TroutFishing #GreatLakesFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Lake Trout \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Lake Trout and Bull Trout on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/lake-trout-vs-bull-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d27_quiz_lake_trout_vs_bull_trout\n\n#LakeTrout #BullTrout #TroutFishing #GreatLakesFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/lake-trout-vs-bull-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d27_quiz_lake_trout_vs_bull_trout",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1718,7 +1718,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Lake Trout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Lake Trout vs Bull Trout again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#LakeTrout #BullTrout #TroutFishing #GreatLakesFishing #FishID #FishingQuiz #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Lake Trout \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Lake Trout vs Bull Trout again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#LakeTrout #BullTrout #TroutFishing #GreatLakesFishing #FishID #FishingQuiz #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/lake-trout-vs-bull-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d27_quiz_lake_trout_vs_bull_trout",
           "link_in_bio_url": "https://www.blueseasfishing.com/lake-trout-vs-bull-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d27_quiz_lake_trout_vs_bull_trout",
           "story_sticker_url": "https://www.blueseasfishing.com/lake-trout-vs-bull-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d27_quiz_lake_trout_vs_bull_trout",
@@ -1773,7 +1773,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/bluegill-vs-redear-sunfish-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Redear Sunfish (Shellcracker) \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Redear Sunfish (Shellcracker) and Bluegill on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/bluegill-vs-redear-sunfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d28_quiz_bluegill_vs_redear_sunfish\n\n#RedearSunfish #Shellcracker #Bluegill #Panfish #FreshwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Redear Sunfish (Shellcracker) \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Redear Sunfish (Shellcracker) and Bluegill on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/bluegill-vs-redear-sunfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d28_quiz_bluegill_vs_redear_sunfish\n\n#RedearSunfish #Shellcracker #Bluegill #Panfish #FreshwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/bluegill-vs-redear-sunfish-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d28_quiz_bluegill_vs_redear_sunfish",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1783,7 +1783,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Redear Sunfish (Shellcracker) \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Redear Sunfish (Shellcracker) vs Bluegill again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#RedearSunfish #Shellcracker #Bluegill #Panfish #FreshwaterFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Redear Sunfish (Shellcracker) \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Redear Sunfish (Shellcracker) vs Bluegill again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#RedearSunfish #Shellcracker #Bluegill #Panfish #FreshwaterFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/bluegill-vs-redear-sunfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d28_quiz_bluegill_vs_redear_sunfish",
           "link_in_bio_url": "https://www.blueseasfishing.com/bluegill-vs-redear-sunfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d28_quiz_bluegill_vs_redear_sunfish",
           "story_sticker_url": "https://www.blueseasfishing.com/bluegill-vs-redear-sunfish-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d28_quiz_bluegill_vs_redear_sunfish",
@@ -1838,7 +1838,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/salmon-vs-trout-identification.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Atlantic Salmon \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Atlantic Salmon and Brown Trout on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/salmon-vs-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d29_quiz_salmon_vs_trout\n\n#AtlanticSalmon #BrownTrout #SalmonFishing #TroutFishing #FlyFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Atlantic Salmon \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Atlantic Salmon and Brown Trout on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/salmon-vs-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d29_quiz_salmon_vs_trout\n\n#AtlanticSalmon #BrownTrout #SalmonFishing #TroutFishing #FlyFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/salmon-vs-trout-identification.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d29_quiz_salmon_vs_trout",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1848,7 +1848,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Atlantic Salmon \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Atlantic Salmon vs Brown Trout again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#AtlanticSalmon #BrownTrout #SalmonFishing #TroutFishing #FlyFishing #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Atlantic Salmon \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Atlantic Salmon vs Brown Trout again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#AtlanticSalmon #BrownTrout #SalmonFishing #TroutFishing #FlyFishing #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/salmon-vs-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d29_quiz_salmon_vs_trout",
           "link_in_bio_url": "https://www.blueseasfishing.com/salmon-vs-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d29_quiz_salmon_vs_trout",
           "story_sticker_url": "https://www.blueseasfishing.com/salmon-vs-trout-identification.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d29_quiz_salmon_vs_trout",
@@ -1903,7 +1903,7 @@ window.CAMPAIGN_DATA = {
       "target_landing_page": "https://www.blueseasfishing.com/fish-id.html",
       "platforms": {
         "facebook": {
-          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Wahoo \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Wahoo and King Mackerel on the water.\nFull side-by-side ID guide + Free AI Fish ID tool:\n\ud83d\udc49 https://www.blueseasfishing.com/fish-id.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d30_quiz_wahoo_vs_king_mackerel\n\n#WahooFishing #Wahoo #KingMackerel #OffshoreFishing #Trolling #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID CHALLENGE: Which one is the Wahoo \u2014 A or B?\nComment your guess BEFORE the reveal! \ud83d\udc47\n\nMost anglers mix up Wahoo and King Mackerel on the water.\nFull side-by-side ID guide + Free AI Fish ID tool (1,100+ species):\n\ud83d\udc49 https://www.blueseasfishing.com/fish-id.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d30_quiz_wahoo_vs_king_mackerel\n\n#WahooFishing #Wahoo #KingMackerel #OffshoreFishing #Trolling #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/fish-id.html?utm_source=facebook&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d30_quiz_wahoo_vs_king_mackerel",
           "cta": "Learn More",
           "target_profile": "Blue Seas Fishing (Page ID 61596155766812)",
@@ -1913,7 +1913,7 @@ window.CAMPAIGN_DATA = {
           "profile_url": "https://www.facebook.com/profile.php?id=61596155766812"
         },
         "instagram": {
-          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Wahoo \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Wahoo vs King Mackerel again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (snap any catch for instant ID) \u2014 link in bio!\n\n#WahooFishing #Wahoo #KingMackerel #OffshoreFishing #Trolling #FishID #BlueSeasFishing",
+          "text": "\ud83c\udfa3 FISH ID QUIZ: Which one is the Wahoo \u2014 A or B?\nDrop A or B in the comments before the timer hits 0! \ud83d\udc47\u23f3\n\nDid you get it right? Save this for your next trip so you never confuse Wahoo vs King Mackerel again.\n\n\ud83d\udcf2 Free AI Fish ID Tool (1,100+ freshwater & saltwater species) \u2014 link in bio!\n\n#WahooFishing #Wahoo #KingMackerel #OffshoreFishing #Trolling #FishID #BlueSeasFishing",
           "tracking_url": "https://www.blueseasfishing.com/fish-id.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d30_quiz_wahoo_vs_king_mackerel",
           "link_in_bio_url": "https://www.blueseasfishing.com/fish-id.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d30_quiz_wahoo_vs_king_mackerel",
           "story_sticker_url": "https://www.blueseasfishing.com/fish-id.html?utm_source=instagram&utm_medium=social_post&utm_campaign=fish_id_quiz_reels&utm_content=d30_quiz_wahoo_vs_king_mackerel",
@@ -2294,15 +2294,26 @@ window.CAMPAIGN_STATE = {
     {
       "day": 10,
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T08:30:13.752990",
-      "theme": "Gear Matched to 548 Species",
-      "asset_type": "image",
-      "primary_asset": "E-gear-1080x1080.jpg",
-      "media_url": "https://www.blueseasfishing.com/social-assets/e-gear-1080x1080.jpg",
+      "timestamp": "2026-12-15T19:00:13.086019",
+      "theme": "Fish ID Quiz: Blue Catfish vs Channel Catfish",
+      "asset_type": "video",
+      "primary_asset": "quiz-d10-blue-vs-channel-catfish.mp4",
+      "media_url": "https://www.blueseasfishing.com/social-assets/quiz-d10-blue-vs-channel-catfish.mp4",
       "webhook_status": "Dispatched: HTTP 200 (Accepted)",
       "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-12-15.md"
+    },
+    {
+      "day": 11,
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T19:00:12.502569",
+      "theme": "Fish ID Quiz: Red Snapper vs Vermilion Snapper",
+      "asset_type": "video",
+      "primary_asset": "quiz-d11-red-vs-vermilion-snapper.mp4",
+      "media_url": "https://www.blueseasfishing.com/social-assets/quiz-d11-red-vs-vermilion-snapper.mp4",
+      "webhook_status": "Dispatched: HTTP 200 (Accepted)",
+      "md_log": "C:\\blueseasfishing\\logs\\social-campaign\\daily-post-2026-12-16.md"
     }
   ],
-  "last_run": "2026-12-15T08:30:13.752990",
-  "total_posted": 34
+  "last_run": "2026-12-16T19:00:12.502569",
+  "total_posted": 35
 };
